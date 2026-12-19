@@ -1,0 +1,11 @@
+{
+  "prompt": "Generate exactly one 6-second vertical 9:16 video clip (a single output, video only, no images). Establishing shot with no people. Setting: a modest middle-class Tamil home, terracotta floor, wooden swing, steel tumblers on the table, warm window light, early morning light coming through a wooden window in a traditional living room, falling on brass lamps and old books. Action: Sunlight softly brightens a quiet, serene home corner with ancient books resting peacefully. Camera: slow push-in. Warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural golden-hour or warm evening lighting, gentle depth of field, clean framing with the action centred, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical.",
+  "characters_attached": {},
+  "model": "omni_flash_360",
+  "settings": {
+    "confirm_before_generating": "Always",
+    "video_defaults": "Video defaults\nOmni 1.2 Flash, 9:16, 1 output",
+    "duration": "6s (asked in the prompt; no control in Flow)"
+  },
+  "made": "2026-12-19T13:24:21"
+}

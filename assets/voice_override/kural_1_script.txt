@@ -1,0 +1,27 @@
+﻿Kural #1 — read top to bottom in one take on your phone (about 30 seconds).
+Words in [brackets] are cues — don't read them aloud. The pauses matter:
+the pipeline finds the parts by the [pause 1s] gaps.
+Save the recording as: kural_1.m4a (or .wav / .mp3) in this folder.
+
+[1. THE KURAL]  [slow, clear, reverent]
+அகர முதல எழுத்தெல்லாம் ஆதி
+[pause 0.5s]
+பகவன் முதற்றே உலகு.
+[pause 1s]
+
+[2. HOOK]  [curious, direct — like asking a friend]
+வாழ்க்கையில உச்சிக்கு போனாலும், முதல் படியை என்னைக்குமே மறக்கக் கூடாதுன்னு தோணியிருக்கா?
+[pause 1s]
+
+[3. STORY]  [light, brisk storytelling]
+அருண், தான் அடைஞ்ச பெரிய வெற்றிகளை அடுக்கி வெச்சு, தானே எல்லாம் செஞ்சதா பெருமையா பேசிட்டு இருக்கான்.
+[pause 1s]
+
+[4. THE LINE]  [warm smile]
+[as வேலு தாத்தா — gentle grandfather, calm smile, unhurried and warm]
+வேர் இல்லாம எந்த மரமும், வானத்தை நோக்கி வளர முடியாதுப்பா.
+[pause 1s]
+
+[5. PUNCHLINE]  [quiet drop — a little slower and softer]
+தொடக்கத்தை மறக்காத மனம் தான், நிலைச்சு நிக்கும்.
+[end — stay silent 1s]

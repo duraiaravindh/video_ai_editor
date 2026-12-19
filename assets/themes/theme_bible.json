@@ -1,0 +1,82 @@
+{
+  "family_home": {
+    "description": "Everyday life inside a middle-class Tamil home: parents, grandparents, siblings, money talk at dinner, respect, patience, gratitude, anger at loved ones.",
+    "default_setting": "a modest middle-class Tamil home, terracotta floor, wooden swing, steel tumblers on the table, warm window light",
+    "room_layout": "wooden lattice window fixed on camera-left, wooden swing directly behind Velu Thatha, warm tiled courtyard wall behind Arun",
+    "anchor_props": [
+      "brass oil lamp on a low wooden table",
+      "steel tumblers on the table"
+    ],
+    "allowed_characters": [
+      "VeluThatha",
+      "Arun",
+      "Meera"
+    ],
+    "audio_mood": "warm_flute",
+    "fallback_broll_folder": "calm"
+  },
+  "workplace_office": {
+    "description": "Modern city office life: credit and blame, deadlines, bosses and colleagues, ego, honesty, hard work, teamwork, learning on the job.",
+    "default_setting": "a bright modern Chennai office with desks, laptops and a glass meeting room, soft daylight through large windows",
+    "room_layout": "large glass windows fixed on camera-left, glass meeting room in the background centre, row of desks on camera-right",
+    "anchor_props": [
+      "laptop and a steel water bottle on the desk",
+      "green potted plant by the window"
+    ],
+    "allowed_characters": [
+      "Arun",
+      "Meera",
+      "Surya"
+    ],
+    "audio_mood": "light_focus",
+    "fallback_broll_folder": "work_study"
+  },
+  "tea_stall_friends": {
+    "description": "Evening talk at a roadside tea stall: friendship, gossip, loyalty, loans between friends, big talk versus real action.",
+    "default_setting": "a busy roadside tea stall in a Tamil town at evening, steaming kettle, glass tumblers, wooden bench, warm street lights",
+    "room_layout": "tea stall counter with steaming kettle fixed on camera-left, wooden bench in the foreground, lit street in the background",
+    "anchor_props": [
+      "glass tumblers of tea on the counter",
+      "hanging bunch of bananas at the stall"
+    ],
+    "allowed_characters": [
+      "Arun",
+      "Surya",
+      "VeluThatha"
+    ],
+    "audio_mood": "street_evening",
+    "fallback_broll_folder": "city_life"
+  },
+  "daily_discipline": {
+    "description": "Personal habits and self-control: early mornings, study, exercise, phone addiction, saving money, keeping promises to yourself.",
+    "default_setting": "an early-morning terrace or small study room in a Tamil house, soft sunrise light, books and a water bottle",
+    "room_layout": "sunrise window fixed on camera-left, study table in the foreground, wooden bookshelf in the background",
+    "anchor_props": [
+      "neat stack of books on the table",
+      "steel water bottle on the table"
+    ],
+    "allowed_characters": [
+      "Arun",
+      "Meera",
+      "VeluThatha"
+    ],
+    "audio_mood": "morning_focus",
+    "fallback_broll_folder": "morning"
+  },
+  "village_heritage": {
+    "description": "Village and temple-town life: elders, farming, festivals, charity, humility, nature, honouring roots and tradition.",
+    "default_setting": "a green Tamil village with paddy fields, a temple gopuram in the distance, a banyan tree and a mud path, golden evening light",
+    "room_layout": "paddy fields fixed on camera-left, large banyan tree in the background centre, temple gopuram far on camera-right",
+    "anchor_props": [
+      "brass pot by the banyan tree",
+      "mud path leading to the temple"
+    ],
+    "allowed_characters": [
+      "VeluThatha",
+      "Meera",
+      "Arun"
+    ],
+    "audio_mood": "village_calm",
+    "fallback_broll_folder": "calm"
+  }
+}

@@ -1,0 +1,35 @@
+﻿Kural #2001 — read top to bottom in one take on your phone (about 30 seconds).
+Words in [brackets] are cues — don't read them aloud. The pauses matter:
+the pipeline finds the parts by the [pause 1s] gaps.
+Save the recording as: kural_2001.m4a (or .wav / .mp3) in this folder.
+
+[1. THE KURAL]  [slow, clear, reverent]
+அரைசியல் பிழைத்தோர்க்கு அறம் கூற்று ஆவதூஉம்
+[pause 0.5s]
+உரைசால் பத்தினிக்கு உயர்ந்தோர் ஏத்தலும்
+[pause 0.5s]
+ஊழ்வினை உருத்துவந்து ஊட்டும் என்பதூஉம்
+[pause 1s]
+
+[2. HOOK]  [curious, direct — like asking a friend]
+ஒரு பெண்ணின் கற்பு, மூவேந்தர் நாட்டையும் அதிர வைத்தது.
+[pause 0.4s]
+அக்காவியம் பிறந்த கதை இதோ.
+[pause 1s]
+
+[3. STORY]  [light, brisk storytelling]
+குணவாயிற் கோட்டத்தில், அரசு துறந்து வாழ்ந்தார் சேர இளவல் இளங்கோவடிகள்.
+[pause 0.4s]
+குன்றக் குறவர் வந்து சொன்னார்கள்: வேங்கை மர நிழலில், ஒரு பத்தினி, தன் கணவனுடன் விண்ணுலகு ஏகினாள்!
+[pause 1s]
+
+[4. THE LINE]  [warm smile]
+[as சாத்தனார் சீத்தலைச் சாத்தனார் — an aged, learned poet; grave, certain and slow, classical Tamil]
+யான் அறிகுவன் அது பட்டது!
+[pause 1s]
+
+[5. PUNCHLINE]  [quiet drop — a little slower and softer]
+அறம், கற்பு, ஊழ்வினை.
+[pause 0.4s]
+இம்மூன்றையும் சொல்லவே பிறந்தது சிலப்பதிகாரம்.
+[end — stay silent 1s]

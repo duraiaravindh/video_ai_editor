@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+client_secrets.json
+client_secret*.json
+token.json
+*.pem
+*.key
+
+# local state: Chrome profile, progress, lock, .env backup
+state/
+
+# generated / cache
+.venv/
+__pycache__/
+*.pyc
+temp/
+output/
+node_modules/
+.cache/
+*.log

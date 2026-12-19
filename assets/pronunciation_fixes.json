@@ -1,0 +1,33 @@
+{
+  "_readme": "Spoken-text fixes per voice engine (captions always keep the script's spelling). 'words' = exact replacements, 'regex' = [pattern, replacement] pairs. Sections: all, gemini, azure, edge. Gemini reads casual Tamil well, so it gets no fixes by default. Edit, then re-run: the voice is remade automatically.",
+  "all": {
+    "words": {},
+    "regex": []
+  },
+  "gemini": {
+    "words": {},
+    "regex": []
+  },
+  "edge": {
+    "words": {
+      "முடியாதுப்பா": "முடியாது பா"
+    },
+    "regex": [
+      [
+        "(?<=ு)ப்பா(?=[\\s,.!?\"”]|$)",
+        " பா"
+      ]
+    ]
+  },
+  "azure": {
+    "words": {
+      "முடியாதுப்பா": "முடியாது பா"
+    },
+    "regex": [
+      [
+        "(?<=ு)ப்பா(?=[\\s,.!?\"”]|$)",
+        " பா"
+      ]
+    ]
+  }
+}

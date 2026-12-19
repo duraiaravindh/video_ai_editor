@@ -1,0 +1,27 @@
+﻿Kural #2 — read top to bottom in one take on your phone (about 30 seconds).
+Words in [brackets] are cues — don't read them aloud. The pauses matter:
+the pipeline finds the parts by the [pause 1s] gaps.
+Save the recording as: kural_2.m4a (or .wav / .mp3) in this folder.
+
+[1. THE KURAL]  [slow, clear, reverent]
+கற்றதனால் ஆய பயனென்கொல் வாலறிவன்
+[pause 0.5s]
+நற்றாள் தொழாஅர் எனின்.
+[pause 1s]
+
+[2. HOOK]  [curious, direct — like asking a friend]
+நிறைய படிச்சுட்டாலே, பெரிய அறிவாளின்னு நெனச்சு, தானா ஒரு தலைக்கனம் வந்திடுதா?
+[pause 1s]
+
+[3. STORY]  [light, brisk storytelling]
+அருண், புத்தகங்களை மேசை மேல அடுக்கி, தாத்தாகிட்ட ரொம்ப கர்வமா, பேசிட்டு இருக்கான்.
+[pause 1s]
+
+[4. THE LINE]  [warm smile]
+[as வேலு தாத்தா — gentle grandfather, calm smile, unhurried and warm]
+எத்தனையோ படிச்சிருக்கலாம் தம்பி, ஆனா நல்ல உள்ளத்தோட, தலைவணங்க கத்துக்கலன்னா, எதுவுமே நிக்காது.
+[pause 1s]
+
+[5. PUNCHLINE]  [quiet drop — a little slower and softer]
+உண்மையான அறிவை வணங்காத படிப்பு, ஒருநாளும் நமக்கு, பயன் தராது.
+[end — stay silent 1s]

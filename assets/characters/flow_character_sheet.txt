@@ -1,0 +1,21 @@
+Create each character ONCE in your Flow project:
+  top bar -> Characters (standing-figure icon) -> New character.
+Paste the description (or use a portrait you already made), click Format if offered,
+generate, then rename 'Untitled character' to the exact name below (no @) -> Done.
+Images made in the chat are NOT characters - they must appear under Characters.
+
+=== Name: VeluThatha
+warm 65-year-old Tamil grandfather, white veshti, cream cotton half-sleeve shirt, neatly trimmed white moustache, short grey hair, kind wrinkled eyes, calm unhurried posture, warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, soft even natural lighting, plain neutral background, front-facing three-quarter portrait, no text, no watermark
+(Character info: Warm, witty 65-year-old grandfather; retired, has seen life, explains things with small everyday stories rather than lectures.)
+
+=== Name: Arun
+late-20s Tamil man, short neat black hair, light stubble, muted olive-green casual cotton shirt with sleeves rolled, slim build, expressive face that shows stress and relief clearly, warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, soft even natural lighting, plain neutral background, front-facing three-quarter portrait, no text, no watermark
+(Character info: Late-20s office-goer in the city; ambitious, a little impatient, learning the hard way about ego, money and deadlines.)
+
+=== Name: Meera
+mid-20s Tamil woman, neat long dark braided hair, small bindi, simple soft sage-green cotton kurta, composed confident expression, warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, soft even natural lighting, plain neutral background, front-facing three-quarter portrait, no text, no watermark
+(Character info: Mid-20s, grounded and sharp; a colleague, sister or friend who notices what others miss and speaks plainly.)
+
+=== Name: Surya
+late-20s Tamil man, relaxed navy-blue polo shirt, slightly wavy black hair, friendly expressive face with a ready grin, warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, soft even natural lighting, plain neutral background, front-facing three-quarter portrait, no text, no watermark
+(Character info: Late-20s easy-going best friend; jokes a lot, loyal, sometimes the voice of temptation, sometimes the one who shows up.)

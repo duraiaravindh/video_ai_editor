@@ -1,0 +1,12 @@
+# Thirukkural Shorts pipeline — Python 3.10+ (tested on Windows)
+google-genai>=2.33.0  # Gemini TTS speech_metadata + v1beta
+pydantic>=2.6
+edge-tts>=7.0,<8
+requests>=2.31
+python-dotenv>=1.0
+google-api-python-client>=2.120
+google-auth>=2.28
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+playwright>=1.45
+Pillow>=10.1  # caption width measurement + contact sheet
