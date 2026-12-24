@@ -1,0 +1,207 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "wisdom",
+  "kural": {
+    "number": 2,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "கற்றதனால் ஆய பயனென்கொல் வாலறிவன்",
+      "நற்றாள் தொழாஅர் எனின்."
+    ],
+    "english": "What is the use of learning if one does not worship the good feet of the Lord of pure wisdom?"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_2_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "படிப்பில் முதலிடம் வந்தா, | அறிவெல்லாம் நம்மால்தான்னு நினைச்சிடுவோமா?",
+          "en": "You top the class... | and start thinking all wisdom comes from you?",
+          "style": "curious, friendly, lightly teasing",
+          "scene": "hook",
+          "cues": [
+            {
+              "type": "sparkle",
+              "at": "முதலிடம்"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.",
+          "en": "Chapter 1, In Praise of God.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "கற்றதனால் ஆய பயனென்கொல் வாலறிவன்",
+          "en": "",
+          "style": "clear, steady and reverent recitation of a classical Tamil couplet",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "நற்றாள் தொழாஅர் எனின்.",
+          "en": "",
+          "style": "clear, steady and reverent recitation of a classical Tamil couplet",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மீனா அறிவியல் கண்காட்சியில் முதல் பரிசு! | அறிவெல்லாம் எனக்குத்தான்னு பெருமைப்பட்டா.",
+          "en": "Meena wins first prize at the science fair! | She boasts, \"All the knowledge is mine.\"",
+          "style": "bright, playful storytelling",
+          "scene": "study",
+          "label": "அறிவியல் வெற்றி",
+          "icon": "trophy",
+          "cues": [
+            {
+              "type": "sparkle",
+              "at": "முதல்"
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "வீட்டுக்குப் போற வழியில், கோயில் தீபம் கண்ணில் பட்டது. | அவள் ஒரு நிமிஷம் நின்னு சிந்திச்சா.",
+          "en": "On her way home, a temple lamp caught her eye. | She paused and thought.",
+          "style": "gentle, reflective, with a quiet pause",
+          "scene": "temple",
+          "label": "கோயில் தீபம்",
+          "icon": "lamp"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "தூய அறிவின் மூலத்தை நினைச்சு, | மீனா அமைதியா தலைவணங்கினா.",
+          "en": "Remembering the source of pure wisdom, | Meena bows her head in reverence.",
+          "style": "quiet and reverent, unhurried",
+          "scene": "prayer",
+          "label": "தூய ஞானத்துக்கு வணக்கம்",
+          "icon": "lamp"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அடுத்த நாள் புத்தகம் திறந்தப்போ, | கர்வமில்ல—பணிவோட கத்துக்க ஆரம்பிச்சா.",
+          "en": "The next day, when she opens her book, | she begins again without pride, with humility.",
+          "style": "calm, hopeful and sincere",
+          "scene": "return",
+          "label": "பணிவுடன் படிப்பு",
+          "icon": "check"
+        }
+      ],
+      "hold_after": 0.8
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "கற்றதனால் — படித்த கல்வியால். | ஆய பயன் — என்ன பயன்? வாலறிவன் நற்றாள் — தூய அறிவுடைய இறைவனின் திருவடிகள். தொழாஅர் எனின் — வணங்காவிட்டால்.",
+          "en": "By learning — through education. | What use — what is its purpose? The good feet of pure wisdom — the Lord's feet. If one does not worship them.",
+          "style": "clear and conversational, taking a small pause between meanings"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "தூய அறிவுடைய இறைவனை வணங்குறதுதான், கல்வியின் முழுப் பயன், கண்ணா!",
+          "en": "Learning finds its fullness in reverence for the Lord of pure wisdom, dear.",
+          "style": "warm, gentle and wise"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "கற்றதனால்",
+          "spoken": "படித்த கல்வியால்",
+          "en": "through learning",
+          "at": "கற்றதனால்"
+        },
+        {
+          "classic": "ஆய பயனென்கொல்",
+          "spoken": "என்ன பயன்?",
+          "en": "what use?",
+          "at": "ஆய"
+        },
+        {
+          "classic": "வாலறிவன்",
+          "spoken": "தூய அறிவுடைய இறைவன்",
+          "en": "the Lord of pure wisdom",
+          "at": "வாலறிவன்"
+        },
+        {
+          "classic": "நற்றாள் தொழாஅர் எனின்",
+          "spoken": "திருவடிகளை வணங்காவிட்டால்",
+          "en": "if one does not worship the good feet",
+          "at": "நற்றாள்"
+        }
+      ],
+      "plaque": {
+        "ta": "கல்வியின் முழுப் பயன் = தூய அறிவுக்கு வணக்கம்!",
+        "en": "Learning finds meaning in reverence for pure wisdom."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "கற்ற கல்வி, பணிவில்தான் முழுமை!",
+          "en": "Learning is made whole by humility.",
+          "style": "quiet, warm and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "அறிவுக்கு பணிவு சேர்ந்த தருணம் எது? கமெண்ட்ல சொல்லுங்க!",
+          "en": "When did humility shape your learning? Tell us in the comments!",
+          "style": "warm, curious and inviting"
+        }
+      ]
+    }
+  ]
+}

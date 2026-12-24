@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "riverbank_rescue",
+    "effect": "river_ripples",
+    "labels": [
+      "ஆற்றங்கரை உயிர்கள்",
+      "சிக்கிய சிற்றுயிர்",
+      "கருணையின் கை",
+      "விடுதலையின் நீர்"
+    ],
+    "moods": [
+      "day",
+      "storm",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      530,
+      930,
+      1.13
+    ],
+    "palette": {
+      "sky": "#A7C7C4",
+      "far": "#648A72",
+      "ground": "#726044",
+      "accent": "#4593A0",
+      "detail": "#EAD18B"
+    },
+    "character": {
+      "name": "Iniya",
+      "look": "meera",
+      "x": 310,
+      "y": 1115,
+      "scale": 0.71,
+      "appearance": {
+        "kind": "woman",
+        "skin": "#B47B55",
+        "hair": "#21150F",
+        "shirt": "#B86D53",
+        "shirt2": "#E6C56D",
+        "pants": "#41545A",
+        "shoe": "#2A1A12",
+        "headwear": "braid"
+      }
+    }
+  },
+  "kural": {
+    "number": 30,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "அந்தணர் என்போர் அறவோர்மற் றெவ்வுயிர் க்கும்",
+      "செந்தண்மை பூண்டொழுக லான்."
+    ],
+    "english": "Towards all that breathe, with seemly graciousness adorned they live; And thus to virtue's sons the name of 'Anthanar' men give"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_30_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "எப்படி எல்லா உயிரிடமும் இனிமை?",
+          "en": "How do we show kindness to every life?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "அந்தணர் என்போர் அறவோர்மற் றெவ்வுயிர் க்கும்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "செந்தண்மை பூண்டொழுக லான்.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஒரு குழந்தை எல்லா உயிரையும் பார்த்தது.",
+          "en": "A child noticed every living creature.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "ஆற்றங்கரை உயிர்கள்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "வீட்டில் பூச்சி வந்ததும் | அது ஓடவில்லை.",
+          "en": "When a small insect came inside | the child did not harm it.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "சிக்கிய சிற்றுயிர்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அவன் கருணையுடன் வெளியே அழைத்தான் | உயிர் நன்றியுடன் உயர்ந்தது.",
+          "en": "They gently guided it outside | the creature went free.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "கருணையின் கை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அறமுள்ளவர்கள் எல்லா உயிரிலும் கருணை கொண்டவர்.",
+          "en": "The virtuous show kindness to every life.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "விடுதலையின் நீர்"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "எல்லா உயிர்களிடத்திலும் செம்மையான அருளை மேற்கொண்டு ஒழுகுவதால், அறவோரே அந்தணர் எனப்படுவோர் ஆவர்.",
+          "en": "The virtuous are truly called Anthanar; because in their conduct towards all creatures they are clothed in kindness",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "அறமுள்ளவர்கள் எல்லா உயிரிலும் கருணை கொண்டவர்.",
+          "en": "The truly righteous show compassion to every living being.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "அந்தணர்",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "அந்தணர்"
+        },
+        {
+          "classic": "செந்தண்மை",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "செந்தண்மை"
+        }
+      ],
+      "plaque": {
+        "ta": "அறமுள்ளவர்கள் எல்லா உயிரிலும் கருணை கொண்டவர்.",
+        "en": "The truly righteous show compassion to every living being."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "அறமுள்ளவர்கள் எல்லா உயிரிலும் கருணை கொண்டவர்.",
+          "en": "The truly righteous show compassion to every living being.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

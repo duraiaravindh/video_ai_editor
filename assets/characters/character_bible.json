@@ -1,64 +1,82 @@
 {
-  "VeluThatha": {
-    "flow_handle": "@VeluThatha",
-    "tamil_name": "வேலு",
-    "short_bio": "Warm, witty 65-year-old grandfather; retired, has seen life, explains things with small everyday stories rather than lectures.",
-    "visual_anchor": "warm 65-year-old Tamil grandfather, white veshti, cream cotton half-sleeve shirt, neatly trimmed white moustache, short grey hair, kind wrinkled eyes, calm unhurried posture",
-    "themes": [
-      "family_home",
-      "tea_stall_friends",
-      "daily_discipline",
-      "village_heritage"
-    ],
-    "voice_role": "calm elder; the one who gently names the lesson",
-    "tamil_aliases": [
-      "தாத்தா"
-    ],
-    "tts_voice": "Algenib",
-    "tts_style": "gentle grandfather, calm smile, unhurried and warm"
-  },
-  "Arun": {
-    "flow_handle": "@Arun",
-    "tamil_name": "அருண்",
-    "short_bio": "Late-20s office-goer in the city; ambitious, a little impatient, learning the hard way about ego, money and deadlines.",
-    "visual_anchor": "late-20s Tamil man, short neat black hair, light stubble, muted olive-green casual cotton shirt with sleeves rolled, slim build, expressive face that shows stress and relief clearly",
-    "themes": [
-      "family_home",
-      "workplace_office",
-      "tea_stall_friends",
-      "daily_discipline",
-      "village_heritage"
-    ],
-    "voice_role": "relatable protagonist who makes the mistake",
-    "tts_voice": "Puck",
-    "tts_style": "young man, earnest and a little proud"
-  },
-  "Meera": {
-    "flow_handle": "@Meera",
-    "tamil_name": "மீரா",
-    "short_bio": "Mid-20s, grounded and sharp; a colleague, sister or friend who notices what others miss and speaks plainly.",
-    "visual_anchor": "mid-20s Tamil woman, neat long dark braided hair, small bindi, simple soft sage-green cotton kurta, composed confident expression",
-    "themes": [
-      "family_home",
-      "workplace_office",
-      "daily_discipline",
-      "village_heritage"
-    ],
-    "voice_role": "clear-headed counterpoint who shows the better way",
-    "tts_voice": "Leda",
-    "tts_style": "young woman, clear and kind, quietly confident"
-  },
-  "Surya": {
-    "flow_handle": "@Surya",
-    "tamil_name": "சூர்யா",
-    "short_bio": "Late-20s easy-going best friend; jokes a lot, loyal, sometimes the voice of temptation, sometimes the one who shows up.",
-    "visual_anchor": "late-20s Tamil man, relaxed navy-blue polo shirt, slightly wavy black hair, friendly expressive face with a ready grin",
-    "themes": [
-      "workplace_office",
-      "tea_stall_friends"
-    ],
-    "voice_role": "friend whose choices mirror or test the lesson",
-    "tts_voice": "Achird",
-    "tts_style": "friendly young man, casual and easy-going"
-  }
+ "VeluThatha": {
+  "flow_handle": "@VeluThatha",
+  "tamil_name": "வேலு",
+  "short_bio": "Warm, witty 65-year-old grandfather; retired, has seen life, explains things with small everyday stories rather than lectures.",
+  "visual_anchor": "warm 65-year-old Tamil grandfather, white veshti, cream cotton half-sleeve shirt, neatly trimmed white moustache, short grey hair, kind wrinkled eyes, calm unhurried posture",
+  "themes": [
+   "family_home",
+   "tea_stall_friends",
+   "daily_discipline",
+   "village_heritage"
+  ],
+  "voice_role": "calm elder; the one who gently names the lesson",
+  "tamil_aliases": [
+   "தாத்தா"
+  ],
+  "tts_voice": "Algenib",
+  "tts_style": "gentle grandfather, calm smile, unhurried and warm"
+ },
+ "Arun": {
+  "flow_handle": "@Arun",
+  "tamil_name": "அருண்",
+  "short_bio": "Late-20s office-goer in the city; ambitious, a little impatient, learning the hard way about ego, money and deadlines.",
+  "visual_anchor": "late-20s Tamil man, short neat black hair, light stubble, muted olive-green casual cotton shirt with sleeves rolled, slim build, expressive face that shows stress and relief clearly",
+  "themes": [
+   "family_home",
+   "workplace_office",
+   "tea_stall_friends",
+   "daily_discipline",
+   "village_heritage"
+  ],
+  "voice_role": "relatable protagonist who makes the mistake",
+  "tts_voice": "Puck",
+  "tts_style": "young man, earnest and a little proud"
+ },
+ "Meera": {
+  "flow_handle": "@Meera",
+  "tamil_name": "மீரா",
+  "short_bio": "Mid-20s, grounded and sharp; a colleague, sister or friend who notices what others miss and speaks plainly.",
+  "visual_anchor": "mid-20s Tamil woman, neat long dark braided hair, small bindi, simple soft sage-green cotton kurta, composed confident expression",
+  "themes": [
+   "family_home",
+   "workplace_office",
+   "daily_discipline",
+   "village_heritage"
+  ],
+  "voice_role": "clear-headed counterpoint who shows the better way",
+  "tts_voice": "Leda",
+  "tts_style": "young woman, clear and kind, quietly confident"
+ },
+ "Surya": {
+  "flow_handle": "@Surya",
+  "tamil_name": "சூர்யா",
+  "short_bio": "Late-20s easy-going best friend; jokes a lot, loyal, sometimes the voice of temptation, sometimes the one who shows up.",
+  "visual_anchor": "late-20s Tamil man, relaxed navy-blue polo shirt, slightly wavy black hair, friendly expressive face with a ready grin",
+  "themes": [
+   "workplace_office",
+   "tea_stall_friends"
+  ],
+  "voice_role": "friend whose choices mirror or test the lesson",
+  "tts_voice": "Achird",
+  "tts_style": "friendly young man, casual and easy-going"
+ },
+ "Valluvar": {
+  "flow_handle": "@Valluvar",
+  "tamil_name": "வள்ளுவர்",
+  "tamil_aliases": [
+   "திருவள்ளுவர்"
+  ],
+  "short_bio": "Thiruvalluvar, the ancient Tamil poet-sage, quietly visiting today's world to guide people with his own Kural; calm, kind, never preachy.",
+  "visual_anchor": "wise elderly Tamil poet-sage, long flowing white beard, white hair in a simple topknot, calm kind eyes, plain clean forehead with no marks, plain white cotton shawl wrapped over both shoulders and chest, white veshti, no beads, no necklace, no jewellery, holding a palm-leaf manuscript and iron stylus",
+  "themes": [
+   "family_home",
+   "workplace_office",
+   "village_heritage",
+   "daily_discipline"
+  ],
+  "voice_role": "the poet himself, explaining his Kural through the listener's own life",
+  "tts_voice": "Charon",
+  "tts_style": "Thiruvalluvar himself: deep, calm, kind and unhurried; simple modern spoken Tamil with quiet dignity"
+ }
 }

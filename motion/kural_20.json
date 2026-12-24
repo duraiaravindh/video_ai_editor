@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "reservoir_gate",
+    "effect": "spillway_flow",
+    "labels": [
+      "நகர நீர்த்தேக்கம்",
+      "தாழ்ந்த நீர்மட்டம்",
+      "திறந்த மதகு",
+      "ஓடும் நகரம்"
+    ],
+    "moods": [
+      "day",
+      "storm",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      530,
+      915,
+      1.16
+    ],
+    "palette": {
+      "sky": "#92B5C0",
+      "far": "#647A7B",
+      "ground": "#655A4A",
+      "accent": "#398B9F",
+      "detail": "#F0D082"
+    },
+    "character": {
+      "name": "Rithika",
+      "look": "meera",
+      "x": 310,
+      "y": 1110,
+      "scale": 0.72,
+      "appearance": {
+        "kind": "woman",
+        "skin": "#C08A68",
+        "hair": "#231612",
+        "shirt": "#3A7085",
+        "shirt2": "#E6BD63",
+        "pants": "#394952",
+        "shoe": "#2A1A12",
+        "headwear": "helmet"
+      }
+    }
+  },
+  "kural": {
+    "number": 20,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "நீர்இன்று அமையாது உலகெனின் யார்யார்க்கும்",
+      "வான்இன்று அமையாது ஒழுக்கு."
+    ],
+    "english": "When water fails, functions of nature cease, you say; Thus when rain fails, no men can walk in 'duty's ordered way'"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_20_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "உயிர் வாழ நீர் எங்கே?",
+          "en": "Where can life go without water?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "நீர்இன்று அமையாது உலகெனின் யார்யார்க்கும்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "வான்இன்று அமையாது ஒழுக்கு.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "குடம் காலியாகியது | வீடு உலகத்தோடு நின்றது.",
+          "en": "The pot was empty | the whole household came to a standstill.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "நகர நீர்த்தேக்கம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "சாலை ஓடவில்லை | நடைமுறைகள் நிறுத்தப்பட்டன.",
+          "en": "The streets fell quiet | daily life stopped.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "தாழ்ந்த நீர்மட்டம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை பெய்ததும் | ஓடும் நீரும் வாழ்க்கையும் மறுபடியும் தொடங்கின.",
+          "en": "Rain fell | flowing water and life began again.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "திறந்த மதகு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "நீரும் மழையும் உலகின் செயலுக்கு அடிப்படை.",
+          "en": "Rain and water keep the world moving.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "ஓடும் நகரம்"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "எப்படிப்பட்டவர்க்கும் நீர் இல்லாமல் உலக வாழ்க்கை நடைபெறாது என்றால், மழை இல்லையானால் ஒழுக்கமும் நிலைபெறாமல் போகும்",
+          "en": "If it be said that the duties of life cannot be discharged by any person without water, so without rain there cannot be the flowing of water",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "நீர் இல்லையெனில் வாழ்க்கை நின்று விடும்.",
+          "en": "Without rain, life and order cannot continue.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "நீர்இன்று",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "நீர்இன்று"
+        },
+        {
+          "classic": "வான்இன்று",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "வான்இன்று"
+        }
+      ],
+      "plaque": {
+        "ta": "நீர் இல்லையெனில் வாழ்க்கை நின்று விடும்.",
+        "en": "Without rain, life and order cannot continue."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "நீர் இல்லையெனில் வாழ்க்கை நின்று விடும்.",
+          "en": "Without rain, life and order cannot continue.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

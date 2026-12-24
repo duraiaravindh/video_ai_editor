@@ -99,15 +99,30 @@ def build_segments(kural: dict, script: dict, fast: bool = False) -> list[dict]:
     normal = config.TTS_FAST_RATE if fast else config.TTS_RATE
     kural_rate = config.TTS_RATE if fast else config.TTS_KURAL_RATE
     lines, styles = verse_lines(kural), script.get("voice_styles") or {}
+    # "narrator": a character id who speaks every narrated part (e.g. Thiruvalluvar telling his
+    # own Kural); the parts keep the script's narrator/part styles, only the voice changes.
+    narr = script.get("narrator") or None
     segments = [{"key": "kural", "text": "\n".join(lines), "speak": ",\n".join(lines), "rate": kural_rate,
-                 "turns": [{"speaker": None, "text": " <short pause> ".join(lines),
+                 "turns": [{"speaker": narr, "text": " <short pause> ".join(lines),
                             "style": _style(None, "kural", fast, styles)}]}]
+    # "speakers": {part: character id or "Narrator"} — the whole line is that one voice, so
+    # quote marks inside it ("எல்லாமே நான் தான்"னு) are never mistaken for a character's quote.
+    forced = script.get("speakers") or {}
     for key in script_parts(script)[1:]:
+        if key in forced:
+            who = None if forced[key] in (None, "", NARRATOR) else forced[key]
+            text = script[key].strip()
+            segments.append({"key": key, "text": text, "rate": normal, "speaker": who or narr,
+                             "turns": [{"speaker": who or narr, "text": text,
+                                        "style": _style(who if who != narr else None, key, fast, styles)}],
+                             "speak": text})
+            continue
         d = split_dialogue(script[key], script.get("cast"))
-        turns = [{"speaker": who, "text": words, "style": _style(who, key, fast, styles)}
+        turns = [{"speaker": who or narr, "text": words,
+                  "style": _style(who if who != narr else None, key, fast, styles)}
                  for who, words in d["turns"] if words.strip()]
         segments.append({"key": key, "text": d["display"], "rate": normal, "turns": turns,
-                         "speaker": d["speaker"] if d["label"] or key == "dialogue_line" else None,
+                         "speaker": (d["speaker"] if d["label"] or key == "dialogue_line" else None) or narr,
                          "speak": " ".join(t["text"] for t in turns)})
     return segments
 
@@ -421,9 +436,37 @@ def _http_code(exc: BaseException) -> int | None:
     return None
 
 
-def _gemini_request(turns: list[dict], voices: dict[str, str], out_wav: Path) -> None:
+class GeminiModelUnavailable(NonRetryableError):
+    """This TTS model can't be used today (its free daily quota is used up, or it refused the
+    request as a model) — the next backup model is tried."""
+
+
+_gemini_unavailable: set[str] = set()  # models found used-up/refusing during this run
+_gemini_legacy: set[str] = set()  # older models that refuse speech_metadata (classic prompt instead)
+
+
+def _legacy_prompt(turns: list[dict]) -> str:
+    """Classic multi-speaker TTS prompt for models without speech_metadata: a short delivery
+    note (not spoken), then 'Speaker: line' rows whose speaker labels pick the voices."""
+    styles = {}
+    for t in turns:
+        styles.setdefault(t["speaker"], t["style"])
+    note = "; ".join(f"{name} speaks as: {style}" for name, style in styles.items())
+    rows = "\n".join(f"{t['speaker']}: {t['text']}" for t in turns)
+    return f"Read this Tamil conversation aloud exactly as written. {note}.\n\n{rows}"
+
+
+def gemini_tts_models() -> list[str]:
+    """The main TTS model, then the backups, minus any already found used up this run."""
+    return [m for m in [config.GEMINI_TTS_MODEL, *config.GEMINI_TTS_BACKUP_MODELS]
+            if m not in _gemini_unavailable]
+
+
+def _gemini_request(turns: list[dict], voices: dict[str, str], out_wav: Path,
+                    model: str | None = None) -> None:
     """One Gemini TTS request → WAV. The spoken text is exactly turns[i]["text"]; who says it
     and how go only in speech_metadata (speaker, style)."""
+    model = model or config.GEMINI_TTS_MODEL
     global _gemini_client, _gemini_last_call
     from google import genai
     from google.genai import types
@@ -442,26 +485,36 @@ def _gemini_request(turns: list[dict], voices: dict[str, str], out_wav: Path) ->
             for name, voice in voices.items()]))
     if config.GEMINI_TTS_LANGUAGE:
         speech.language_code = config.GEMINI_TTS_LANGUAGE
-    parts = [types.Part(text=t["text"], speech_metadata=types.SpeechMetadata(
-        speaker=t["speaker"], style=t["style"])) for t in turns]
+    if model in _gemini_legacy:
+        parts = [types.Part(text=_legacy_prompt(turns))]
+    else:
+        parts = [types.Part(text=t["text"], speech_metadata=types.SpeechMetadata(
+            speaker=t["speaker"], style=t["style"])) for t in turns]
     try:
         resp = _gemini_client.models.generate_content(
-            model=config.GEMINI_TTS_MODEL, contents=[types.Content(role="user", parts=parts)],
+            model=model, contents=[types.Content(role="user", parts=parts)],
             config=types.GenerateContentConfig(response_modalities=["AUDIO"], speech_config=speech))
     except Exception as exc:  # noqa: BLE001
         code, text = _http_code(exc), str(exc)
         quotas = re.findall(r"quotaId['\"]?:\s*['\"]([^'\"]+)", text)
         if code == 429:
             if any("PerDay" in q for q in quotas):
-                raise NonRetryableError(f"Gemini TTS free daily quota is used up ({', '.join(quotas)}) "
-                                        "— it resets tomorrow") from exc
+                raise GeminiModelUnavailable(f"{model}: free daily quota is used up "
+                                             f"({', '.join(quotas)}) — it resets tomorrow") from exc
             delay = re.search(r"retryDelay['\"]?:\s*['\"](\d+(?:\.\d+)?)s", text)
             wait = float(delay.group(1)) + 2 if delay else 20.0
             log.info("Gemini TTS rate limit (%s) — waiting %.0fs", ", ".join(quotas) or "per minute", wait)
             time.sleep(wait)
             raise RuntimeError(f"Gemini TTS rate limited ({', '.join(quotas) or '429'})") from exc
-        if code in (400, 401, 403, 404):
-            raise NonRetryableError(f"Gemini TTS ({config.GEMINI_TTS_MODEL}) refused: {text[:600]}") from exc
+        if code == 400 and "metadata is not supported" in text.lower() and model not in _gemini_legacy:
+            log.info("%s has no speech_metadata — using the classic multi-speaker prompt", model)
+            _gemini_legacy.add(model)
+            _gemini_last_call = time.monotonic()
+            return _gemini_request(turns, voices, out_wav, model)
+        if code in (400, 403, 404):
+            raise GeminiModelUnavailable(f"Gemini TTS ({model}) refused: {text[:600]}") from exc
+        if code == 401:
+            raise NonRetryableError(f"Gemini TTS: the API key was rejected: {text[:300]}") from exc
         raise
     finally:
         _gemini_last_call = time.monotonic()  # spacing counts from the END of a request
@@ -524,7 +577,7 @@ def _synth_segment(seg: dict, work_dir: Path, provider: str) -> tuple[Path, list
     if provider == "gemini":
         turns, voices = _gemini_turns(seg)
         audio = work_dir / f"seg_{key}.gemini.wav"
-        signature = {"model": config.GEMINI_TTS_MODEL, "turns": turns, "voices": voices}
+        signature = {"turns": turns, "voices": voices}  # any Gemini TTS model's take is reusable
     elif provider == "azure":
         spoken = fix_pronunciation(seg["speak"], "azure")
         audio = work_dir / f"seg_{key}.azure.wav"
@@ -534,21 +587,35 @@ def _synth_segment(seg: dict, work_dir: Path, provider: str) -> tuple[Path, list
         audio = work_dir / f"seg_{key}.mp3"
         signature = {"text": spoken, "rate": seg["rate"], "voice": config.TTS_VOICE}
     meta = read_json(meta_path, {})
-    if audio.exists() and meta.get("signature") == signature:
+    saved = {k: v for k, v in (meta.get("signature") or {}).items() if not (provider == "gemini" and k == "model")}
+    if audio.exists() and saved == signature:  # (older Gemini takes stored the model; any model is fine)
         return audio, meta["boundaries"]
     boundaries: list[dict] = []  # Gemini/Azure: no timing marks, captions spread by length
+    model = None
     if provider == "gemini":
-        def once():
-            _gemini_request(turns, voices, audio)
-            _check_length(audio, " ".join(t["text"] for t in turns), f"Gemini TTS '{key}'")
-        retry(once, what=f"Gemini TTS '{key}'")
-        log.info("Gemini TTS '%s': %s", key, " | ".join(f"{t['speaker']}: {t['text']}" for t in turns))
+        problems = []
+        for model in gemini_tts_models():
+            def once(m=model):
+                _gemini_request(turns, voices, audio, m)
+                _check_length(audio, " ".join(t["text"] for t in turns), f"Gemini TTS '{key}'")
+            try:
+                retry(once, what=f"Gemini TTS '{key}' ({model})")
+                break
+            except GeminiModelUnavailable as exc:
+                _gemini_unavailable.add(model)
+                problems.append(str(exc)[:160])
+                log.warning("%s — trying the next Gemini TTS model", str(exc)[:200])
+        else:
+            raise NonRetryableError("Every Gemini TTS model is unavailable today: " + " | ".join(problems)
+                                    if problems else "No Gemini TTS model is configured")
+        log.info("Gemini TTS '%s' (%s): %s", key, model,
+                 " | ".join(f"{t['speaker']}: {t['text']}" for t in turns))
     elif provider == "azure":
         retry(_azure_request, spoken, seg["rate"], audio, what=f"Azure Speech '{key}'")
     else:
         boundaries = retry(lambda: asyncio.run(_synth_async(spoken, seg["rate"], audio)),
                            what=f"edge-tts '{key}'")
-    write_json_atomic(meta_path, {"signature": signature, "boundaries": boundaries})
+    write_json_atomic(meta_path, {"signature": signature, "boundaries": boundaries, "model": model})
     return audio, boundaries
 
 
@@ -671,7 +738,8 @@ def tts_test(kural: dict, script: dict, out_wav: Path) -> dict:
     work_dir = config.kural_temp_dir(kural["number"])
     work_dir.mkdir(parents=True, exist_ok=True)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
-    report = [f"Gemini TTS test — model {config.GEMINI_TTS_MODEL} (api {config.GEMINI_TTS_API_VERSION})",
+    report = [f"Gemini TTS test — model {config.GEMINI_TTS_MODEL}, backups "
+              f"{', '.join(config.GEMINI_TTS_BACKUP_MODELS) or 'none'} (api {config.GEMINI_TTS_API_VERSION})",
               f"Voices: Narrator={config.GEMINI_TTS_NARRATOR_VOICE}, VeluThatha={config.GEMINI_TTS_THATHA_VOICE}",
               "Each line: speaker [style] → the exact text spoken (nothing else is spoken).", ""]
     pieces, turns_all = [], []
@@ -869,10 +937,25 @@ def caption_text(seg: dict) -> str:
     return seg["text"] if seg["key"] == "kural" else split_dialogue(seg["text"])["display"]
 
 
+def _word_spans(seg: dict) -> list[list[float]] | None:
+    """Exact [start, end] per caption word (from align.py, relative to the segment start), or
+    None when the voice wasn't word-timed (then everything is spread by length)."""
+    ws = seg.get("words")
+    return ws if ws and len(ws) == len(caption_text(seg).split()) else None
+
+
 def _sentence_spans(seg: dict) -> list[tuple[str, float, float]]:
     """(sentence, start, end) relative to the segment start."""
     sentences = _split_sentences(caption_text(seg))
     speech_len = seg["speech_end"] - seg["start"]
+    ws = _word_spans(seg)
+    if ws:
+        out, i = [], 0
+        for sentence in sentences:
+            n = len(sentence.split())
+            out.append((sentence, ws[i][0], ws[i + n - 1][1]))
+            i += n
+        return out
     sb = [b for b in seg.get("boundaries", []) if b["type"] == "SentenceBoundary"]
     if sb and len(sb) == len(sentences):
         spans = [(b["offset"], min(b["offset"] + b["duration"], speech_len)) for b in sb]
@@ -881,15 +964,27 @@ def _sentence_spans(seg: dict) -> list[tuple[str, float, float]]:
     return [(t, a, b) for t, (a, b) in zip(sentences, spans)]
 
 
+def _piece_spans(seg: dict) -> list[tuple[str, float, float, list | None, bool]]:
+    """Caption chunks (text, start, end, exact word spans or None, first of its sentence),
+    relative to the segment start: word-timed when possible, else spread by length."""
+    ws, out, i = _word_spans(seg), [], 0
+    for sentence, s0, s1 in _sentence_spans(seg):
+        pieces = _chunk_words(sentence, config.MAX_CAPTION_CHARS, size=_part_font(seg["key"]))
+        if ws:
+            for k, piece in enumerate(pieces):
+                n = len(piece.split())
+                out.append((piece, ws[i][0], ws[i + n - 1][1], ws[i:i + n], k == 0))
+                i += n
+        else:
+            out += [(piece, c0, c1, None, k == 0)
+                    for k, (piece, (c0, c1)) in enumerate(zip(pieces, _proportional(pieces, s0, s1)))]
+    return out
+
+
 def speech_beats(seg: dict) -> list[tuple[float, bool]]:
     """Absolute times where a caption phrase starts in this segment, and whether it also
     starts a sentence — natural places for a picture cut or a punch-in."""
-    beats = []
-    for sentence, s0, s1 in _sentence_spans(seg):
-        pieces = _chunk_words(sentence, config.MAX_CAPTION_CHARS, size=_part_font(seg["key"]))
-        for k, (c0, _) in enumerate(_proportional(pieces, s0, s1)):
-            beats.append((round(seg["start"] + c0, 3), k == 0))
-    return beats
+    return [(round(seg["start"] + c0, 3), first) for _, c0, _, _, first in _piece_spans(seg)]
 
 
 def _timed_chunks(seg: dict) -> list[tuple[float, float, str, float]]:
@@ -898,10 +993,10 @@ def _timed_chunks(seg: dict) -> list[tuple[float, float, str, float]]:
     start is CAPTION_LEAD early; end may be stretched to close gaps; speech_end is when the
     chunk's words have been heard (used for the gold active word)."""
     chunks: list[tuple[float, float, str]] = []
-    for sentence, s0, s1 in _sentence_spans(seg):
-        pieces = _chunk_words(sentence, config.MAX_CAPTION_CHARS, size=_part_font(seg["key"]))
-        for piece, (c0, c1) in zip(pieces, _proportional(pieces, s0, s1)):
-            chunks.append((seg["start"] + c0, seg["start"] + c1, piece))
+    word_times = []
+    for piece, c0, c1, ws, _ in _piece_spans(seg):
+        chunks.append((seg["start"] + c0, seg["start"] + c1, piece))
+        word_times.append([[seg["start"] + a, seg["start"] + b] for a, b in ws] if ws else None)
 
     # Lead the audio slightly; close small gaps so captions don't flicker; hold the last one.
     lead = config.CAPTION_LEAD
@@ -914,7 +1009,7 @@ def _timed_chunks(seg: dict) -> list[tuple[float, float, str, float]]:
         else:
             c1 = min(seg["speech_end"] + 0.25, seg["end"])
         start = max(c0 - lead, 0.0)
-        fixed.append((start, max(c1, start + 0.3), text, spoken_end))
+        fixed.append((start, max(c1, start + 0.3), text, spoken_end, word_times[i]))
     return fixed
 
 
@@ -944,15 +1039,20 @@ def _chunk_layout(text: str, size: float) -> tuple[int | None, str]:
 
 
 def _active_word_events(c0: float, c1: float, speech_end: float, text: str, active: str,
-                        size: float) -> list[tuple[float, float, str, str]]:
+                        size: float, word_times: list | None = None) -> list[tuple[float, float, str, str]]:
     """One caption chunk → events (start, end, text, size tag) where the word being spoken is
-    gold and the rest white."""
+    gold and the rest white. word_times: exact [start, end] per word (absolute), if known."""
     words = text.split()
     break_at, fs = _chunk_layout(text, size)
     if len(words) < 2:
         return [(c0, c1, _markup(words, None, 0, active), fs)]
-    # the words are heard from c0 + lead to speech_end; highlight leads by the same amount
-    spans = _proportional(words, c0, max(speech_end - config.CAPTION_LEAD, c0 + 0.2))
+    if word_times and len(word_times) == len(words):
+        # gold lands exactly as each word is heard (a hair early, like the captions)
+        spans = [(max(c0, a - config.CAPTION_LEAD), b) for a, b in word_times]
+        spans[0] = (c0, spans[0][1])
+    else:
+        # the words are heard from c0 + lead to speech_end; highlight leads by the same amount
+        spans = _proportional(words, c0, max(speech_end - config.CAPTION_LEAD, c0 + 0.2))
     events = []
     for j, (w0, _) in enumerate(spans):
         end = spans[j + 1][0] if j + 1 < len(spans) else c1
@@ -1128,12 +1228,99 @@ def bounds_problems(bounds: dict) -> tuple[list[str], dict[str, int]]:
     return problems, worst
 
 
+# --------------------------------------------------------------------------- headline
+_PUNCT = re.compile(r"[\s.,!?;:'\"“”‘’()\-–—…]+")
+
+
+def headline_specs(kural: dict, timings: dict) -> list[dict]:
+    """Every pop-up word: kural["headline_pops"] (a list, e.g. 3-4 words across the episode)
+    or the single kural["headline"]. Overlapping pops are dropped."""
+    if not config.HEADLINE:
+        return []
+    style = kural.get("headline_style") or {}
+    out: list[dict] = []
+    for spec in kural.get("headline_pops") or ([kural["headline"]] if kural.get("headline") else []):
+        head = headline_spec({"headline": {**style, **spec} if isinstance(spec, dict) else spec},
+                             timings)
+        if head and (not out or head["start"] >= out[-1]["end"]):
+            out.append(head)
+        elif head:
+            log.warning("Headline %r overlaps %r — skipped", head["text"], out[-1]["text"])
+    for prev, nxt in zip(out, out[1:]):
+        prev["end"] = min(prev["end"], nxt["start"] - 0.05)
+    return out
+
+
+def headlines_of(timings: dict) -> list[dict]:
+    """The pop-up words saved in timings.json (new list form, or the older single one)."""
+    if timings.get("headlines"):
+        return timings["headlines"]
+    return [timings["headline"]] if timings.get("headline") else []
+
+
+def headline_spec(kural: dict, timings: dict) -> dict | None:
+    """Where and when the big headline word appears, or None.
+
+    kural["headline"] (copied from the script) is a string or {"text", "part", "colour",
+    "word", "y", "size"}; part defaults to the hook; "word" = the spoken word to land on when
+    it differs from the text shown (யார்? ↔ யாரு). It lands exactly as that word is heard
+    (word timing), or at the matching share of the line when the voice wasn't word-timed."""
+    spec = kural.get("headline")
+    if not config.HEADLINE or not spec:
+        return None
+    if isinstance(spec, str):
+        spec = {"text": spec}
+    text = " ".join(str(spec.get("text", "")).split())
+    part = spec.get("part") or "hook_line"
+    seg = next((s for s in timings["segments"] if s["key"] == part), None)
+    if not text or seg is None:
+        log.warning("Headline %r skipped: no %s part", text, part)
+        return None
+    tokens = [_PUNCT.sub("", t) for t in caption_text(seg).split()]
+    first = _PUNCT.sub("", (spec.get("word") or text).split()[0])
+    idx = next((i for i, t in enumerate(tokens) if t == first), None)
+    if idx is None:
+        idx = next((i for i, t in enumerate(tokens) if first and (first in t or t in first) and t), 0)
+    ws = _word_spans(seg)
+    if ws:
+        at = seg["start"] + ws[idx][0]
+    else:
+        share = len(" ".join(tokens[:idx])) / max(len(" ".join(tokens)), 1)
+        at = seg["start"] + share * (seg["speech_end"] - seg["start"])
+    start = max(seg["start"], at - 0.05)
+    end = min(seg["end"], start + config.HEADLINE_MAX_SECONDS)
+    if end - start < 0.8:
+        end = start + 0.8
+    head = {"text": text, "part": part, "start": round(start, 3), "end": round(end, 3),
+            "colour": spec.get("colour") or config.HEADLINE_COLOR_HEX}
+    for key in ("y", "size"):
+        if spec.get(key):
+            head[key] = int(spec[key])
+    return head
+
+
 # --------------------------------------------------------------------------- ASS builder
 def build_ass(kural: dict, timings: dict, out_path: Path) -> Path:
     """Write the .ass subtitle file, check its real pixel bounds, and tighten + rebuild if
     anything spills out of the safe zone (up to 3 tries). Bounds go to caption_bounds.json."""
     global _WIDTH_SHRINK, _KURAL_SHRINK
     _WIDTH_SHRINK = _KURAL_SHRINK = 0
+    from align import add_word_timings
+
+    # exact word timing for voices without it (once per voice; saved in timings.json)
+    changed = add_word_timings(timings, Path(out_path).parent, caption_text)
+    heads = headline_specs(kural, timings)  # the renderer plays a soft hit at each start
+    if heads != headlines_of(timings) or "headline" in timings:
+        timings.pop("headline", None)
+        if heads:
+            timings["headlines"] = heads
+            for head in heads:
+                log.info("Headline: %s at %.2fs (%s)", head["text"], head["start"], head["part"])
+        else:
+            timings.pop("headlines", None)
+        changed = True
+    if changed:
+        write_json_atomic(Path(out_path).parent / "timings.json", timings)
     video_end = timings["duration"] + config.TAIL_SECONDS
     for attempt in range(1, 4):
         _write_ass(kural, timings, out_path)
@@ -1172,8 +1359,8 @@ def _write_ass(kural: dict, timings: dict, out_path: Path) -> Path:
                  "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
                  "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding")
 
-    def style(name, size, colour, align, margin_v, border=5.0, shadow_px=2, margin_h=mh):
-        return (f"Style: {name},{font},{size},{colour},{white},{outline},{shadow},-1,0,0,0,"
+    def style(name, size, colour, align, margin_v, border=5.0, shadow_px=2, margin_h=mh, face=None):
+        return (f"Style: {name},{face or font},{size},{colour},{white},{outline},{shadow},-1,0,0,0,"
                 f"100,100,0,0,1,{border},{shadow_px},{align},{margin_h},{margin_h},{margin_v},1")
 
     styles = [
@@ -1183,6 +1370,8 @@ def _write_ass(kural: dict, timings: dict, out_path: Path) -> Path:
         style("Body", config.SUB_FONT_SIZE, white, 2, mv, border=config.SUB_OUTLINE, shadow_px=3),
         style("Closing", config.SUB_FINAL_FONT_SIZE, white, 2, mv, border=config.SUB_OUTLINE,
               shadow_px=3),
+        style("Headline", config.HEADLINE_FONT_SIZE, _ass_colour(config.HEADLINE_COLOR_HEX), 5, 0,
+              border=6, shadow_px=4, margin_h=40, face=config.HEADLINE_FONT_NAME),
     ]
     h = config.CAPTION_ACTIVE_HEX.lstrip("#")
     active = f"&H{h[4:6]}{h[2:4]}{h[0:2]}&".upper()  # ASS inline colour is &HBBGGRR&
@@ -1229,9 +1418,9 @@ def _write_ass(kural: dict, timings: dict, out_path: Path) -> Path:
             style_name = "Closing" if final else "Body"
             size = _part_font(key)
             chunks = _timed_chunks(seg)
-            for i, (c0, c1, text, spoken_end) in enumerate(chunks):
+            for i, (c0, c1, text, spoken_end, word_times) in enumerate(chunks):
                 last_final = final and i == len(chunks) - 1
-                words = _active_word_events(c0, c1, spoken_end, text, active, size)
+                words = _active_word_events(c0, c1, spoken_end, text, active, size, word_times)
                 for j, (w0, w1, shown, fs) in enumerate(words):
                     tags = "\\q2" + fs
                     if j == 0:
@@ -1244,6 +1433,23 @@ def _write_ass(kural: dict, timings: dict, out_path: Path) -> Path:
                     event(c1, video_end, style_name,
                           f"{{\\1c{active}}}" + _markup(text.split(), break_at, None, active),
                           tags=f"\\q2{fs}\\fscx104\\fscy104\\t(0,160,\\fscx100\\fscy100)")
+
+    for head in (headlines_of(timings) if config.HEADLINE else []):
+        # big gold word slams in (170% → 94% → 100%) with a soft glow behind it
+        size = head.get("size") or config.HEADLINE_FONT_SIZE
+        width = text_px(head["text"], size, 6)
+        if width > config.VIDEO_W - 220:
+            size = int(size * (config.VIDEO_W - 220) / width)
+        h = head["colour"].lstrip("#")
+        colour = f"&H{h[4:6]}{h[2:4]}{h[0:2]}&".upper()
+        y = head.get("y") or config.HEADLINE_Y
+        slam = (f"\\an5\\pos({config.VIDEO_W // 2},{y})\\fs{size}\\frz-2"
+                f"\\fscx170\\fscy170\\t(0,160,\\fscx94\\fscy94)\\t(160,260,\\fscx100\\fscy100)"
+                f"\\fad(90,260)")
+        event(head["start"], head["end"], "Headline", _ass_text(head["text"]),
+              tags=slam + f"\\1a&HFF&\\bord16\\blur14\\3c{colour}\\shad0", layer=2)
+        event(head["start"], head["end"], "Headline", _ass_text(head["text"]),
+              tags=slam + f"\\1c{colour}", layer=3)
 
     content = "\n".join([
         "[Script Info]",

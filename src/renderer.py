@@ -21,6 +21,7 @@ import logging
 import math
 import os
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 import config
@@ -198,7 +199,7 @@ def _flow_chains(i: int, shot: dict, L: float, start: float, segments: list[dict
     W, H, FPS = config.VIDEO_W, config.VIDEO_H, config.VIDEO_FPS
     fill = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
     base = (f"[{i}:v]{_fit_filter(shot, L)},fps={FPS},trim=duration={L:.3f},setpts=PTS-STARTPTS"
-            f"{_zoom_crop(config.FLOW_CROP_ZOOM, 0.5, config.FLOW_CROP_ANCHOR)}")
+            f"{_zoom_crop(config.FLOW_CROP_ZOOM if shot.get('source') == 'flow_clip' else 1.0, 0.5, config.FLOW_CROP_ANCHOR)}")
     if shot.get("part") == "kural":
         # Slow push-in 1.0 → KURAL_ZOOM_END on a 2x canvas (smooth, no zoompan jitter).
         frames = max(math.ceil(L * FPS), 1)
@@ -227,8 +228,10 @@ def _video_inputs(shots: list[dict], slots: list[float],
     chains: list[str] = []
     for i, (shot, L) in enumerate(zip(shots, lengths)):
         if shot["kind"] == "video" and shot.get("fit"):
-            # Flow scene clip: never loop it, never keep its audio.
-            inputs += ["-an", "-i", shot["path"]]
+            # Flow scene clip: never loop it, never keep its audio. "max_seconds": use only
+            # the start of it (e.g. the first 4 s of an earlier clip as the opener).
+            cap = ["-t", f"{shot['max_seconds']:.3f}"] if shot.get("max_seconds") else []
+            inputs += ["-an", *cap, "-i", shot["path"]]
             chains += _flow_chains(i, shot, L, starts[i], segments)
         elif shot["kind"] == "video":
             inputs += ["-an", "-stream_loop", "-1", "-ss", f"{shot.get('start', 0):.2f}",
@@ -271,13 +274,81 @@ def _badge_filter(work_dir: Path) -> str | None:
             ":x=w-tw-36:y=h-th-60")
 
 
+FX_PEAK = {"light_leak_gold": 0.8, "sparkles_gold": 0.3}  # when each overlay is brightest (s)
+
+
+def fx_plan(fx: list | None, part_cuts: dict, segments: list[dict], total: float) -> list[dict]:
+    """Glow overlays to blend in: [{"path", "start", "name"}].
+
+    fx None = the default: a gold light leak peaking on the cut into the hook, sparkles as the
+    punchline starts. A script may give its own list of {"file", "at", "offset"} ("at" = a
+    narration part, which means the cut into it, or seconds); [] = none."""
+    if not config.FX_OVERLAYS:
+        return []
+    if fx is None:
+        fx = [{"file": "light_leak_gold", "at": "hook_line"},
+              {"file": "sparkles_gold", "at": next((p for p in ("punchline", "closing_line")
+                                                    if any(s["key"] == p for s in segments)), None)}]
+    seg_start = {s["key"]: s["start"] for s in segments}
+    out = []
+    for item in fx:
+        name = str(item.get("file", "")).removesuffix(".mp4")
+        path = config.FX_DIR / f"{name}.mp4"
+        at = item.get("at")
+        if isinstance(at, (int, float)):
+            t = float(at)
+        elif at in part_cuts:
+            t = part_cuts[at]
+        elif at in seg_start:
+            t = seg_start[at]
+        else:
+            continue
+        if not path.exists():
+            log.warning("Overlay %s missing — run: python tools/make_fx.py", path.name)
+            continue
+        start = t - FX_PEAK.get(name, 0.0) + float(item.get("offset", 0.0))
+        start = min(max(start, 0.0), max(total - 1.0, 0.0))
+        out.append({"path": path, "start": round(start, 3), "name": name})
+    return out
+
+
+def _fx_chains(fx: list[dict], first_idx: int, total: float) -> tuple[list, list]:
+    """Inputs + filter chains that screen-blend the overlays onto [base] → [basefx]."""
+    W, H, FPS = config.VIDEO_W, config.VIDEO_H, int(config.VIDEO_FPS)
+    inputs, chains, labels = [], [], []
+    for k, item in enumerate(fx):
+        inputs += ["-i", item["path"]]
+        chains.append(f"[{first_idx + k}:v]fps={FPS},scale={W // 2}:{H // 2},format=gbrp,"
+                      f"setpts=PTS-STARTPTS,tpad=start_duration={item['start']:.3f}:color=black,"
+                      f"tpad=stop=-1:color=black,trim=duration={total:.3f},settb=1/{FPS}[fx{k}]")
+        labels.append(f"fx{k}")
+    while len(labels) > 1:  # overlays that overlap simply add their light
+        a, b = labels.pop(0), labels.pop(0)
+        chains.append(f"[{a}][{b}]blend=all_mode=screen[{a}{b}]")
+        labels.insert(0, f"{a}{b}")
+    chains.append(f"[{labels[0]}]scale={W}:{H},format=gbrp[fxall]")
+    chains.append(f"[base]format=gbrp[basergb]")
+    chains.append(f"[basergb][fxall]blend=all_mode=screen:all_opacity={config.FX_OPACITY},"
+                  f"format=yuv420p[basefx]")
+    return inputs, chains
+
+
 def _build_command(timings: dict, manifest: dict, voice: Path, ass_path: Path,
-                   out_path: Path, bgm_file: Path | None = None) -> list:
+                   out_path: Path, bgm_file: Path | None = None, fx: list | None = None) -> list:
     shots = manifest["shots"]
     total = timings["duration"] + config.TAIL_SECONDS
     slots, part_cuts = cut_plan(shots, timings["segments"], total)
     inputs, chains = _video_inputs(shots, slots, timings["segments"])
     next_idx = len(shots)
+    base = "base"
+    overlays = fx_plan(fx, part_cuts, timings["segments"], total)
+    if overlays:
+        fx_in, fx_chains = _fx_chains(overlays, next_idx, total)
+        inputs += fx_in
+        chains += fx_chains
+        next_idx += len(overlays)
+        base = "basefx"
+        log.info("Overlays: %s", ", ".join(f"{o['name']} @ {o['start']:.1f}s" for o in overlays))
 
     # Light dim while the Kural is on screen, then captions (the Kural card lives in the .ass).
     kural_seg = next((s for s in timings["segments"] if s["key"] == "kural"), None)
@@ -291,8 +362,56 @@ def _build_command(timings: dict, manifest: dict, voice: Path, ass_path: Path,
     post.append(subs)
     if config.FLOW_CORNER_BADGE and any(sh.get("source") == "flow_override" for sh in shots):
         post.append(_badge_filter(ass_path.parent))
-    chains.append(f"[base]{','.join(post)}[vout]")
+    post.append("setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv")
+    chains.append(f"[{base}]{','.join(post)}[vout]")
 
+    a_in, a_chains = _audio_graph(timings, voice, bgm_file, overlays, part_cuts, total, next_idx)
+    gain = _mix_gain(timings, voice, bgm_file, overlays, part_cuts, total)
+    if abs(gain) >= 0.1:
+        a_chains[-1] = a_chains[-1].replace("alimiter=", f"volume={gain:.2f}dB,alimiter=")
+    inputs += a_in
+    chains += a_chains
+
+    return [
+        config.FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
+        *inputs,
+        "-filter_complex", ";".join(chains),
+        "-map", "[vout]", "-map", "[aout]",
+        "-t", f"{total:.3f}", "-r", config.VIDEO_FPS,
+        "-c:v", "libx264", "-preset", config.X264_PRESET, "-crf", config.X264_CRF,
+        "-pix_fmt", "yuv420p", "-profile:v", "high",
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-movflags", "+faststart",
+        out_path,
+    ]
+
+
+def _mix_gain(timings: dict, voice: Path, bgm_file, overlays: list, part_cuts: dict,
+              total: float) -> float:
+    """dB to add so the finished mix (voice + music + sounds) lands at MIX_TARGET_LUFS:
+    the audio alone is mixed once (a few seconds) and measured."""
+    import re
+
+    a_in, a_chains = _audio_graph(timings, voice, bgm_file, overlays, part_cuts, total, 0)
+    a_chains[-1] = a_chains[-1].replace("[aout]", "[pre];[pre]ebur128=framelog=quiet[aout]")
+    try:
+        proc = run_cmd([config.FFMPEG_BIN, "-hide_banner", "-nostats", *a_in, "-filter_complex",
+                        ";".join(a_chains), "-map", "[aout]", "-t", f"{total:.3f}", "-f", "null", "-"],
+                       "measure mix loudness")
+        measured = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", proc.stderr)[-1])
+    except Exception as exc:  # noqa: BLE001 — never block a render on a measurement
+        log.warning("Mix loudness measurement failed (%s) — no correction", exc)
+        return 0.0
+    gain = max(min(config.MIX_TARGET_LUFS - measured, 6.0), -6.0)
+    log.info("Mix: %.1f LUFS → %+.1f dB to %.0f LUFS", measured, gain, config.MIX_TARGET_LUFS)
+    return gain
+
+
+def _audio_graph(timings: dict, voice: Path, bgm_file, overlays: list, part_cuts: dict,
+                 total: float, next_idx: int) -> tuple[list, list]:
+    """Inputs + chains for the sound (inputs numbered from next_idx) ending in [aout]."""
+    inputs, chains = [], []
     # Audio: voice (high-pass + -14 LUFS, padded to full length) + optional BGM + SFX.
     fmt = "aresample=48000,aformat=channel_layouts=stereo"
     inputs += ["-i", voice]
@@ -333,25 +452,32 @@ def _build_command(timings: dict, manifest: dict, voice: Path, ass_path: Path,
         mix.append("whoosh")
         next_idx += 1
 
+    # Impact as the headline word lands; a shimmer with each sparkle overlay.
+    hits = []
+    from tts_subs import headlines_of
+
+    heads = headlines_of(timings) if config.HEADLINE else []
+    if heads and config.IMPACT_FILE.exists():  # one word: a full hit; several pops: soft ones
+        volume = config.IMPACT_VOLUME if len(heads) == 1 else config.HEADLINE_POP_VOLUME
+        for k, head in enumerate(heads):
+            hits.append((config.IMPACT_FILE, volume, head["start"] + 0.10, f"impact{k}"))
+    for k, o in enumerate(overlays):
+        if o["name"].startswith("sparkles") and config.SHIMMER_FILE.exists():
+            hits.append((config.SHIMMER_FILE, config.SHIMMER_VOLUME, o["start"], f"shimmer{k}"))
+    for path, volume, at, label in hits:
+        inputs += ["-i", path]
+        chains.append(f"[{next_idx}:a]{fmt},volume={volume},adelay={int(max(at, 0) * 1000)}:all=1,"
+                      f"atrim=0:{total:.3f}[{label}]")
+        mix.append(label)
+        next_idx += 1
+
     if len(mix) == 1:
-        chains.append(f"[{mix[0]}]alimiter=limit=0.97[aout]")
+        chains.append(f"[{mix[0]}]alimiter=limit=0.87[aout]")
     else:
         chains.append("".join(f"[{m}]" for m in mix) +
                       f"amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0,"
-                      "alimiter=limit=0.97[aout]")
-
-    return [
-        config.FFMPEG_BIN, "-y", "-hide_banner", "-loglevel", "error",
-        *inputs,
-        "-filter_complex", ";".join(chains),
-        "-map", "[vout]", "-map", "[aout]",
-        "-t", f"{total:.3f}", "-r", config.VIDEO_FPS,
-        "-c:v", "libx264", "-preset", config.X264_PRESET, "-crf", config.X264_CRF,
-        "-pix_fmt", "yuv420p", "-profile:v", "high",
-        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-        "-movflags", "+faststart",
-        out_path,
-    ]
+                      "alimiter=limit=0.87[aout]")  # ≈ -1.2 dBFS: true peak stays ≤ -0.9
+    return inputs, chains
 
 
 def _integrated_lufs(voice: Path, chain: str) -> float:
@@ -363,11 +489,19 @@ def _integrated_lufs(voice: Path, chain: str) -> float:
 
 
 def voice_filter(voice: Path) -> str:
+    """Cached per voice file (the measurement takes a few seconds)."""
+    voice = Path(voice)
+    return _voice_filter(str(voice), voice.stat().st_mtime if voice.exists() else 0.0)
+
+
+@lru_cache(maxsize=8)
+def _voice_filter(voice_path: str, _mtime: float) -> str:
     """VOICE_MIX_FILTER (high-pass + loudnorm -14) followed by a measured correction gain and
     a true-peak limiter, so the narration really lands at VOICE_TARGET_LUFS.
 
     (Single-pass loudnorm falls short on TTS voices with sharp peaks; the correction is
     measured on this exact voice, then checked once more.)"""
+    voice = Path(voice_path)
     fmt = "aresample=48000,aformat=channel_layouts=stereo"
     base = f"{config.VOICE_MIX_FILTER},{fmt}" if config.VOICE_MIX_FILTER else fmt
     limiter = f"alimiter=limit={10 ** (config.VOICE_TRUE_PEAK / 20):.3f}:level=false"
@@ -409,7 +543,7 @@ def bgm_curve(segments: list[dict]) -> str:
 
 
 def contact_sheet(video: Path, out_jpg: Path, duration: float, cols: int = 4,
-                  rows: int = 2) -> Path | None:
+                  rows: int = 2, times: list[float] | None = None) -> Path | None:
     """A cols×rows grid of frames across the video with the safe-zone guides drawn on:
     green = caption box (≤760 px wide, bottom at MarginV), cyan = header top line,
     yellow = Kural width, magenta = Reels/Shorts central 1080x1440 band (mode both)."""
@@ -419,7 +553,7 @@ def contact_sheet(video: Path, out_jpg: Path, duration: float, cols: int = 4,
 
     W, H = config.VIDEO_W, config.VIDEO_H
     n = cols * rows
-    times = [0.1 + (duration - 0.4) * i / (n - 1) for i in range(n)]
+    times = list(times)[:n] if times else [0.1 + (duration - 0.4) * i / (n - 1) for i in range(n)]
     cap_l = (W - config.CAPTION_MAX_WIDTH) // 2
     cap_r = W - cap_l
     cap_b = H - config.SUB_MARGIN_V
@@ -457,15 +591,16 @@ def contact_sheet(video: Path, out_jpg: Path, duration: float, cols: int = 4,
 
 
 def render_video(timings: dict, manifest: dict, work_dir: Path, out_path: Path,
-                 bgm_file: Path | None = None) -> Path:
-    """Render the final MP4 (written to a .partial file, then renamed)."""
+                 bgm_file: Path | None = None, fx: list | None = None) -> Path:
+    """Render the final MP4 (written to a .partial file, then renamed). fx: the script's
+    overlay list (None = default overlays, [] = none)."""
     voice = work_dir / timings["voice"]
     ass_path = work_dir / "captions.ass"
     if not config.FONT_FILE.exists():
         log.warning("Font %s missing — Tamil may not shape correctly", config.FONT_FILE)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     partial = out_path.with_name(out_path.stem + ".partial.mp4")
-    cmd = _build_command(timings, manifest, voice, ass_path, partial, bgm_file)
+    cmd = _build_command(timings, manifest, voice, ass_path, partial, bgm_file, fx)
     log.info("Rendering %s (%.1fs, %d shots)…", out_path.name,
              timings["duration"] + config.TAIL_SECONDS, len(manifest["shots"]))
     run_cmd(cmd, "ffmpeg render", timeout=3600)

@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "paddy_seedbed",
+    "effect": "seed_motes",
+    "labels": [
+      "விதைப் பண்ணை",
+      "விதையின் காத்திருப்பு",
+      "முளைக்கும் வயல்",
+      "அறுவடையின் மகிழ்ச்சி"
+    ],
+    "moods": [
+      "night",
+      "night",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      555,
+      890,
+      1.1
+    ],
+    "palette": {
+      "sky": "#20344A",
+      "far": "#78884C",
+      "ground": "#536C35",
+      "accent": "#A7C75B",
+      "detail": "#EAC56F"
+    },
+    "character": {
+      "name": "Kavin",
+      "look": "arun",
+      "x": 775,
+      "y": 1120,
+      "scale": 0.7,
+      "appearance": {
+        "kind": "man",
+        "skin": "#A56D48",
+        "hair": "#1D1712",
+        "shirt": "#397A5D",
+        "shirt2": "#D8B455",
+        "pants": "#364C39",
+        "shoe": "#302219",
+        "headwear": "turban"
+      }
+    }
+  },
+  "kural": {
+    "number": 12,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத்",
+      "துப்பாய தூஉம் மழை."
+    ],
+    "english": "The rain makes pleasant food for eaters rise; As food itself, thirst-quenching draught supplies"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_12_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஒரு தோட்டத்துக்கு தண்ணீர் கிடைக்கலை!",
+          "en": "A garden has no water!",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "துப்பாய தூஉம் மழை.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "உலர்ந்த நிலம் | ஒரு விதைக்கும் கூத்தவிடமில்லை.",
+          "en": "The dry soil | could not feed a single seed.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "விதைப் பண்ணை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை வந்ததும் | நிலம் ஆழம் வரை நனைந்தது.",
+          "en": "When rain came | the earth drank deeply.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "விதையின் காத்திருப்பு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "விதை முளைத்து கனி தந்தது | பசியும் ஓய்ந்தது.",
+          "en": "Seeds sprouted and bore fruit | hunger eased.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "முளைக்கும் வயல்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை உணவையும், உயிரையும் வழங்குகிறது.",
+          "en": "Rain gives us both food and life.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "அறுவடையின் மகிழ்ச்சி"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "உண்பவர்க்குத் தக்க உணவுப் பொருள்களை விளைவித்துத் தருவதோடு, பருகுவோர்க்குத் தானும் ஓர் உணவாக இருப்பது மழையாகும்",
+          "en": "Rain produces good food, and is itself food",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "மழை தரும் உணவு = வாழ்க்கைக்குத் தரும் வளம்.",
+          "en": "Rain brings food and quenches our thirst.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "துப்பார்க்குத்",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "துப்பார்க்குத்"
+        },
+        {
+          "classic": "துப்பாய",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "துப்பாய"
+        }
+      ],
+      "plaque": {
+        "ta": "மழை தரும் உணவு = வாழ்க்கைக்குத் தரும் வளம்.",
+        "en": "Rain brings food and quenches our thirst."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "மழை தரும் உணவு = வாழ்க்கைக்குத் தரும் வளம்.",
+          "en": "Rain brings food and quenches our thirst.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

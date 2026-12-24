@@ -5,6 +5,8 @@
                                  BGM_VOLUME, dips it before the dialogue line and lifts it under the punchline.
   assets/sfx/kural_chime.mp3     a small temple bell, struck once, as the Kural appears (0.0 s)
   assets/sfx/whoosh_soft.mp3     a soft airy whoosh for the cut into the story
+  assets/sfx/impact_soft.mp3     a soft hit under the headline word        (python tools/make_sounds.py fx)
+  assets/sfx/shimmer_gold.mp3    gold-sparkle glints under the sparkle overlay
 
 Run:  python tools/make_sounds.py        (needs numpy and ffmpeg on PATH)
 Everything is synthesised from sine waves and noise with a fixed random seed: same files every run.
@@ -15,6 +17,8 @@ import subprocess
 import tempfile
 import wave
 from pathlib import Path
+
+import sys
 
 import numpy as np
 
@@ -132,7 +136,30 @@ def whoosh(dur: float = 0.8) -> np.ndarray:
     return out * np.sin(np.pi * t) ** 2
 
 
-if __name__ == "__main__":
+def impact(dur: float = 1.6) -> np.ndarray:
+    """A soft cinematic hit for a headline word: a low drum-like thump (pitch falling 95→48 Hz),
+    a short bright click on top, then a little room."""
+    n = int(SR * dur); t = np.arange(n) / SR
+    f = 48 + 47 * np.exp(-t * 18)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5.5)
+    click = RNG.standard_normal(n) * np.exp(-t * 90) * 0.35
+    return reverb(body + click, 1.2, 0.18)
+
+
+def shimmer(dur: float = 2.4) -> np.ndarray:
+    """Gold-sparkle glints: a few high soft bell partials scattered in time, gently reverberant."""
+    n = int(SR * dur); out = np.zeros(n); t = np.arange(n) / SR
+    for k in range(14):
+        at = int(SR * (0.05 + 1.6 * RNG.random())); hz = 2200 + 2600 * RNG.random()
+        seg = t[: n - at]
+        out[at:] += (np.sin(2 * np.pi * hz * seg) + 0.4 * np.sin(2 * np.pi * hz * 2.76 * seg)) * np.exp(-seg * 7) * 0.25
+    return reverb(out * np.sin(np.pi * t / dur) ** 0.5, 2.0, 0.35)
+
+
+if __name__ == "__main__" and "fx" in sys.argv[1:]:   # only the effect sounds added later
+    write_mp3(impact(), ROOT / "assets" / "sfx" / "impact_soft.mp3", -2.0)
+    write_mp3(shimmer(), ROOT / "assets" / "sfx" / "shimmer_gold.mp3", -4.0)
+elif __name__ == "__main__":
     write_mp3(bgm(), ROOT / "assets" / "bgm" / "flute_soft.mp3", -3.0)
     write_mp3(bell(), ROOT / "assets" / "sfx" / "kural_chime.mp3", -2.0)
     write_mp3(whoosh(), ROOT / "assets" / "sfx" / "whoosh_soft.mp3", -3.0)

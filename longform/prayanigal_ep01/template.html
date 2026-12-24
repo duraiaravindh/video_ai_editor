@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Prayanigal — Long-form Motion Comic</title>
+<style>
+@font-face {
+  font-family: "KPTamil";
+  src: url("../../assets/fonts/NotoSansTamil-Bold.ttf");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "KPDisplay";
+  src: url("../../assets/fonts/MuktaMalar-ExtraBold.ttf");
+  font-weight: 800;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #24140e; }
+body { font-family: Georgia, "Noto Serif", serif; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+#art { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+#title {
+  position: absolute; left: 80px; top: 54px; padding: 14px 28px 18px;
+  color: #fff4e0; background: rgba(36,20,14,.62); border: 2px solid rgba(232,169,59,.65);
+  border-radius: 22px; font-family: "KPDisplay", "KPTamil", sans-serif;
+  font-size: 31px; letter-spacing: .3px; text-shadow: 0 2px 6px #24140e;
+}
+#caption {
+  position: absolute; left: 220px; right: 220px; bottom: 18px; min-height: 58px;
+  display: flex; align-items: center; justify-content: center; padding: 10px 24px;
+  border-radius: 18px; border: 2px solid rgba(255,244,224,.55);
+  background: rgba(25,15,12,.84); color: #fff4e0; text-align: center;
+  font: 26px/1.28 Georgia, "Times New Roman", serif;
+  text-shadow: 0 2px 4px #000;
+}
+#fade { position: absolute; inset: 0; background: #120b08; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" viewBox="0 0 1920 1080" role="img" aria-label="Animated historical story illustration"></svg>
+  <div id="title">பிரயாணிகள் · THE TRAVELERS</div>
+  <div id="caption"></div>
+  <div id="fade"></div>
+</div>
+<script src="episode.js"></script>
+</body>
+</html>

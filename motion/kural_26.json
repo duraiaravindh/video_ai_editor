@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "blacksmith_forge",
+    "effect": "forge_sparks",
+    "labels": [
+      "கொல்லர் பட்டறை",
+      "கடினமான இரும்பு",
+      "சூடான உழைப்பு",
+      "உருவான வெற்றி"
+    ],
+    "moods": [
+      "night",
+      "storm",
+      "day",
+      "night"
+    ],
+    "camera": [
+      540,
+      920,
+      1.2
+    ],
+    "palette": {
+      "sky": "#302B35",
+      "far": "#5C4A43",
+      "ground": "#3E3434",
+      "accent": "#C35B35",
+      "detail": "#F2B84A"
+    },
+    "character": {
+      "name": "Kotravai",
+      "look": "meera",
+      "x": 315,
+      "y": 1110,
+      "scale": 0.73,
+      "appearance": {
+        "kind": "woman",
+        "skin": "#985E41",
+        "hair": "#19120F",
+        "shirt": "#763E38",
+        "shirt2": "#F1B348",
+        "pants": "#3E3740",
+        "shoe": "#24170F",
+        "headwear": "bandana",
+        "apron": "#51413A"
+      }
+    }
+  },
+  "kural": {
+    "number": 26,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "செயற்கரிய செய்வார் பெரியர் சிறியர்",
+      "செயற்கரிய செய்கலா தார்."
+    ],
+    "english": "Things hard in the doing will great men do; Things hard in the doing the mean eschew"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_26_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "செய்வது கடினமா?",
+          "en": "Is the difficult really impossible?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "செயற்கரிய செய்வார் பெரியர் சிறியர்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "செயற்கரிய செய்கலா தார்.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "இவர்களுக்கு கடினமாம் | அவர்கள் முன்னேறுவதில் தடை.",
+          "en": "They said it was too hard | and let the challenge stop them.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "கொல்லர் பட்டறை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "சிறந்தவர் கடினத்தைத் தேர்ந்தார் | பயப்படாமல் செய்தார்.",
+          "en": "The great chose the difficult path | and faced it bravely.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "கடினமான இரும்பு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "புலம்பி நிறுத்தவில்லை | முயற்சி வெற்றியைப் பிறப்பித்தது.",
+          "en": "They did not give up | effort brought success.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "சூடான உழைப்பு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "பெரியவர் கடினத்தைச் செய்கிறார்.",
+          "en": "The great do what is difficult.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "உருவான வெற்றி"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "செய்வதற்கு அருமையான செயல்களை செய்ய வல்லவரே பெரியோர். செய்வதற்கு அரிய செயல்களைச் செய்யமாட்டாதவர் சிறியோர்.",
+          "en": "The great will do those things which is difficult to be done; but the mean cannot do them",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "பெரியவர் கடினத்தைச் செய்கிறார்.",
+          "en": "Great people do what is difficult.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "செயற்கரிய",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "செயற்கரிய"
+        },
+        {
+          "classic": "செயற்கரிய",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "செயற்கரிய"
+        }
+      ],
+      "plaque": {
+        "ta": "பெரியவர் கடினத்தைச் செய்கிறார்.",
+        "en": "Great people do what is difficult."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "பெரியவர் கடினத்தைச் செய்கிறார்.",
+          "en": "Great people do what is difficult.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

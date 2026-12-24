@@ -1,0 +1,66 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "virtue_path",
+  "kural": {
+    "number": 8,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "அறவாழி அந்தணன் தாள்சேர்ந்தார்க் கல்லால்",
+      "பிறவாழி நீந்தல் அரிது."
+    ],
+    "english": "Without reaching the feet of the ocean of virtue, crossing the other oceans is difficult."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "output_name": "kural_8_motion",
+  "target_seconds": [48, 56],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {"key": "hook", "lines": [
+      {"speaker": "Narrator", "ta": "மலைப்பாதை சரிஞ்சா, | கடப்பது எப்படி?",
+       "en": "If a mountain path collapses, | how do you cross?",
+       "style": "curious, adventurous", "scene": "hook"}
+    ]},
+    {"key": "kural", "lines": [
+      {"speaker": "VeluThatha", "role": "announce", "ta": "இன்றைய திருக்குறள்!", "en": "Today's Thirukkural!", "style": "warm, proud announcement", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God.", "style": "clear and warm, naming the chapter", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural1", "ta": "அறவாழி அந்தணன் தாள்சேர்ந்தார்க் கல்லால்", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural2", "ta": "பிறவாழி நீந்தல் அரிது.", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "Narrator", "role": "teaser", "ta": "ஒரு சின்னக் கதையில பாப்போமா?", "en": "Shall we see it in a little story?", "style": "bright and inviting"}
+    ]},
+    {"key": "story", "lines": [
+      {"speaker": "Narrator", "ta": "மழையில் பாதை சரிய, | பயணிகள் மறுபக்கம் சிக்கினாங்க.",
+       "en": "The trail collapsed in the rain; | the hikers were stranded across the ridge.",
+       "style": "adventurous, rising tension", "scene": "ridge", "label": "சரிந்த பாதை", "icon": "rain"},
+      {"speaker": "Narrator", "ta": "பலமிருந்தும், | பாதையின்றி முன்னேற முடியல.",
+       "en": "Though strong, | they had no safe way forward.",
+       "style": "tense and thoughtful", "scene": "stuck", "label": "வழியில்லை", "icon": "question"},
+      {"speaker": "Narrator", "ta": "வழிகாட்டி கயிற்றுப் பாலம் அமைத்து, | முதலில் அதைச் சோதித்தார்.",
+       "en": "A guide built a rope bridge | and tested it first.",
+       "style": "reassuring, practical", "scene": "bridge", "label": "உறுதியான துணை", "icon": "check"},
+      {"speaker": "Narrator", "ta": "பாலத்தைப் பற்றிக்கொண்டு, | எல்லோரும் மறுபக்கம் சேர்ந்தாங்க.",
+       "en": "Holding to the bridge, | everyone made it across.",
+       "style": "hopeful and relieved", "scene": "cross", "label": "பாதுகாப்பான பயணம்", "icon": "sun"}
+    ], "hold_after": 0.6},
+    {"key": "decode", "lines": [
+      {"speaker": "Narrator", "ta": "அறவாழி அந்தணன் — அறக்கடலான இறைவன். | அவர் திருவடியைச் சேர்ந்தால்தான் பிறவிக் கடலைக் கடக்கலாம்.",
+       "en": "The Lord is an ocean of virtue. | Reach His feet to cross the ocean of birth.",
+       "style": "clear and reflective"},
+      {"speaker": "VeluThatha", "role": "takeaway", "ta": "அறத்தின் வழி நம்மை வாழ்வின் கடலைக் கடத்தும், கண்ணா!",
+       "en": "The path of virtue helps us cross life's ocean, dear.", "style": "warm and wise"}
+    ], "rows": [
+      {"classic": "அறவாழி", "spoken": "அறத்தின் கடல்", "en": "ocean of virtue", "at": "அறவாழி"},
+      {"classic": "அந்தணன்", "spoken": "அறத்தின் வடிவான இறைவன்", "en": "the Lord of virtue", "at": "அந்தணன்"},
+      {"classic": "தாள்சேர்ந்தார்க் கல்லால்", "spoken": "திருவடியைச் சேர்ந்தாலன்றி", "en": "unless one reaches His feet", "at": "தாள்சேர்ந்தார்க்"},
+      {"classic": "பிறவாழி நீந்தல் அரிது", "spoken": "மற்ற கடல்களைக் கடப்பது கடினம்", "en": "crossing the other oceans is hard", "at": "பிறவாழி"}
+    ], "plaque": {"ta": "அறத்தின் துணை = கடின வழியிலும் உறுதி!", "en": "Virtue is a steady guide through hard crossings."}},
+    {"key": "outro", "lines": [
+      {"speaker": "Narrator", "role": "punch", "ta": "அறத்தின் பாதைதான் உறுதியான துணை!", "en": "The path of virtue is a steady guide.", "style": "hopeful and decisive"},
+      {"speaker": "Narrator", "role": "question", "ta": "உங்களை வழிநடத்திய நல்லொழுக்கம் எது? சொல்லுங்க!", "en": "What value guides you? Tell us below.", "style": "warm and inviting"}
+    ]}
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "storm_watchtower",
+    "effect": "storm_lightning",
+    "labels": [
+      "மலைக் காவல் கோபுரம்",
+      "சீற்ற மேகம்",
+      "அடங்கிய புயல்",
+      "நீதியின் உறுதி"
+    ],
+    "moods": [
+      "storm",
+      "storm",
+      "night",
+      "morning"
+    ],
+    "camera": [
+      545,
+      890,
+      1.18
+    ],
+    "palette": {
+      "sky": "#25334C",
+      "far": "#566171",
+      "ground": "#4D4B4D",
+      "accent": "#A65B49",
+      "detail": "#E5C77C"
+    },
+    "character": {
+      "name": "Vetrivel",
+      "look": "arun",
+      "x": 765,
+      "y": 1110,
+      "scale": 0.73,
+      "appearance": {
+        "kind": "man",
+        "skin": "#A06A49",
+        "hair": "#211611",
+        "shirt": "#486277",
+        "shirt2": "#D0A45D",
+        "pants": "#3C4652",
+        "shoe": "#271B13",
+        "headwear": "helmet"
+      }
+    }
+  },
+  "kural": {
+    "number": 29,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "குணமென்னும் குன்றேறி நின்றார் வெகுளி",
+      "கணமேயும் காத்தல் அரிது."
+    ],
+    "english": "The wrath 'tis hard e'en for an instant to endure, Of those who virtue's hill have scaled, and stand secure"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_29_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "கோபமும் ஒரு மலை மீது?",
+          "en": "Can anger rise even on virtue's peak?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "குணமென்னும் குன்றேறி நின்றார் வெகுளி",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "கணமேயும் காத்தல் அரிது.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "அறத்தின் மலை மீது நின்றவர் | அமைதியுடன் இருந்தார்.",
+          "en": "Standing on virtue's mountain | the sage remained calm.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "மலைக் காவல் கோபுரம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "சீற்றம் வந்தாலும் | சில நொடியில் அடங்கிவிட்டது.",
+          "en": "Even when anger came | it soon passed.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "சீற்ற மேகம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அவர் கோபத்தைத் தாங்குவது கடினம் | ஆனால் நியாயம் இருந்தது.",
+          "en": "Their anger was hard to bear | yet it came from justice.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "அடங்கிய புயல்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "குணமுள்ளவர் கோபமும் அடங்காத வெகுளி.",
+          "en": "Even a virtuous person's anger is formidable.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "நீதியின் உறுதி"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "நல்ல பண்புகளாகிய மலையின்மேல் ஏறி நின்ற பெரியோர், ஒரு கணப்பொழுதே சினம் கொள்வார் ஆயினும் அதிலிருந்து ஒருவரைக் காத்தல் அரிதாகும்.",
+          "en": "The anger of those who have ascended the mountain of goodness, though it continue but for a moment, cannot be resisted",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "குணமுள்ளவர் கோபமும் அடங்காத வெகுளி.",
+          "en": "The anger of the virtuous is hard to withstand.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "குணமென்னும்",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "குணமென்னும்"
+        },
+        {
+          "classic": "கணமேயும்",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "கணமேயும்"
+        }
+      ],
+      "plaque": {
+        "ta": "குணமுள்ளவர் கோபமும் அடங்காத வெகுளி.",
+        "en": "The anger of the virtuous is hard to withstand."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "குணமுள்ளவர் கோபமும் அடங்காத வெகுளி.",
+          "en": "The anger of the virtuous is hard to withstand.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

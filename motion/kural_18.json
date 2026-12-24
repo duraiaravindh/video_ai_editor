@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "temple_festival",
+    "effect": "marigold_petals",
+    "labels": [
+      "கோயில் திருவிழா",
+      "வறண்ட மலர்ச் சந்தை",
+      "விளக்கேற்றும் மழை",
+      "மீண்ட கொண்டாட்டம்"
+    ],
+    "moods": [
+      "day",
+      "night",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      540,
+      890,
+      1.12
+    ],
+    "palette": {
+      "sky": "#A5A9C6",
+      "far": "#A37555",
+      "ground": "#78543D",
+      "accent": "#C45B35",
+      "detail": "#F5C960"
+    },
+    "character": {
+      "name": "Kayal",
+      "look": "meera",
+      "x": 765,
+      "y": 1110,
+      "scale": 0.71,
+      "appearance": {
+        "kind": "woman",
+        "skin": "#A66B4A",
+        "hair": "#21130F",
+        "shirt": "#923C4B",
+        "shirt2": "#F0C65E",
+        "pants": "#55456A",
+        "shoe": "#2A1A12",
+        "headwear": "flower"
+      }
+    }
+  },
+  "kural": {
+    "number": 18,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "சிறப்பொடு பூசனை செல்லாது வானம்",
+      "வறக்குமேல் வானோர்க்கும் ஈண்டு."
+    ],
+    "english": "If heaven grow dry, with feast and offering never more, Will men on earth the heavenly ones adore"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_18_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "வானம் வறண்டால் விழாக்கள் ஏன் முடங்கும்?",
+          "en": "Why do festivals stop without rain?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "சிறப்பொடு பூசனை செல்லாது வானம்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "வறக்குமேல் வானோர்க்கும் ஈண்டு.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஆண்டு விழா வந்தது | வானம் வறண்டிருந்தது.",
+          "en": "The annual festival arrived | but the skies were dry.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "கோயில் திருவிழா"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "வழிபாட்டுக்கு மலர் இல்லை | வாழ்வுக்கும் உணவு இல்லை.",
+          "en": "There were no flowers for worship | no food for life.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "வறண்ட மலர்ச் சந்தை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை பெய்ததும் | விழாவும் வழிபாடும் உயிர் பெற்றன.",
+          "en": "Rain fell | and worship and celebration returned.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "விளக்கேற்றும் மழை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை இல்லாத உலகில் வழிபாடும் மகிழ்ச்சியும் வறண்டுவிடும்.",
+          "en": "Without rain, life and celebration fade.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "மீண்ட கொண்டாட்டம்"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மழை பெய்யாமல் போகுமானால் இவ்வுலகத்தில் வானோர்க்காக நடைபெறும் திருவிழாவும் நடைபெறாது; நாள் வழிபாடும் நடைபெறாது",
+          "en": "If the heaven dry up, neither yearly festivals, nor daily worship will be offered in this world, to the celestials",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "மழை வந்தால் வழிபாடு, விழா, வாழ்வு.",
+          "en": "Rain sustains worship and celebration.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "சிறப்பொடு",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "சிறப்பொடு"
+        },
+        {
+          "classic": "வறக்குமேல்",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "வறக்குமேல்"
+        }
+      ],
+      "plaque": {
+        "ta": "மழை வந்தால் வழிபாடு, விழா, வாழ்வு.",
+        "en": "Rain sustains worship and celebration."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "மழை வந்தால் வழிபாடு, விழா, வாழ்வு.",
+          "en": "Rain sustains worship and celebration.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

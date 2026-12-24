@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "banyan_hermitage",
+    "effect": "banyan_leaves",
+    "labels": [
+      "ஆலமரத் தவமிடம்",
+      "பற்றுகளின் சுமை",
+      "அமைதியின் தேர்வு",
+      "விடுதலையின் நிழல்"
+    ],
+    "moods": [
+      "day",
+      "sepia",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      540,
+      900,
+      1.13
+    ],
+    "palette": {
+      "sky": "#9DB18A",
+      "far": "#536B48",
+      "ground": "#584B38",
+      "accent": "#A98A59",
+      "detail": "#E8D19C"
+    },
+    "character": {
+      "name": "Vaani",
+      "look": "thatha",
+      "x": 760,
+      "y": 1110,
+      "scale": 0.72,
+      "appearance": {
+        "kind": "elder",
+        "skin": "#A87455",
+        "hair": "#E5DDC8",
+        "shirt": "#B58452",
+        "shirt2": "#E3CC98",
+        "pants": "#4F5B47",
+        "shoe": "#34251A",
+        "beard": "#E5DDC8",
+        "headwear": "none"
+      }
+    }
+  },
+  "kural": {
+    "number": 21,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "ஒழுக்கத்து நீத்தார் பெருமை விழுப்பத்து",
+      "வேண்டும் பனுவல் துணிவு."
+    ],
+    "english": "The settled rule of every code requires, as highest good, Their greatness who, renouncing all, true to their rule have stood"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_21_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "சிறந்த வாழ்க்கை எதிலே?",
+          "en": "What makes a life truly great?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "ஒழுக்கத்து நீத்தார் பெருமை விழுப்பத்து",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "வேண்டும் பனுவல் துணிவு.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஆசைகள் சுமந்தவர் நடப்பதை பார்த்தார்.",
+          "en": "He watched a person walk, free of worldly attachments.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "ஆலமரத் தவமிடம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "பணி, பற்று, பெயரைத் துறந்து | ஒரு வழிமுறையையே பிடித்தார்.",
+          "en": "Leaving work, desire and fame behind | they held to a virtuous path.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "பற்றுகளின் சுமை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அவருடைய வாழ்வே | மற்றவருக்கு வழிகாட்டியது.",
+          "en": "Their life itself | became a guide to others.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "அமைதியின் தேர்வு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "வாழ்வின் நெறியைத் துறந்தவரே உயர்ந்தவர்.",
+          "en": "A life devoted to virtue is truly great.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "விடுதலையின் நிழல்"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஒழுக்கத்தில் நிலைத்து நின்று பற்று விட்டவர்களின் பெருமையைச் சிறந்ததாக போற்றி கூறுவதே நூல்களின் துணிவாகும்.",
+          "en": "The end and aim of all treatise is to extol beyond all other excellence, the greatness of those who, while abiding in the rule of conduct peculiar to their state, have abandoned all desire",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "வாழ்வின் நெறியைத் துறந்தவரே உயர்ந்தவர்.",
+          "en": "The greatness of the renounced is the highest ideal.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "ஒழுக்கத்து",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "ஒழுக்கத்து"
+        },
+        {
+          "classic": "வேண்டும்",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "வேண்டும்"
+        }
+      ],
+      "plaque": {
+        "ta": "வாழ்வின் நெறியைத் துறந்தவரே உயர்ந்தவர்.",
+        "en": "The greatness of the renounced is the highest ideal."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "வாழ்வின் நெறியைத் துறந்தவரே உயர்ந்தவர்.",
+          "en": "The greatness of the renounced is the highest ideal.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

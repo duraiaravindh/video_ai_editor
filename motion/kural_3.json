@@ -1,0 +1,67 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "lotus",
+  "kural": {
+    "number": 3,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "மலர்மிசை ஏகினான் மாணடி சேர்ந்தார்",
+      "நிலமிசை நீடுவாழ் வார்."
+    ],
+    "english": "Those who reach the glorious feet of the One who dwells on the flower live steadfastly on earth."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "output_name": "kural_3_motion",
+  "target_seconds": [48, 56],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {"key": "hook", "lines": [
+      {"speaker": "Narrator", "ta": "சேற்றில் வேரிருந்தாலும், | தாமரை எதை நோக்கி மலருது?",
+       "en": "Even with roots in mud, | what does the lotus turn toward?",
+       "style": "curious, vivid, inviting", "scene": "hook"}
+    ]},
+    {"key": "kural", "lines": [
+      {"speaker": "VeluThatha", "role": "announce", "ta": "இன்றைய திருக்குறள்!", "en": "Today's Thirukkural!", "style": "warm, proud announcement", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God.", "style": "clear and warm, naming the chapter", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural1", "ta": "மலர்மிசை ஏகினான் மாணடி சேர்ந்தார்", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural2", "ta": "நிலமிசை நீடுவாழ் வார்.", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "Narrator", "role": "teaser", "ta": "ஒரு சின்னக் கதையில பாப்போமா?", "en": "Shall we see it in a little story?", "style": "bright and inviting"}
+    ]},
+    {"key": "story", "lines": [
+      {"speaker": "Narrator", "ta": "இரவெல்லாம் மூடியிருந்த மொட்டு, | குளத்துச் சேற்றுக்குள் காத்திருந்தது.",
+       "en": "All night, a closed bud | waited in the muddy pond.",
+       "style": "soft, atmospheric storytelling", "scene": "night", "label": "இரவுக் குளம்", "icon": "moon"},
+      {"speaker": "Narrator", "ta": "விடியல் வந்ததும், | தண்ணீரைத் தாண்டி மெதுவா மேலெழுந்தது.",
+       "en": "At dawn, | it slowly rose through the water.",
+       "style": "gentle, hopeful", "scene": "rise", "label": "விடியல்", "icon": "sun"},
+      {"speaker": "Narrator", "ta": "சூரிய ஒளி தொட்டதும், | இதழ்கள் ஒவ்வொண்ணா விரிஞ்சது.",
+       "en": "When sunlight touched it, | the petals opened one by one.",
+       "style": "bright, unhurried", "scene": "bloom", "label": "மலரும் தாமரை", "icon": "sun",
+       "cues": [{"type": "sparkle", "at": "ஒளி"}]},
+      {"speaker": "Narrator", "ta": "வேர் சேற்றில் இருந்தாலும், | மலரின் முகம் ஒளியை நோக்கியே இருந்தது.",
+       "en": "Though rooted in mud, | the flower kept turning toward the light.",
+       "style": "reflective and warm", "scene": "light", "label": "ஒளியை நோக்கி", "icon": "sun"}
+    ], "hold_after": 0.6},
+    {"key": "decode", "lines": [
+      {"speaker": "Narrator", "ta": "மலர்மிசை ஏகினான் — அன்பர் மனத் தாமரையில் வீற்றிருப்பவன். | மாணடி சேர்ந்தார் — அவன் சிறந்த திருவடியை அடைந்தவர்.",
+       "en": "The One dwelling on the flower — present in a loving heart. | Those who reach His glorious feet.",
+       "style": "clear and conversational, with a pause between meanings"},
+      {"speaker": "VeluThatha", "role": "takeaway", "ta": "இறைவன் திருவடியில் மனம் நிலைத்தால், வாழ்வு மலரும், கண்ணா!",
+       "en": "When the heart rests at God's feet, life can blossom, dear.", "style": "warm, gentle and wise"}
+    ], "rows": [
+      {"classic": "மலர்மிசை ஏகினான்", "spoken": "மனத் தாமரையில் வீற்றிருப்பவன்", "en": "He who dwells on the flower", "at": "மலர்மிசை"},
+      {"classic": "மாணடி சேர்ந்தார்", "spoken": "சிறந்த திருவடியை அடைந்தவர்", "en": "those who reach His feet", "at": "மாணடி"},
+      {"classic": "நிலமிசை", "spoken": "இந்த உலகில்", "en": "on this earth", "at": "நிலமிசை"},
+      {"classic": "நீடுவாழ் வார்", "spoken": "நிலையான வாழ்வு பெறுவர்", "en": "will live steadfastly", "at": "நீடுவாழ்"}
+    ], "plaque": {"ta": "இறைவன் திருவடியில் மனம் = நிலையான வாழ்வு!", "en": "A heart rooted in God lives steadfastly."}},
+    {"key": "outro", "lines": [
+      {"speaker": "Narrator", "role": "punch", "ta": "மனம் ஒளியை நோக்கி மலரட்டும்!", "en": "Let the heart bloom toward the light.", "style": "bright, warm and decisive"},
+      {"speaker": "Narrator", "role": "question", "ta": "உங்களுக்கு நம்பிக்கை தரும் ஒரு உவமை எது? சொல்லுங்க!", "en": "What image gives you hope? Tell us below.", "style": "warm and inviting"}
+    ]}
+  ]
+}

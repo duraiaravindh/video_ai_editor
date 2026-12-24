@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "rooftop_tanks",
+    "effect": "storm_bolts",
+    "labels": [
+      "மாடித் தண்ணீர்த் தொட்டி",
+      "வறட்சியின் அச்சம்",
+      "மழைநீர் சேகரிப்பு",
+      "நிரம்பிய குடியிருப்பு"
+    ],
+    "moods": [
+      "night",
+      "storm",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      535,
+      890,
+      1.19
+    ],
+    "palette": {
+      "sky": "#262F49",
+      "far": "#647183",
+      "ground": "#625B67",
+      "accent": "#508EAE",
+      "detail": "#F1CC83"
+    },
+    "character": {
+      "name": "Devaki",
+      "look": "thatha",
+      "x": 310,
+      "y": 1110,
+      "scale": 0.72,
+      "appearance": {
+        "kind": "woman",
+        "skin": "#A36B4A",
+        "hair": "#3A2219",
+        "shirt": "#783E5A",
+        "shirt2": "#D69A63",
+        "pants": "#473F58",
+        "shoe": "#2A1A12",
+        "headwear": "hood"
+      }
+    }
+  },
+  "kural": {
+    "number": 15,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "கெடுப்பதூஉம் கெட்டார்க்குச் சார்வாய்மற் றாங்கே",
+      "எடுப்பதூஉம் எல்லாம் மழை."
+    ],
+    "english": "'Tis rain works all: it ruin spreads, then timely aid supplies; As, in the happy days before, it bids the ruined rise"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_15_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஒரு கிராமம் மழையில்லாமல் வறண்டது!",
+          "en": "A village dries up without rain.",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "கெடுப்பதூஉம் கெட்டார்க்குச் சார்வாய்மற் றாங்கே",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "எடுப்பதூஉம் எல்லாம் மழை.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மழை இல்லாததால் | கிராமம் வறண்டது.",
+          "en": "Without rain | the village dried up.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "மாடித் தண்ணீர்த் தொட்டி"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "கிணறு வற்றியது; | கூண்டுகளில் பசி நெருக்கம்.",
+          "en": "The well ran dry | hunger filled every home.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "வறட்சியின் அச்சம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை விழுந்ததும் | நீர் மீண்டும் ஓடியது.",
+          "en": "When rain fell | water flowed again.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "மழைநீர் சேகரிப்பு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை இழப்பை உருவாக்கியும், மீண்டும் செழிப்பை தரும்.",
+          "en": "Rain can ruin, then restore.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "நிரம்பிய குடியிருப்பு"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "பெய்யாமல் வாழ்வைக் கெடுக்க வல்லதும் மழை; மழையில்லாமல் வளம் கெட்டு நொந்தவர்க்கும் துணையாய் அவ்வாறே காக்க வல்லதும் மழையாகும்",
+          "en": "Rain by its absence ruins men; and by its existence restores them to fortune",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "மழை வந்தால் மீட்பு; வறட்சி வந்தால் வீழ்ச்சி.",
+          "en": "Rain can destroy and restore.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "கெடுப்பதூஉம்",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "கெடுப்பதூஉம்"
+        },
+        {
+          "classic": "எடுப்பதூஉம்",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "எடுப்பதூஉம்"
+        }
+      ],
+      "plaque": {
+        "ta": "மழை வந்தால் மீட்பு; வறட்சி வந்தால் வீழ்ச்சி.",
+        "en": "Rain can destroy and restore."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "மழை வந்தால் மீட்பு; வறட்சி வந்தால் வீழ்ச்சி.",
+          "en": "Rain can destroy and restore.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

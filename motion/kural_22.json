@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "shell_cave",
+    "effect": "cave_mist",
+    "labels": [
+      "கடற்குகை",
+      "சிறு சிப்பிகளின் கணக்கு",
+      "அலைகளின் அளவு",
+      "அளவிலா பெருமை"
+    ],
+    "moods": [
+      "night",
+      "storm",
+      "night",
+      "morning"
+    ],
+    "camera": [
+      555,
+      915,
+      1.12
+    ],
+    "palette": {
+      "sky": "#182C45",
+      "far": "#4F6478",
+      "ground": "#554C52",
+      "accent": "#5CA9B4",
+      "detail": "#E3C792"
+    },
+    "character": {
+      "name": "Sethu",
+      "look": "arun",
+      "x": 320,
+      "y": 1120,
+      "scale": 0.7,
+      "appearance": {
+        "kind": "elder",
+        "skin": "#996547",
+        "hair": "#DDD7CA",
+        "shirt": "#435C75",
+        "shirt2": "#B7925C",
+        "pants": "#393D4A",
+        "shoe": "#261A12",
+        "beard": "#DDD7CA",
+        "headwear": "hood"
+      }
+    }
+  },
+  "kural": {
+    "number": 22,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "துறந்தார் பெருமை துணைக்கூறின் வையத்து",
+      "இறந்தாரை எண்ணிக்கொண் டற்று."
+    ],
+    "english": "As counting those that from the earth have passed away, 'Tis vain attempt the might of holy men to say"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_22_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "துறந்தவரின் பெருமையை அளக்க முடியுமா?",
+          "en": "Can the greatness of the renounced be measured?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "துறந்தார் பெருமை துணைக்கூறின் வையத்து",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "இறந்தாரை எண்ணிக்கொண் டற்று.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஒரு கடற்கரையில் | கல்லை எண்ணத் தொடங்கினார்.",
+          "en": "On the shore | someone began counting the stones.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "கடற்குகை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "கணக்கிட்டுக் கொண்டே சென்றவர் | கடலின் அலைகளால் திகைத்தார்.",
+          "en": "They kept counting | then stood amazed at the waves.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "சிறு சிப்பிகளின் கணக்கு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "துறந்தவரின் பெருமை | கணக்குக்கு அப்பாற்பட்டது.",
+          "en": "The renounced person's greatness | is beyond all measure.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "அலைகளின் அளவு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அளவிட முடியாதவர் = துறவின் உண்மைப் பெருமை.",
+          "en": "The greatness of renunciation cannot be counted.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "அளவிலா பெருமை"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "பற்றுக்களைத் துறந்தவர்களின் பெருமையை அளந்து கூறுதல், உலகத்தில் இதுவரை பிறந்து இறந்தவர்களை கணக்கிடுவதைப்போன்றது.",
+          "en": "To describe the measure of the greatness of those who have forsaken the two-fold desires, is like counting the dead",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "அளவிட முடியாதவர் = துறவின் உண்மைப் பெருமை.",
+          "en": "The greatness of the renounced cannot be measured.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "துறந்தார்",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "துறந்தார்"
+        },
+        {
+          "classic": "இறந்தாரை",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "இறந்தாரை"
+        }
+      ],
+      "plaque": {
+        "ta": "அளவிட முடியாதவர் = துறவின் உண்மைப் பெருமை.",
+        "en": "The greatness of the renounced cannot be measured."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "அளவிட முடியாதவர் = துறவின் உண்மைப் பெருமை.",
+          "en": "The greatness of the renounced cannot be measured.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "canal_plough",
+    "effect": "canal_rivulets",
+    "labels": [
+      "கால்வாய் ஓரம்",
+      "நின்ற கலப்பை",
+      "நீரோடும் நிலம்",
+      "உழவின் மீட்சி"
+    ],
+    "moods": [
+      "morning",
+      "storm",
+      "day",
+      "day"
+    ],
+    "camera": [
+      555,
+      900,
+      1.13
+    ],
+    "palette": {
+      "sky": "#93B9C9",
+      "far": "#77784B",
+      "ground": "#805735",
+      "accent": "#378D9A",
+      "detail": "#E8C770"
+    },
+    "character": {
+      "name": "Maran",
+      "look": "arun",
+      "x": 770,
+      "y": 1110,
+      "scale": 0.74,
+      "appearance": {
+        "kind": "man",
+        "skin": "#8F5C3E",
+        "hair": "#211813",
+        "shirt": "#A25432",
+        "shirt2": "#E2B65C",
+        "pants": "#425147",
+        "shoe": "#261A12",
+        "headwear": "strawhat",
+        "beard": "#2B1B14"
+      }
+    }
+  },
+  "kural": {
+    "number": 14,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "ஏரின் உழாஅர் உழவர் புயல்என்னும்",
+      "வாரி வளங்குன்றிக் கால்."
+    ],
+    "english": "If clouds their wealth of waters fail on earth to pour, The ploughers plough with oxen's sturdy team no more"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_14_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "வயலே நின்றது; மாடுகள் ஏன் வேலை செய்யல?",
+          "en": "The fields are still. Why?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "ஏரின் உழாஅர் உழவர் புயல்என்னும்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "வாரி வளங்குன்றிக் கால்.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "உழவர் வயலில் நின்றார் | மழை குறையத் தொடங்கியது.",
+          "en": "The farmer stood in the field | the rains had weakened.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "கால்வாய் ஓரம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மாடுகளுக்குப் புல் இல்லை | கலப்பை நகரவில்லை.",
+          "en": "There was no fodder for the cattle | the plough stood still.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "நின்ற கலப்பை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை வந்து நிலம் நனைந்தது | உழவும் மீண்டது.",
+          "en": "Rain fell and soaked the earth | farming began again.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "நீரோடும் நிலம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழையின் வளமே உழவின் உயிர்.",
+          "en": "Rain is the lifeblood of the farmer.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "உழவின் மீட்சி"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மழை என்னும் வருவாய் வளம் குன்றி விட்டால், ( உணவுப் பொருள்களை உண்டாக்கும்) உழவரும் ஏர் கொண்டு உழமாட்டார்",
+          "en": "If the abundance of wealth imparting rain diminish, the labour of the plough must cease",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "மழை வளந்தந்தால், உழவு உயிர் பெறும்.",
+          "en": "Rain is the source of farming's prosperity.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "ஏரின்",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "ஏரின்"
+        },
+        {
+          "classic": "வாரி",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "வாரி"
+        }
+      ],
+      "plaque": {
+        "ta": "மழை வளந்தந்தால், உழவு உயிர் பெறும்.",
+        "en": "Rain is the source of farming's prosperity."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "மழை வளந்தந்தால், உழவு உயிர் பெறும்.",
+          "en": "Rain is the source of farming's prosperity.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "number": 3005,
+  "note": "Cinematic (photoreal, live-action look) Kural 1 short film: Valluvar visits Arun on his award night. Omni 1.2 Flash, 10 s, 720p.",
+  "flow": {
+    "FLOW_MODEL": "omni_flash_1_2",
+    "FLOW_GEN_RES": "720p",
+    "FLOW_CLIP_DURATION": "10"
+  },
+  "cast": {
+    "ValluvarFilm": {
+      "flow_handle": "@ValluvarFilm",
+      "short_bio": "Thiruvalluvar, the ancient Tamil poet-sage, quietly visiting today's world; calm, kind, never preachy.",
+      "visual_anchor": "real elderly Tamil sage around seventy, long flowing white beard, white hair tied in a simple topknot, calm kind eyes, warm brown skin, clean forehead with no marks, plain off-white handloom cotton shawl wrapped over both shoulders and chest, white veshti, no jewellery",
+      "voice_role": "the poet himself",
+      "portrait_suffix": "photorealistic cinematic film still of a real person, natural skin texture and pores, 50mm lens, soft warm practical lamp light, dark plain background, front-facing three-quarter portrait, not animation, not 3D render, no text, no watermark"
+    },
+    "ArunFilm": {
+      "flow_handle": "@ArunFilm",
+      "short_bio": "Late-20s office-goer in Chennai; ambitious, a little proud, learning gratitude.",
+      "visual_anchor": "real Tamil man about twenty-eight, short neat black hair, light stubble, warm brown skin, muted olive-green cotton shirt with sleeves rolled to the elbow, slim build, expressive face",
+      "voice_role": "young man who forgets his beginning",
+      "portrait_suffix": "photorealistic cinematic film still of a real person, natural skin texture and pores, 50mm lens, soft warm practical lamp light, dark plain background, front-facing three-quarter portrait, not animation, not 3D render, no text, no watermark"
+    }
+  },
+  "set": "Same location in every shot: Arun's small rented apartment living room in Chennai at night. A dark-blue fabric sofa against the left wall, a low wooden coffee table in front of it, a tall wooden bookshelf on the right wall with a small lit brass oil lamp on its middle shelf, a glass balcony door at the back showing blurred city lights, one warm yellow floor lamp beside the sofa. Arun's award is a gold star-shaped trophy on a black base.",
+  "style": "Photorealistic live-action cinematic film footage with real actors, natural skin texture, 35mm anamorphic lens, shallow depth of field, warm practical lamp light with soft shadows, subtle film grain, natural colour grade, real-time natural motion. Not animation, not cartoon, not 3D render. No text, no subtitles, no captions, no logos, no watermarks.",
+  "sound": "Sound: only the spoken Tamil voices, soft room ambience and faint distant city traffic, no background music. Accurate lip-sync, natural pauses between lines.",
+  "beats": [
+    {
+      "scene": 1,
+      "part": "hook",
+      "characters": [
+        "@ArunFilm",
+        "@ValluvarFilm"
+      ],
+      "tamil": "இந்த அவார்டு… முழுக்க முழுக்க என் உழைப்பு! யாருக்கும் நன்றி சொல்ல வேண்டியதில்ல! / அப்படியா தம்பி?",
+      "action": "@ArunFilm stands in the middle of the room facing the camera, recording a video of himself on his phone. He raises the gold star-shaped trophy and says proudly in Tamil, in an excited, boastful young man's voice: \"இந்த அவார்டு… முழுக்க முழுக்க என் உழைப்பு! யாருக்கும் நன்றி சொல்ல வேண்டியதில்ல!\" Behind him, in soft focus, @ValluvarFilm is sitting quietly on the dark-blue sofa as if he has been there all along. @ValluvarFilm says calmly in Tamil, in a deep, warm, unhurried elderly voice: \"அப்படியா தம்பி?\" @ArunFilm freezes, his smile drops, and he turns around slowly, shocked. Camera: medium shot from the phone's point of view, slow push-in, then a rack focus from @ArunFilm to @ValluvarFilm on the sofa."
+    },
+    {
+      "scene": 2,
+      "part": "who",
+      "characters": [
+        "@ArunFilm",
+        "@ValluvarFilm"
+      ],
+      "tamil": "நீங்க… யாரு? உள்ள எப்படி வந்தீங்க? / பயப்படாதே தம்பி. என்ன வள்ளுவன்னு சொல்லுவாங்க.",
+      "action": "@ArunFilm has stepped back against the bookshelf, holding the gold trophy close, staring at @ValluvarFilm who sits calmly on the dark-blue sofa. @ArunFilm asks nervously in Tamil, in a startled young man's voice: \"நீங்க… யாரு? உள்ள எப்படி வந்தீங்க?\" @ValluvarFilm smiles kindly, rests a palm-leaf manuscript on his knee and answers in Tamil, in a deep, warm, unhurried elderly voice: \"பயப்படாதே தம்பி. என்ன வள்ளுவன்னு சொல்லுவாங்க.\" @ArunFilm's eyes widen in disbelief. Camera: over-the-shoulder shot from behind @ArunFilm toward @ValluvarFilm, then a reverse close-up on @ArunFilm's face."
+    },
+    {
+      "scene": 3,
+      "part": "ask",
+      "characters": [
+        "@ValluvarFilm",
+        "@ArunFilm"
+      ],
+      "tamil": "சரி… தமிழ்ல முதல் எழுத்து எது? / அ… அ தான்! அதுல என்ன இருக்கு?",
+      "action": "@ArunFilm now sits on the edge of the low wooden coffee table facing @ValluvarFilm on the dark-blue sofa, the gold trophy beside him on the table. @ValluvarFilm leans forward and asks gently in Tamil, in a deep, warm elderly voice: \"சரி… தமிழ்ல முதல் எழுத்து எது?\" @ArunFilm gives a confused half-laugh and answers in Tamil, in a puzzled young man's voice: \"அ… அ தான்! அதுல என்ன இருக்கு?\" @ValluvarFilm smiles knowingly. Camera: two-shot in profile at eye level, slow push-in."
+    },
+    {
+      "scene": 4,
+      "part": "kural",
+      "characters": [
+        "@ValluvarFilm"
+      ],
+      "tamil": "கடவுள் வாழ்த்து… முதல் குறள். அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.",
+      "action": "Close-up of @ValluvarFilm sitting on the dark-blue sofa, the brass oil lamp on the bookshelf glowing softly behind him out of focus. He closes his eyes for a moment, opens them, and recites slowly and clearly in Tamil, in a deep, reverent elderly voice, like a sacred verse: \"கடவுள் வாழ்த்து… முதல் குறள். அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.\" Warm lamp light on his face, a tiny flicker of the flame. Camera: very slow push-in to his face."
+    },
+    {
+      "scene": 5,
+      "part": "meaning",
+      "characters": [
+        "@ValluvarFilm",
+        "@ArunFilm"
+      ],
+      "tamil": "எல்லா எழுத்தும் அ-ல தான் ஆரம்பிக்குது. உலகம் ஆதி பகவன்ல ஆரம்பிக்குது. உன் வெற்றி… யார்கிட்ட ஆரம்பிச்சது?",
+      "action": "@ValluvarFilm, on the dark-blue sofa, points gently at the gold star-shaped trophy on the coffee table between them and says softly in Tamil, in a deep, warm elderly voice: \"எல்லா எழுத்தும் அ-ல தான் ஆரம்பிக்குது. உலகம் ஆதி பகவன்ல ஆரம்பிக்குது. உன் வெற்றி… யார்கிட்ட ஆரம்பிச்சது?\" @ArunFilm, sitting on the coffee table, looks down at the trophy; his proud smile slowly fades into a thoughtful look. Camera: over-the-shoulder from behind @ValluvarFilm onto @ArunFilm's face, slow push-in."
+    },
+    {
+      "scene": 6,
+      "part": "realise",
+      "characters": [
+        "@ArunFilm",
+        "@ValluvarFilm"
+      ],
+      "tamil": "மணி சார்… எல்லாரும் வேணாம்னு சொன்னப்போ, அவர் தான் எனக்கு முதல் வாய்ப்பு கொடுத்தார். / வெற்றி எவ்ளோ பெருசானாலும்… ஆரம்பத்த மறக்கக் கூடாது.",
+      "action": "@ArunFilm, sitting on the coffee table, holds the gold trophy in both hands, his eyes wet, and says quietly in Tamil, in a soft, emotional young man's voice: \"மணி சார்… எல்லாரும் வேணாம்னு சொன்னப்போ, அவர் தான் எனக்கு முதல் வாய்ப்பு கொடுத்தார்.\" @ValluvarFilm, on the dark-blue sofa, places a hand on @ArunFilm's shoulder and says in Tamil, in a deep, warm elderly voice: \"வெற்றி எவ்ளோ பெருசானாலும்… ஆரம்பத்த மறக்கக் கூடாது.\" Camera: close two-shot, slow push-in on @ArunFilm's face."
+    },
+    {
+      "scene": 7,
+      "part": "call",
+      "characters": [
+        "@ArunFilm"
+      ],
+      "tamil": "ஹலோ… மணி சார்? நான் அருண். உங்களுக்கு நன்றி சொல்லணும்னு தோணுச்சு…",
+      "action": "@ArunFilm stands up from the coffee table and lifts his phone to his ear, emotional and humble, and says in Tamil, in a soft, grateful young man's voice: \"ஹலோ… மணி சார்? நான் அருண். உங்களுக்கு நன்றி சொல்லணும்னு தோணுச்சு…\" He turns toward the dark-blue sofa with a grateful smile, and the sofa is empty: only a single palm-leaf manuscript lies on the cushion where the old sage had been sitting, lit by the warm floor lamp. @ArunFilm's smile turns to quiet wonder. Camera: medium shot following @ArunFilm, then a slow pan to the empty sofa and the palm leaf."
+    }
+  ]
+}

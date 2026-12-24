@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "stepwell",
+    "effect": "rain_splash",
+    "labels": [
+      "வறண்ட படிக்கிணறு",
+      "மேகத்தின் வருகை",
+      "நீரின் எழுச்சி",
+      "மீண்ட வாழ்வு"
+    ],
+    "moods": [
+      "night",
+      "storm",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      530,
+      900,
+      1.16
+    ],
+    "palette": {
+      "sky": "#17243A",
+      "far": "#765A45",
+      "ground": "#C09A6A",
+      "accent": "#55B8C0",
+      "detail": "#F1D28B"
+    },
+    "character": {
+      "name": "Malar",
+      "look": "meera",
+      "x": 315,
+      "y": 1110,
+      "scale": 0.72,
+      "appearance": {
+        "kind": "woman",
+        "skin": "#9B6041",
+        "hair": "#21130F",
+        "shirt": "#B94C3B",
+        "shirt2": "#E8B84A",
+        "pants": "#354B56",
+        "shoe": "#2A1A12",
+        "headwear": "wrap"
+      }
+    }
+  },
+  "kural": {
+    "number": 11,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "வான்நின்று உலகம் வழங்கி வருதலால்",
+      "தான்அமிழ்தம் என்றுணரற் பாற்று."
+    ],
+    "english": "The world its course maintains through life that rain unfailing gives; Thus rain is known the true ambrosial food of all that lives"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_11_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மழை இல்லாத உலகத்தை நினைச்சுப் பாருங்க!",
+          "en": "Imagine a world without rain.",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "வான்நின்று உலகம் வழங்கி வருதலால்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "தான்அமிழ்தம் என்றுணரற் பாற்று.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மழை பெய்யாத பூமி | எல்லா உயிரும் மெல்ல தேய்ந்தது.",
+          "en": "The earth dried up | every living thing began to fade.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "வறண்ட படிக்கிணறு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "வானம் தன் முகத்தைத் திறந்து | மழை நனைந்தது.",
+          "en": "The sky opened | rain soaked the land.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "மேகத்தின் வருகை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "நிலம் பசுமை பெற்றது | நீர் மீண்டும் உயிர் கொடுத்தது.",
+          "en": "The earth turned green | water brought life back.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "நீரின் எழுச்சி"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அந்த மழைதான் உலகுக்கு அமிர்தம்.",
+          "en": "Rain itself is the world's ambrosia.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "மீண்ட வாழ்வு"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மழை பெய்ய உலகம் வாழ்ந்து வருவதால், மழையானது உலகத்து வாழும் உயிர்களுக்கு அமிழ்தம் என்று உணரத்தக்கதாகும்",
+          "en": "By the continuance of rain the world is preserved in existence; it is therefore worthy to be called ambrosia",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "மழைநீங்கும் உலகம் தளரும்; மழை உலகை மீட்டெடுக்கும்.",
+          "en": "Rain sustains and restores the world.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "வான்நின்று",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "வான்நின்று"
+        },
+        {
+          "classic": "தான்அமிழ்தம்",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "தான்அமிழ்தம்"
+        }
+      ],
+      "plaque": {
+        "ta": "மழைநீங்கும் உலகம் தளரும்; மழை உலகை மீட்டெடுக்கும்.",
+        "en": "Rain sustains and restores the world."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "மழைநீங்கும் உலகம் தளரும்; மழை உலகை மீட்டெடுக்கும்.",
+          "en": "Rain sustains and restores the world.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

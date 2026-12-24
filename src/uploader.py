@@ -73,13 +73,39 @@ def _upload_once(youtube, path: Path, body: dict) -> str:
     return video_id
 
 
-def build_body(title: str, description: str, tags: list[str]) -> dict:
+def next_publish_slot(last: str | None, now=None) -> str | None:
+    """The next daily YT_PUBLISH_TIME_IST slot as an RFC 3339 UTC time, at least 1 hour from
+    now and one day after the last scheduled Short (`last`, the same format). None = off."""
+    from datetime import datetime, timedelta, timezone
+
+    if not config.YT_PUBLISH_TIME_IST:
+        return None
+    try:
+        hh, mm = (int(x) for x in config.YT_PUBLISH_TIME_IST.split(":"))
+    except ValueError:
+        log.warning("YT_PUBLISH_TIME_IST=%r is not HH:MM — scheduling is off", config.YT_PUBLISH_TIME_IST)
+        return None
+    ist = timezone(timedelta(hours=5, minutes=30))
+    now = now or datetime.now(ist)
+    slot = now.astimezone(ist).replace(hour=hh, minute=mm, second=0, microsecond=0)
+    while slot < now + timedelta(hours=1):
+        slot += timedelta(days=1)
+    if last:
+        prev = datetime.fromisoformat(last.replace("Z", "+00:00")).astimezone(ist)
+        while slot < prev + timedelta(hours=23):
+            slot += timedelta(days=1)
+    return slot.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def build_body(title: str, description: str, tags: list[str], publish_at: str | None = None) -> dict:
     """videos.insert body. Every compliance field is sent explicitly — never left to defaults:
       * privacyStatus: omitting it no longer means private/unlisted (it can default to public)
       * paidProductPlacementDetails.hasPaidProductPlacement: omitting it no longer declares
         "no paid placement"
-      * containsSyntheticMedia: AI voice + AI/animated visuals → True"""
-    return {
+      * containsSyntheticMedia: AI voice + AI/animated visuals → True
+      * publish_at: scheduled publishing — YouTube requires privacyStatus "private" with
+        status.publishAt; the video turns public by itself at that time"""
+    body = {
         "snippet": {
             "title": title[:100],
             "description": description[:5000],
@@ -97,6 +123,10 @@ def build_body(title: str, description: str, tags: list[str]) -> dict:
             "hasPaidProductPlacement": False,
         },
     }
+    if publish_at:
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_at
+    return body
 
 
 def _thumbnail_file(path: Path) -> Path:
@@ -146,18 +176,55 @@ def set_thumbnail(youtube, video_id: str, thumb: Path) -> bool:
     return False
 
 
+def channel_info(youtube=None) -> dict:
+    """The channel the saved login uploads to: {"id", "title", "handle"}."""
+    from googleapiclient.discovery import build
+
+    youtube = youtube or build("youtube", "v3", credentials=get_credentials(), cache_discovery=False)
+    items = youtube.channels().list(part="snippet", mine=True).execute().get("items", [])
+    if not items:
+        raise NonRetryableError("This Google login has no YouTube channel")
+    sn = items[0]["snippet"]
+    return {"id": items[0]["id"], "title": sn.get("title", ""), "handle": sn.get("customUrl", "")}
+
+
+def check_channel(youtube=None) -> dict:
+    """Stop unless the login's channel is config.YT_EXPECTED_CHANNEL (e.g. @kadhai_paalam)."""
+    want = config.YT_EXPECTED_CHANNEL.lstrip("@").lower()
+    try:
+        ch = channel_info(youtube)
+    except NonRetryableError:
+        raise
+    except Exception as exc:  # noqa: BLE001 - e.g. an old token without the readonly scope
+        raise NonRetryableError(
+            f"Could not confirm the YouTube channel ({str(exc)[:160]}). "
+            "Sign in again:  python src\\main.py --auth") from exc
+    if want and ch["handle"].lstrip("@").lower() != want:
+        raise NonRetryableError(
+            f"WRONG CHANNEL: signed in as '{ch['title']}' ({ch['handle'] or 'no handle'}), expected "
+            f"{config.YT_EXPECTED_CHANNEL}. Nothing uploaded. Run  python src\\main.py --auth  "
+            "and pick the right channel.")
+    return ch
+
+
 def upload_video(path: Path, title: str, description: str, tags: list[str],
-                 thumbnail: Path | None = None) -> str:
-    """Upload as Unlisted (configurable, always explicit). Returns the YouTube video id."""
+                 thumbnail: Path | None = None, publish_at: str | None = None) -> str:
+    """Upload as Unlisted (configurable, always explicit), or private + scheduled to go public
+    at publish_at. Returns the YouTube video id."""
     from googleapiclient.discovery import build
 
     youtube = build("youtube", "v3", credentials=get_credentials(), cache_discovery=False)
-    body = build_body(title, description, tags)
+    ch = check_channel(youtube)                     # never upload to the wrong channel
+    log.info("Channel check OK: %s (%s)", ch["title"], ch["handle"])
+    body = build_body(title, description, tags, publish_at)
     video_id = retry(_upload_once, youtube, Path(path), body, what="YouTube upload",
                      retry_if=_is_retryable)
     log.info("Uploaded: https://youtube.com/shorts/%s (privacy=%s, synthetic media=%s, paid "
              "placement=False)", video_id, body["status"]["privacyStatus"],
              body["status"]["containsSyntheticMedia"])
+    if publish_at:
+        log.info("Scheduled: YouTube will make it PUBLIC at %s (UTC) — change it in YouTube Studio "
+                 "if needed", publish_at)
     log.info("Note: videos.list may not return containsSyntheticMedia on read-back even when "
              "YouTube Studio shows 'Altered content: Yes' — check Studio, not the API.")
     if thumbnail and Path(thumbnail).exists():

@@ -160,6 +160,31 @@ python src\main.py --reset --kural 1
    python src\main.py
    ```
 
+For the remaining Athigaram 1 motion Shorts, first preview the batch (Kurals 1–2 are skipped):
+
+```bat
+python src\main.py --plan-motion-batch
+```
+
+For a single Unlisted pilot upload, for example Kural 3:
+
+```bat
+python src\main.py --upload-motion-kural 3
+```
+
+The pilot uses the title, English description and hashtags from `output\kural_3_motion_social.txt`.
+It does not schedule a public release.
+
+After confirming the listed release times, upload and schedule the batch:
+
+```bat
+python src\main.py --upload-motion-batch
+```
+
+The eight videos are scheduled evenly from 11:00 AM to 5:00 PM Asia/Kolkata, on a release day
+at least 24 hours after the upload run. They stay private until YouTube publishes them. Each upload
+is recorded in `state\motion_uploads.json`; rerunning skips videos already queued.
+
 > **Note:** YouTube locks videos uploaded by an API project that has not passed its audit to **Private**.
 > Until your project passes the YouTube API Services audit, uploads appear as "Private (locked)" and you can't make them Unlisted.
 
@@ -231,6 +256,62 @@ Safety rules:
 - Characters are attached with **+ → Characters → search → click the character**. If any `@Character` doesn't attach as a linked chip, the scene is **aborted before Generate** (`FLOW_REQUIRE_CHIPS=true`) — plain-text names are never sent. Enter is never pressed in the prompt box.
 - Flow upscaling is off on Free (`FLOW_UPSCALE_1080P=false`): FFmpeg scales the native 720p clip to 1080×1920.
 
+### Flow version of a Kural Short (`--visuals flow`, Google AI Pro)
+
+Makes `output\kural_<N>_flow_test.mp4` next to the cartoon Short. It reuses that Kural's finished Tamil voice and captions (no new voice requests), and it never touches `assets\flow_override\` or `output\kural_<N>.mp4`.
+
+```bat
+rem 1. 0 credits: prints the Tamil line <-> English Flow prompt table (also saved as
+rem    output\kural_1_flow_beats.txt), opens Flow, switches the Agent off, sets and reads back
+rem    model / 9:16 / 1 output / 8 s / 360p, attaches @VeluThatha and @Arun as chips, types the
+rem    first prompt and logs the cost. Generate is NOT clicked. Screenshots + a list of the
+rem    page's controls go to state\flow_debug\.
+python src\main.py --flow-dry-run --kural 1
+
+rem 2. Only after you've checked step 1: 3 clips x 8 s x 1 credit = about 24 credits
+python src\main.py --visuals flow --kural 1 --max-clips 3
+
+rem    Or start with ONE clip (8 credits): output\kural_1_flow_preview.mp4 shows it inside the
+rem    real Short, with the cartoon clips standing in for the clips not made yet. The same
+rem    command with --max-clips 2 then makes the rest (saved clips are kept).
+python src\main.py --visuals flow --kural 1 --max-clips 1
+
+rem    Re-shoot just one clip (scene 2, 3 or 4; the old one goes to a replaced\ folder):
+python src\main.py --visuals flow --kural 1 --regen-scene 3
+rem    New English prompts from Gemini (one free text request):
+python src\main.py --flow-dry-run --kural 1 --rebeat
+```
+
+- **Pictures:** scene 1 is the 0-credit opener still. Scenes 2–4 are Flow clips (Omni 1.2 Flash, 360p, 8 s, downloaded as the free 1080p upscale), each cut on a caption beat into a wide shot and a 1.12× punch-in. Scene 5 is a still from scene 4.
+- **Prompts:** Gemini writes each beat's framing, emotion and action in English. The code adds the theme's fixed room layout and props, `FLOW_PALETTE`, the style lock and the silent-acting line ("mouth closed … no on-screen text or subtitles").
+- **Opener:** pauses in the Kural reading are shortened and the reading may be up to 10% faster, so the hook comes sooner (Kural 1: 7.8 s → 6.1 s).
+
+### Kadhai Paalam modern Short (Kural 1: `literature\valluvar\kural_1_modern.json`)
+
+A hand-written episode (no Gemini rewrite): the Kural over the first 4 s of the Thiruvalluvar
+clip (reused, 0 credits), then Arun and Velu Thatha in three silent Flow clips, two voices
+(Narrator + Velu Thatha), four gold pop-up words (நான் தான்? · பேசிக் · அ · யார்?) with a soft hit
+each, and a comment-question ending. Work id 3002; files are named `kural_1_modern_*`.
+
+```bat
+rem 0 credits: the whole Short with the old cartoon clips standing in for the Flow clips
+python src\main.py --visuals flow --lit literature/valluvar/kural_1_modern.json --max-clips 0
+rem 0 credits: Flow test (types the first prompt, attaches @Arun, never clicks Generate)
+python src\main.py --flow-dry-run --lit literature/valluvar/kural_1_modern.json
+rem 24 credits (3 clips x 8): makes the clips and output\kural_1_modern_flow.mp4
+python src\main.py --visuals flow --lit literature/valluvar/kural_1_modern.json --max-clips 3
+```
+
+Episode-file options used here: `speakers` (who voices each line, so quote marks inside a
+line are never mistaken for a character), `flow_beats` (the English Flow scenes, written by
+hand), `opener` `{"clip", "max_seconds"}`, `opener_target` / `opener_max_tempo`,
+`headline_pops` + `headline_style` (`y`, `size`), `placeholder_from`, `output_name`.
+`--max-clips 0` always renders a 0-credit preview. `SCRIPT_ARC=modern` (default) makes
+new Gemini scripts follow the same arc: hook question, modern analogy, Velu Thatha's line,
+a comment-trigger close. Lecture Tamil (நண்பர்களே, தெரியுமா?, மறவாதீர்கள் …) is rejected.
+- **Cost check:** Flow's Agent says how many credits a clip will cost before it spends anything. The bot approves only if that's at most `FLOW_MAX_CREDITS_PER_CLIP` (default 8: Omni 360p, 8 s). Otherwise it clicks Reject and stops, so nothing is spent. On Dec 19 Flow made 720p clips at 3 credits/s (18 credits for 6 s).
+- **Safety:** stops if C: has under 15 GB free. Every clip is capped at 10 s, and the model, resolution, length and estimated credits are logged before each Generate click. Clips already saved in `assets\flow_clips\kural_<N>\scene_<n>.mp4` are skipped. Bulky temporary files are deleted after the render.
+
 **Flow's page changes often, and the locators are not verified against your account.**
 If a guard can't find a control:
 
@@ -238,6 +319,80 @@ If a guard can't find a control:
 2. Put the fixed locator in `flow_selectors.json` in the project folder, e.g. `{"generate_button": [["role", "button", "^create$"]]}`.
 
 Automating a Google product may go against its terms; use it on your own account at your own risk, and keep the run visible.
+
+## 6. Motion-graphics Shorts (`--visuals motion`, ₹0, no Flow credits)
+
+A 2D flat-vector Kadhai Paalam Short drawn entirely in code (HTML/SVG in the Playwright browser
+you already have → FFmpeg). The cartoon (Anidoodle) and Flow Shorts are untouched.
+
+**5 acts:** hook in the story room → page-swipe to the parchment Kural card (line-by-line
+chant) → the modern story (virtual camera with close-ups, cuts, bubbles, calendar countdown,
+day/night/storm moods) → word-by-word decode (each word lights up inside the pinned Kural) →
+lamp outro with a punchline and one comment question.
+
+**Episodes so far**
+
+| Kural | Script | Story module (its scenes) |
+|---|---|---|
+| 1 அகர முதல | `motion\kural_1.json` | `first_help`: award, thatha, flashback (sepia), call |
+| 2 கற்றதனால் | `motion\kural_2.json` | `wisdom`: science fair, temple lamp, prayer, humble study |
+| 3 மலர்மிசை | `motion\kural_3.json` | `lotus`: night pond, rising bud, bloom, sunlight |
+| 4 வேண்டுதல் | `motion\kural_4.json` | `equanimity`: close match, impartial referee, calm practice |
+| 5 இருள்சேர் | `motion\kural_5.json` | `honest_trade`: grocery mistake, honest choice, returned change |
+| 6 பொறிவாயில் | `motion\kural_6.json` | `five_senses`: lost wallet, temptation, conscience, return |
+| 7 தனக்குவமை | `motion\kural_7.json` | `quiet_mind`: hospital wait, worry, prayer, hope |
+| 8 அறவாழி | `motion\kural_8.json` | `virtue_path`: collapsed ridge, rope bridge, safe crossing |
+| 9 கோளில் | `motion\kural_9.json` | `harmony`: school ensemble, refusal, discord, harmony |
+| 10 பிறவிப் | `motion\kural_10.json` | `birth_ocean`: lost boat, storm, lighthouse, shore |
+| 11–30 | `motion\kural_11.json`–`kural_30.json` | `chapter_vignettes`: a distinct setting, protagonist design, palette, camera framing, scene labels and animated effect for each Kural |
+| 605 மடியின்மை | `motion\kural_605.json` | `procrastination`: day, night, forget, storm, meera |
+
+**Make an episode**
+
+1. Copy an episode script to `motion\kural_<N>.json` and edit it: the Kural text, the
+   spoken lines (`ta`, with `en` translations), each story line's `scene` and its cues
+   (`bubble`, `question`, `sparkle`, plus the story module's own, such as `confetti`,
+   `rejects` or `lens`). A cue's `at` must be a word of that line. Put ` | ` in a long line
+   (in both `ta` and `en`) to split its caption in two. `"hold_after": 0.8` on a segment adds
+   a silent beat after it, with no new voice requests.
+   - `"story"` names the story module in `src\motion_engine\stories\`. Reuse one whose
+     scenes fit, or add a new module for new sets and characters. The card, decode, outro,
+     camera, captions, bubbles and sounds are shared by every episode.
+   - `"visual_profile"` configures a chapter vignette's setting, character appearance, palette,
+     camera, moods and effect. For Kurals 11–30, `tools\generate_motion_chapters_2_3.py`
+     validates that settings, effects, names and character appearances are not reused.
+   - **Athigaram (chapter), required in every episode.** Set `kural.chapter` (the athigaram
+     name) and optionally `kural.chapter_number` (worked out from the Kural number if left
+     out: Kurals 1–10 are athigaram 1, 601–610 are 61). The kural segment must have a
+     `"role": "chapter"` line right after the announce, in which Thatha says it, for example
+     `"அதிகாரம் ஒன்று, கடவுள் வாழ்த்து."`. The build stops with a message if it is missing.
+     The athigaram is then shown on the card chip, on the red ribbon while it is spoken,
+     and in the outro.
+2. Quick look, no video (about 5 seconds once the voice exists):
+   ```
+   python src\main.py --visuals motion --kural <N> --preview
+   ```
+   → `output\kural_<N>_motion_frames_preview.jpg` (8 frames, one per act/scene).
+3. Full video (about 6 minutes):
+   ```
+   python src\main.py --visuals motion --kural <N>
+   ```
+   → `output\<output_name>.mp4`, `..._frames.jpg`, `..._qc.txt` and a receipt `.json`.
+4. Watch and listen before uploading anything.
+
+**Good to know**
+
+- The voice is made once (about 5 Gemini TTS requests) and kept in `temp\motion_<N>\`.
+  Changing cues, scenes or the drawing code reuses it (no new requests); changing spoken
+  text re-makes only the changed part.
+- If the main TTS models are used up for the day, the backup models are used automatically
+  (older models get the classic multi-speaker prompt).
+- The silent render and the temporary mixes are deleted after each build. Only the voice
+  cache stays.
+- A run that was stopped half-way no longer blocks the next one: its lock is removed
+  automatically once that process has ended.
+- Checks after every build: 1080×1920 at 30 fps, BT.709 tags, −14 LUFS, true peak, and no
+  frozen stretches.
 
 ## How it behaves
 
@@ -258,6 +413,10 @@ Automating a Google product may go against its terms; use it on your own account
 - **Flow safety:** see section 5.
 - **Fresh B-roll (fallback only):** `state\progress.json` keeps the last 60 library picks (`_broll_recent`), so consecutive Shorts don't reuse the same shots.
 - **Sanity check before upload:** 1080×1920, has an audio stream, and 20–59 s long.
+- **Quality report (after every new render):** `output\<video>_qc.txt` checks size, frame rate, colour tags, loudness (−15…−13 LUFS), true peak (≤ −0.9 dB) and frozen stretches. Warnings only; run it alone with `python src\qc.py output\kural_1.mp4`.
+- **Exact word timing:** the gold "now speaking" word follows the voice word by word. A free local Whisper model (in `%USERPROFILE%\.video-skill`) listens once per new voice and saves the timing in `timings.json`. If it isn't installed, captions are spread by length as before (`WORD_ALIGN=false` turns it off).
+- **Headline word:** the script's `headline` (one word from the hook, e.g. `"கற்பு"`) slams in big and gold as it is spoken, with a soft impact sound. Gemini picks it for new Kural scripts; literature episodes set it by hand. `HEADLINE=false` turns it off.
+- **Glow overlays:** a gold light leak on the cut into the hook and sparkles (with a shimmer sound) on the punchline. They are made once with `python tools\make_fx.py` and `python tools\make_sounds.py fx`. A script can list its own (`"fx": [{"file": "sparkles_gold", "at": "story_beat"}]`, or `[]` for none); `FX_OVERLAYS=false` turns them off.
 
 ## Dataset
 

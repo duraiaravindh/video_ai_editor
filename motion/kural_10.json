@@ -1,0 +1,66 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "birth_ocean",
+  "kural": {
+    "number": 10,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "பிறவிப் பெருங்கடல் நீந்துவர் நீந்தார்",
+      "இறைவன் அடிசேரா தார்."
+    ],
+    "english": "Those who reach the Lord's feet can cross the vast ocean of birth; others cannot."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "output_name": "kural_10_motion",
+  "target_seconds": [48, 56],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {"key": "hook", "lines": [
+      {"speaker": "Narrator", "ta": "பிறவிப் பெருங்கடல்… | அதை நீந்திக் கடக்க நமக்கு என்ன துணை?",
+       "en": "The vast ocean of birth... | what can help us cross it?",
+       "style": "wondering, dramatic but warm", "scene": "hook"}
+    ]},
+    {"key": "kural", "lines": [
+      {"speaker": "VeluThatha", "role": "announce", "ta": "இன்றைய திருக்குறள்!", "en": "Today's Thirukkural!", "style": "warm, proud announcement", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God.", "style": "clear and warm, naming the chapter", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural1", "ta": "பிறவிப் பெருங்கடல் நீந்துவர் நீந்தார்", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural2", "ta": "இறைவன் அடிசேரா தார்.", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "Narrator", "role": "teaser", "ta": "ஒரு சின்னக் கதையில பாப்போமா?", "en": "Shall we see it in a little story?", "style": "bright and inviting"}
+    ]},
+    {"key": "story", "lines": [
+      {"speaker": "Narrator", "ta": "இரவு கடலில், | ஒரு சிறிய படகு வழி தவறியது.",
+       "en": "On the night sea, | a small boat lost its way.",
+       "style": "dramatic, visual storytelling", "scene": "waves", "label": "வழி தெரியா கடல்", "icon": "moon"},
+      {"speaker": "Narrator", "ta": "அலைகள் உயர்ந்தன; | கரை எங்கேன்னு தெரியல.",
+       "en": "The waves grew high; | the shore was nowhere in sight.",
+       "style": "rising tension", "scene": "storm", "label": "உயரும் அலைகள்", "icon": "rain"},
+      {"speaker": "Narrator", "ta": "தொலைவில் கலங்கரை விளக்கம் எரிய, | படகோட்டி திசையை கண்டார்.",
+       "en": "A lighthouse shone in the distance; | the boatman found his direction.",
+       "style": "hopeful, clear", "scene": "light", "label": "வழிகாட்டும் ஒளி", "icon": "lamp"},
+      {"speaker": "Narrator", "ta": "அந்த ஒளியைப் பின்பற்றி, | படகு பாதுகாப்பா கரை சேர்ந்தது.",
+       "en": "Following that light, | the boat reached the shore safely.",
+       "style": "relieved and warm", "scene": "shore", "label": "கரை சேர்ந்தது", "icon": "sun"}
+    ], "hold_after": 0.6},
+    {"key": "decode", "lines": [
+      {"speaker": "Narrator", "ta": "பிறவிப் பெருங்கடல் — பிறப்பு இறப்புகளின் முடிவில்லா சுழற்சி. | இறைவன் திருவடியைச் சேர்ந்தவரே அதைக் கடப்பார்.",
+       "en": "The vast ocean of birth — the cycle of births and deaths. | Those who reach the Lord's feet can cross it.",
+       "style": "clear, calm and reflective"},
+      {"speaker": "VeluThatha", "role": "takeaway", "ta": "இறைவன் திருவடி, வாழ்க்கைப் பயணத்துக்கு வழிகாட்டும் ஒளி, கண்ணா!",
+       "en": "The Lord's feet are a guiding light on life's journey, dear.", "style": "warm and wise"}
+    ], "rows": [
+      {"classic": "பிறவிப் பெருங்கடல்", "spoken": "பிறப்பு இறப்புகளின் பெருங்கடல்", "en": "the vast ocean of birth", "at": "பிறவிப்"},
+      {"classic": "நீந்துவர்", "spoken": "நீந்திக் கடப்பர்", "en": "will cross", "at": "நீந்துவர்"},
+      {"classic": "நீந்தார்", "spoken": "கடக்க மாட்டார்", "en": "will not cross", "at": "நீந்தார்"},
+      {"classic": "இறைவன் அடிசேரா தார்", "spoken": "இறைவன் திருவடியைச் சேராதவர்", "en": "those who do not reach the Lord's feet", "at": "இறைவன்"}
+    ], "plaque": {"ta": "இறைவன் திருவடி = பிறவிக் கடலுக்கு வழிகாட்டி!", "en": "The Lord's feet guide us across the ocean of birth."}},
+    {"key": "outro", "lines": [
+      {"speaker": "Narrator", "role": "punch", "ta": "நம்பிக்கையின் ஒளியைப் பின்பற்றி முன்னேறுங்கள்!", "en": "Follow the light of faith and keep moving forward.", "style": "uplifting and decisive"},
+      {"speaker": "Narrator", "role": "question", "ta": "உங்கள் பயணத்தில் வழிகாட்டும் ஒளி எது? பகிருங்க!", "en": "What light guides your journey? Share it below.", "style": "warm and inviting"}
+    ]}
+  ]
+}

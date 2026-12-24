@@ -39,12 +39,17 @@ LEGACY_SPOKEN_KEYS = tuple(LEGACY_PARTS[1:])
 # (min, max) words — the prompt asks for a little less than the max.
 WORD_LIMITS = {"hook_line": (4, 14), "story_beat": (6, 26), "dialogue_line": (4, 18),
                "punchline": (4, 9)}
+# SCRIPT_ARC=modern: the closing line is a comment-trigger question, so it may be longer.
+MODERN_WORD_LIMITS = {**WORD_LIMITS, "story_beat": (6, 22), "punchline": (5, 16)}
+COMMENT_WORDS = ("கமெண்ட்", "கமென்ட்", "கருத்து")  # the close must ask for a comment
 
 # Textbook / slogan phrasing we never want spoken. A hit makes the model try again.
 BANNED_PHRASES = [
     "வாழ்வை பெறுவோம்", "வாழ்வைப் பெறுவோம்", "தெளிவான வாழ்", "சிறப்பான வாழ்", "மதிப்போம்",
     "கடைப்பிடிப்போம்", "உணர்ந்து வாழ்வோம்", "இன்று நாம்", "உங்களுக்கு தெரியுமா", "உங்களுக்குத் தெரியுமா",
     "நண்பர்களே", "வணக்கம்", "என்பதாகும்", "கொண்டிருக்கின்றன", "ஆகும்.",
+    # lecture / exam-prep Tamil (senthamizh) — the narrator talks like a friend, not a teacher
+    "தெரியுமா?", "தொடங்குகின்றன", "மறவாதீர்கள்",
     # textbook 3rd-person story endings and harsh words
     "இருந்தான்", "இருந்தாள்", "பேசினான்", "உணர்த்தினார்", "புரிந்துகொண்டான்", "புரிந்து கொண்டான்",
     "ஆனான்", "என்றார்", "கொண்டார்",
@@ -55,6 +60,7 @@ QUOTED = re.compile(r"[\"“”„]([^\"“”„]{2,})[\"“”„]|[‘’']([
 # Literary past-tense narration ("…சென்றான்", "…கூறினார்", "…கொண்டாள்"). Spoken present
 # forms ("பேசுறான்", "சொல்றார்", "புரியுது") or dialogue are wanted instead.
 LITERARY_PAST = re.compile(r"(ந்த|ின|ட்ட|ண்ட|த்த|ற்ற|ன்ன|ன்ற)(ான்|ார்|ாள்|ார்கள்)$")
+EMPHATIC_THAAN = re.compile(r"(ப்படி|அது|இது|அவ|இவ)த்?தான்$")  # அப்படித்தான் = spoken "-தான்", not past tense
 SLOGAN_ENDING = re.compile(r"(வோம்|வோமாக)[.!]?$")  # "…பெறுவோம்." style moral slogans
 
 # English words written in Tamil script: they sound clumsy in Tamil TTS. Matched at word start.
@@ -83,6 +89,7 @@ class ShortScript(BaseModel):
     anchor_props: list[str]
     kural: str
     hook_line: str
+    headline: str
     story_beat: str
     dialogue_line: str
     punchline: str
@@ -136,9 +143,32 @@ def _scene_rules(keep: dict | None) -> str:
   Each scene is a ~{config.FLOW_CLIP_DURATION} second clip; one clear action per scene. No text, signs or screens with writing."""
 
 
+def _arc_rules() -> str:
+    if config.SCRIPT_ARC != "modern":
+        return """STYLE EXAMPLE ONLY (a different Kural — do not copy):
+  hook_line → எல்லாம் தெரியும்னு, யாரையாவது மட்டம் தட்டியிருக்கீங்களா?
+  story_beat → அருண், புக்ஸை அடுக்கி வெச்சு, பெருமையா பேசுறான்.
+  dialogue_line → வேலு தாத்தா சிரிச்சுக்கிட்டே: "தெரிஞ்சது சரி கண்ணா, பணிவு எங்க?"
+  punchline → குனிஞ்ச கதிர் தான், நிறைஞ்ச கதிர்."""
+    return """MODERN INTERACTIVE ARC (about 30-32 s in total) — modern PESUM TAMIZH, never textbook/exam Tamil:
+  1. kural (0-4 s): the couplet, fast and crisp.
+  2. hook_line (4-11 s): a relatable ego/work/family sting said to the viewer, ending '…ல?' / '…ப்பா'.
+  3. story_beat (11-19 s): a short MODERN analogy (tech/AI, office, building, money, friendship).
+  4. dialogue_line (19-27 s): Velu Thatha's ONE crisp, warm, memorable elder line (his voice).
+  5. punchline (27-31 s): the comment-trigger close — ask for a specific real answer (a name, A vs B, a moment).
+  Everyday English words people really say (AI, பில்டிங், பேசிக், கமெண்ட்) are fine in the narrator's lines;
+  Velu Thatha speaks plain warm Tamil. Never: நண்பர்களே, தெரியுமா?, தொடங்குகின்றன, மறவாதீர்கள்.
+
+STYLE EXAMPLE ONLY (Kural 1 — for another Kural write fresh lines, do not copy):
+  hook_line → ஃபர்ஸ்ட் பெரிய வெற்றி வந்த உடனே... "எல்லாமே நான் தான்"னு ஒரு கெத்து வரும்ல?
+  story_beat → என்ன பெரிய AI-யோ, பில்டிங்கோ கட்டினாலும்... பேசிக் இல்லனா ஒண்ணுமே நிக்காது.
+  dialogue_line → வேலு தாத்தா: "எந்த எழுத்தும் அ-ல தான் ஆரம்பம்... எந்த வெற்றியும் முதல் உதவில தான் நிக்கும்."
+  punchline → உங்க லைஃப்ல அந்த முதல் வாய்ப்பு கொடுத்தவர் யாரு? கமெண்ட்ல அவங்க பேர போடுங்க!"""
+
+
 def _build_prompt(kural: dict, feedback: str | None, keep: dict | None = None) -> str:
     num = kural["number"]
-    prompt = f"""You write a 28-34 second Tamil YouTube Short that makes one Thirukkural instantly relatable,
+    prompt = f"""You write a {"30-32" if config.SCRIPT_ARC == "modern" else "28-34"} second Tamil YouTube Short that makes one Thirukkural instantly relatable,
 in NATURAL CONVERSATIONAL SPOKEN TAMIL (பேச்சுத் தமிழ்) — how people really talk at home, never literary prose.
 
 Kural #{num} (chapter: {kural.get('chapter', '')}):
@@ -151,7 +181,7 @@ English translation (context only): {kural.get('translation', '')}
 
 {_bible_text()}
 
-SPOKEN ORDER: kural (0-5 s) → hook_line → story_beat → dialogue_line → punchline. Then the Short loops back
+SPOKEN ORDER: kural (0-{4 if config.SCRIPT_ARC == "modern" else 5} s) → hook_line → story_beat → dialogue_line → punchline. Then the Short loops back
 to the Kural, so the punchline must lead naturally into the Kural.
 
 RULES (a script that breaks one is rejected):
@@ -162,13 +192,9 @@ RULES (a script that breaks one is rejected):
 - Each idea is said ONCE. The punchline says the lesson in fresh words — it must not repeat words or the
   idea of story_beat or dialogue_line.
 - Short phrases of 2-4 words with commas at natural breath breaks (captions split at commas).
-- Everyday Tamil words; avoid English loanwords in Tamil script ("நேரம்" not "டைம்", "வேலை செய்யுற இடம்" not "ஆபீஸ்").
+- {"Velu Thatha's line in plain warm Tamil; the narrator may use the everyday English words people really say." if config.SCRIPT_ARC == "modern" else 'Everyday Tamil words; avoid English loanwords in Tamil script ("நேரம்" not "டைம்", "வேலை செய்யுற இடம்" not "ஆபீஸ்").'}
 
-STYLE EXAMPLE ONLY (a different Kural — do not copy):
-  hook_line → எல்லாம் தெரியும்னு, யாரையாவது மட்டம் தட்டியிருக்கீங்களா?
-  story_beat → அருண், புக்ஸை அடுக்கி வெச்சு, பெருமையா பேசுறான்.
-  dialogue_line → வேலு தாத்தா சிரிச்சுக்கிட்டே: "தெரிஞ்சது சரி கண்ணா, பணிவு எங்க?"
-  punchline → குனிஞ்ச கதிர் தான், நிறைஞ்ச கதிர்.
+{_arc_rules()}
 
 Return JSON with these fields:
 - theme_id: exactly one theme id from THEMES that fits this Kural.
@@ -176,10 +202,12 @@ Return JSON with these fields:
 - anchor_props: 1-2 short ENGLISH props for this episode that stay visible in every scene
   (e.g. "tall stack of hardcover books on the wooden desk").
 - kural: the two Kural lines exactly as given, separated by a newline.
-- hook_line: ONE sharp everyday moment or question (6-10 words), straight in — no preamble.
-- story_beat: 1-2 crisp short sentences (10-18 words) naming the recurring character and one real moment.
+- hook_line: {"ONE relatable everyday ego/work/family sting, said TO the viewer (2nd person), ending in a spoken question like '…வரும்ல?' (6-12 words)" if config.SCRIPT_ARC == "modern" else "ONE sharp everyday moment or question (6-10 words), straight in — no preamble"}.
+- headline: the ONE most striking word of hook_line (1-2 words, copied exactly from it); it
+  appears big on screen as it is spoken.
+- story_beat: {"1-2 short sentences (10-18 words): a MODERN parallel (tech/AI, office, building, money, friendship) that makes the Kural click" if config.SCRIPT_ARC == "modern" else "1-2 crisp short sentences (10-18 words) naming the recurring character and one real moment"}.
 - dialogue_line: ONE quoted spoken line from the mentor/character (6-12 words), warm and quotable, zero lecturing.
-- punchline: ONE short memorable line, 5-8 words, connecting back to the Kural.
+- punchline: {"the COMMENT-TRIGGER close (8-14 words): ask the viewer ONE specific real-life question — a person's name, A or B, or a moment — and tell them to answer in the comments (e.g. '…யாரு? கமெண்ட்ல அவங்க பேர போடுங்க!'); never a generic moral" if config.SCRIPT_ARC == "modern" else "ONE short memorable line, 5-8 words, connecting back to the Kural"}.
 {_scene_rules(keep)}
 - image_prompts: exactly 4 English descriptions of people-free modern scenes for a still-image fallback.
 - pexels_queries: exactly 4 short English stock-photo queries (2-4 words), scenes/objects only, no people.
@@ -241,7 +269,8 @@ def _letters(text: str) -> str:
 
 
 def _check_spoken(data: dict, problems: list[str]) -> None:
-    for key, (low, high) in WORD_LIMITS.items():
+    modern = config.SCRIPT_ARC == "modern"
+    for key, (low, high) in (MODERN_WORD_LIMITS if modern else WORD_LIMITS).items():
         text = data[key]
         if not TAMIL_RE.search(text):
             problems.append(f"{key} has no Tamil text")
@@ -253,9 +282,10 @@ def _check_spoken(data: dict, problems: list[str]) -> None:
             problems.append(f"{key} uses textbook/slogan phrasing {hits}")
         loans = sorted({w for w in re.split(r"[\s,.!?'\"—-]+", text)
                         for loan in LOANWORDS if w.startswith(loan)})
-        if loans:
+        if loans and (not modern or key == "dialogue_line"):  # modern Tanglish is fine, not from Thatha
             problems.append(f"{key} uses English loanwords {loans}; use everyday Tamil words")
-        literary = sorted({w for w in re.split(r"[\s,.!?'\"—-]+", text) if LITERARY_PAST.search(w)})
+        literary = sorted({w for w in re.split(r"[\s,.!?'\"—-]+", text) if LITERARY_PAST.search(w)
+                           and not EMPHATIC_THAAN.search(w)})
         if literary:
             problems.append(f"{key} uses literary past-tense narration {literary}; use spoken present "
                             "forms (பேசுறான், சொல்றார்) or dialogue")
@@ -267,7 +297,15 @@ def _check_spoken(data: dict, problems: list[str]) -> None:
     names = [load_characters()[c].get("tamil_name", "") for c in data.get("cast", [])
              if c in load_characters()]
     names = [n for n in names if n]
-    if names and not any(n in data["story_beat"] for n in names):
+    if modern:
+        if not data["hook_line"].rstrip().endswith("?"):
+            problems.append("hook_line must be a 2nd-person spoken question ending in '?' "
+                            "(e.g. '…வரும்ல?')")
+        if not any(w in data["punchline"] for w in COMMENT_WORDS) or "?" not in data["punchline"]:
+            problems.append("punchline must ask viewers ONE specific question and tell them to answer "
+                            "in the comments (a name, A or B, or a moment), e.g. '…யாரு? கமெண்ட்ல "
+                            "அவங்க பேர போடுங்க!'")
+    elif names and not any(n in data["story_beat"] for n in names):
         problems.append(f"story_beat must name the character ({' / '.join(names)})")
     quote = QUOTED.search(data["dialogue_line"])
     if not quote or len(_letters(quote.group(1) or quote.group(2) or "")) < 4:
@@ -281,7 +319,8 @@ def _check_spoken(data: dict, problems: list[str]) -> None:
 
 
 def _split_story_sentences(text: str) -> list[str]:
-    return [p for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p.strip()]
+    # "…" / "..." is a spoken pause, not the end of a sentence
+    return [p for p in re.split(r"(?<=[^.…][.!?])\s+", text.strip()) if p.strip()]
 
 
 def _content_words(text: str) -> set[str]:
@@ -363,6 +402,14 @@ def validate_script(raw: str, kural: dict, keep: dict | None = None) -> dict:
     if _letters(data["kural"]) != _letters(exact):
         log.info("Model's kural differed from the dataset — using the dataset text")
     data["kural"] = exact
+
+    # The headline must be 1-2 words copied from the hook; otherwise it is simply left out.
+    head = " ".join(re.sub(r"[.,!?;:\"'“”‘’]", "", data.get("headline") or "").split())
+    hook_words = re.sub(r"[.,!?;:\"'“”‘’]", "", data["hook_line"]).split()
+    if head and (len(head.split()) > 2 or head.split()[0] not in hook_words):
+        log.info("Headline %r is not a word of the hook — left out", head)
+        head = ""
+    data["headline"] = head
 
     if keep:
         _apply_keep(data, keep)

@@ -1,0 +1,90 @@
+{
+  "number": 3002,
+  "_note": "Kadhai Paalam modern Short for Kural 1. Work id 3002 (temp/kural_3002, assets/flow_clips/kural_3002); outputs are named kural_1_modern_*. The opener reuses the first 4 s of the Thiruvalluvar clip from episode 3001 (0 credits).",
+  "work": "திருக்குறள்",
+  "badge": "திருக்குறள் #1 | கதை பாலம்",
+  "verse_lines": [
+    "அகர முதல எழுத்தெல்லாம் ஆதி",
+    "பகவன் முதற்றே உலகு."
+  ],
+  "meaning": "எழுத்துக்கள் எல்லாம் அகரத்தை முதலாகக் கொண்டிருக்கின்றன. அதுபோல உலகம் ஆதி பகவனை முதலாகக் கொண்டிருக்கிறது.",
+  "script": {
+    "output_name": "kural_1_modern",
+    "theme_id": "family_home",
+    "cast": ["Arun", "VeluThatha"],
+    "speakers": {
+      "hook_line": "Narrator",
+      "story_beat": "Narrator",
+      "dialogue_line": "VeluThatha",
+      "punchline": "Narrator"
+    },
+    "opener": {"clip": "assets/flow_clips/kural_3001/scene_2.mp4", "max_seconds": 4.0},
+    "opener_target": 4.0,
+    "opener_max_tempo": 1.15,
+    "placeholder_from": 1,
+    "voice_limits": [24, 36],
+    "voice_styles": {
+      "narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively and natural, never a lecture",
+      "kural": "crisp, clear, steady recitation of a classical Tamil couplet, not slow, a tiny pause between the two lines",
+      "hook_line": "playful and knowing, a little teasing, like catching a friend showing off",
+      "story_beat": "brisk, confident, conversational",
+      "punchline": "warm and inviting, a friendly direct question to the viewer"
+    },
+    "hook_line": "ஃபர்ஸ்ட் பெரிய வெற்றி வந்த உடனே... \"எல்லாமே நான் தான்\"னு ஒரு கெத்து வரும்ல?",
+    "story_beat": "என்ன பெரிய AI-யோ, பில்டிங்கோ கட்டினாலும்... பேசிக் இல்லனா ஒண்ணுமே நிக்காது. நம்ம வெற்றியும் அப்படித்தான்!",
+    "dialogue_line": "எந்த எழுத்தும் \"அ\"-ல தான் ஆரம்பம்... எந்த வெற்றியும் முதல் உதவில தான் நிக்கும்.",
+    "punchline": "உங்க லைஃப்ல அந்த \"முதல் வாய்ப்பு\" கொடுத்தவர் யாரு? கமெண்ட்ல அவங்க பேர போடுங்க!",
+    "headline_pops": [
+      {"text": "நான் தான்?", "part": "hook_line", "word": "நான்"},
+      {"text": "பேசிக்", "part": "story_beat"},
+      {"text": "அ", "part": "dialogue_line", "word": "அ"},
+      {"text": "யார்?", "part": "punchline", "word": "யாரு"}
+    ],
+    "headline_style": {"y": 1000, "size": 190},
+    "flow_beats": [
+      {
+        "part": "hook_line",
+        "framing": "medium shot",
+        "characters": ["@Arun"],
+        "emotion": "quiet pride, a confident glow",
+        "english_meaning": "As soon as the first big win comes... you get that 'it's all me' swagger, right?",
+        "setting": "a modern study corner inside the same warm Tamil home, wooden desk beside the wooden lattice window, warm golden-hour sunlight",
+        "layout": "",
+        "props": ["open laptop on the desk", "small gold award trophy next to the laptop"],
+        "action": "@Arun sits at the desk beside his open laptop and small gold trophy, glances at the trophy with a proud smile and gives a subtle confident nod; gentle slow camera push-in"
+      },
+      {
+        "part": "story_beat",
+        "framing": "two-shot",
+        "characters": ["@VeluThatha", "@Arun"],
+        "emotion": "calm wisdom; thoughtful listening",
+        "setting": "the open central courtyard of the same warm Tamil home",
+        "english_meaning": "However big the AI or the building you make... without the basics nothing stands. Our success is the same!",
+        "action": "@VeluThatha calmly pours hot filter coffee from a steel tumbler into a steel davara beside a thriving potted tulsi plant, while @Arun stands by the courtyard pillar, pauses mid-scroll on his phone, lowers it and listens thoughtfully"
+      },
+      {
+        "part": "dialogue_line",
+        "framing": "medium close-up",
+        "characters": ["@VeluThatha"],
+        "emotion": "warm reassurance",
+        "setting": "the open central courtyard of the same warm Tamil home",
+        "english_meaning": "Every letter begins with 'அ' (a)... every success stands on that first help.",
+        "action": "@VeluThatha sits in front of the wooden swing, makes a gentle open-hand gesture, gives a warm reassuring smile and a soft nod, then settles calmly still"
+      }
+    ],
+    "fx": [
+      {"file": "light_leak_gold", "at": "hook_line"},
+      {"file": "sparkles_gold", "at": "punchline"}
+    ],
+    "title": "முதல் வாய்ப்பு கொடுத்தவர் யார்? | திருக்குறள் 1 #Shorts",
+    "description": "எந்த எழுத்தும் அ-ல தான் ஆரம்பம்; எந்த வெற்றியும் முதல் உதவில தான் நிக்கும்.\nஉங்களுக்கு முதல் வாய்ப்பு கொடுத்தவர் பேர கமெண்ட்ல சொல்லுங்க!\n#திருக்குறள் #Thirukkural #KadhaiPaalam #Tamil",
+    "tags": ["திருக்குறள்", "Thirukkural", "அகர முதல", "Kural 1", "கதை பாலம்", "Kadhai Paalam", "Tamil motivation", "தமிழ்", "Velu Thatha"],
+    "scenes": [
+      {"scene_num": 1, "narration_part": "kural", "characters": ["@Arun"], "setting_detail": "Opener: first 4 s of the Thiruvalluvar clip.", "action": "Thiruvalluvar opener (reused clip).", "camera_motion": "slow push-in", "fallback_broll_category": "calm", "flow_prompt": "0 credits: reused clip."},
+      {"scene_num": 2, "narration_part": "hook_line", "characters": ["@Arun"], "setting_detail": "Study corner.", "action": "Arun proud beside his laptop and trophy.", "camera_motion": "slow push-in", "fallback_broll_category": "calm", "flow_prompt": ""},
+      {"scene_num": 3, "narration_part": "story_beat", "characters": ["@VeluThatha", "@Arun"], "setting_detail": "Courtyard.", "action": "Velu Thatha pours filter coffee; Arun listens.", "camera_motion": "two-shot", "fallback_broll_category": "calm", "flow_prompt": ""},
+      {"scene_num": 4, "narration_part": "dialogue_line", "characters": ["@VeluThatha"], "setting_detail": "In front of the swing.", "action": "Velu Thatha's gentle gesture and smile.", "camera_motion": "medium close-up", "fallback_broll_category": "calm", "flow_prompt": ""},
+      {"scene_num": 5, "narration_part": "punchline", "characters": ["@VeluThatha"], "setting_detail": "In front of the swing.", "action": "Last calm frame of scene 4, slow zoom.", "camera_motion": "slow pull-back", "fallback_broll_category": "calm", "flow_prompt": "0 credits: still from scene 4."}
+    ]
+  }
+}

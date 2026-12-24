@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "palm_leaf_archive",
+    "effect": "ink_motes",
+    "labels": [
+      "ஓலைச்சுவடி நூலகம்",
+      "வெறும் புகழ்ச்சி",
+      "உண்மையின் எழுத்து",
+      "நிலைக்கும் சொல்"
+    ],
+    "moods": [
+      "night",
+      "sepia",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      530,
+      930,
+      1.16
+    ],
+    "palette": {
+      "sky": "#493B39",
+      "far": "#73563F",
+      "ground": "#514033",
+      "accent": "#BA8E55",
+      "detail": "#E8D3A5"
+    },
+    "character": {
+      "name": "Ezhil",
+      "look": "thatha",
+      "x": 310,
+      "y": 1110,
+      "scale": 0.72,
+      "appearance": {
+        "kind": "elder",
+        "skin": "#996647",
+        "hair": "#E8E2D6",
+        "shirt": "#4B6570",
+        "shirt2": "#D5B56E",
+        "pants": "#453A34",
+        "shoe": "#271B13",
+        "beard": "#E8E2D6",
+        "headwear": "none"
+      }
+    }
+  },
+  "kural": {
+    "number": 28,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "நிறைமொழி மாந்தர் பெருமை நிலத்து",
+      "மறைமொழி காட்டி விடும்."
+    ],
+    "english": "The might of men whose word is never vain, The 'secret word' shall to the earth proclaim"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_28_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "நிலைமொழி எந்த வித்தையை காட்டும்?",
+          "en": "What does a person's speech reveal?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "நிறைமொழி மாந்தர் பெருமை நிலத்து",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "மறைமொழி காட்டி விடும்.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மற்றவர்கள் பெருமையை | வெளிப்படுத்தியிருக்கிறார்கள்.",
+          "en": "Others spoke of greatness | but their words rang hollow.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "ஓலைச்சுவடி நூலகம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "உள்ளதையே சொன்னவர் | பழுதில்லாத வார்த்தையை வைத்தார்.",
+          "en": "One person spoke only truth | and kept their words faultless.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "வெறும் புகழ்ச்சி"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அவர் சொல்லியது உண்மையானது | உலகமே அதை உணர்ந்தது.",
+          "en": "What they said was true | the world could see it.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "உண்மையின் எழுத்து"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "பொய்யற்ற சொல் பெருமையை வெளிப்படுத்தும்.",
+          "en": "Truthful words reveal a person's greatness.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "நிலைக்கும் சொல்"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "பயன் நிறைந்த மொழிகளில் வல்ல சான்றோரின் பெருமையை, உலகத்தில் அழியாமல் விளங்கும் அவர்களுடைய மறைமொழிகளே காட்டிவிடும்.",
+          "en": "The hidden words of the men whose words are full of effect, will shew their greatness to the world",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "பொய்யற்ற சொல் பெருமையை வெளிப்படுத்தும்.",
+          "en": "Faultless words reveal the speaker's greatness.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "நிறைமொழி",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "நிறைமொழி"
+        },
+        {
+          "classic": "மறைமொழி",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "மறைமொழி"
+        }
+      ],
+      "plaque": {
+        "ta": "பொய்யற்ற சொல் பெருமையை வெளிப்படுத்தும்.",
+        "en": "Faultless words reveal the speaker's greatness."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "பொய்யற்ற சொல் பெருமையை வெளிப்படுத்தும்.",
+          "en": "Faultless words reveal the speaker's greatness.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

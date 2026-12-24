@@ -1,0 +1,66 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "equanimity",
+  "kural": {
+    "number": 4,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "வேண்டுதல் வேண்டாமை இலானடி சேர்ந்தார்க்கு",
+      "யாண்டும் இடும்பை இல."
+    ],
+    "english": "Those who reach the feet of the One beyond desire and aversion are free from distress."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "output_name": "kural_4_motion",
+  "target_seconds": [48, 56],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {"key": "hook", "lines": [
+      {"speaker": "Narrator", "ta": "வெற்றி வந்தால்தான் மகிழ்ச்சி? | தோல்வி வந்தா அமைதி போயிடுமா?",
+       "en": "Happy only when you win? | Does losing take your peace away?",
+       "style": "curious, direct, friendly", "scene": "hook"}
+    ]},
+    {"key": "kural", "lines": [
+      {"speaker": "VeluThatha", "role": "announce", "ta": "இன்றைய திருக்குறள்!", "en": "Today's Thirukkural!", "style": "warm, proud announcement", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God.", "style": "clear and warm, naming the chapter", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural1", "ta": "வேண்டுதல் வேண்டாமை இலானடி சேர்ந்தார்க்கு", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural2", "ta": "யாண்டும் இடும்பை இல.", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "Narrator", "role": "teaser", "ta": "ஒரு சின்னக் கதையில பாப்போமா?", "en": "Shall we see it in a little story?", "style": "bright and inviting"}
+    ]},
+    {"key": "story", "lines": [
+      {"speaker": "Narrator", "ta": "இறுதிப் போட்டியில், | அருணின் அணி ஒரு புள்ளியால் தோற்றது.",
+       "en": "In the final match, | Arun's team lost by one point.",
+       "style": "brisk, sports-story energy", "scene": "match", "label": "இறுதிப் போட்டி", "icon": "trophy"},
+      {"speaker": "Narrator", "ta": "அருணுக்கு கோபம் வந்தது; | நடுவர் இரு அணியையும் சமமா வாழ்த்தினார்.",
+       "en": "Arun grew angry; | the referee congratulated both teams equally.",
+       "style": "tension, then a small pause", "scene": "result", "label": "நடுவரின் தீர்ப்பு", "icon": "question"},
+      {"speaker": "Narrator", "ta": "நடுவரின் சார்பில்லாத தீர்ப்பைப் பார்த்து, | அருண் சினத்தை விட்டான்.",
+       "en": "Seeing the referee's impartial call, | Arun let go of his anger.",
+       "style": "calming and thoughtful", "scene": "calm", "label": "சமநிலை", "icon": "check"},
+      {"speaker": "Narrator", "ta": "வெற்றியும் தோல்வியும் ஏற்றுக்கொண்டு, | அமைதியா அடுத்த ஆட்டத்துக்குப் பயிற்சி செய்தான்.",
+       "en": "Accepting both winning and losing, | he calmly trained for the next game.",
+       "style": "hopeful and steady", "scene": "practice", "label": "மீண்டும் முயற்சி", "icon": "sun"}
+    ], "hold_after": 0.6},
+    {"key": "decode", "lines": [
+      {"speaker": "Narrator", "ta": "வேண்டுதல் வேண்டாமை — விருப்பமும் வெறுப்பும். | அவை இல்லாத இறைவன் திருவடியைச் சேர்ந்தவர்க்கு, எப்போதும் துன்பமில்லை.",
+       "en": "Desire and aversion. | Those who reach the feet of the One beyond both are free from distress.",
+       "style": "clear and conversational, gently explanatory"},
+      {"speaker": "VeluThatha", "role": "takeaway", "ta": "விருப்பு வெறுப்பைத் தாண்டிய இறைவனைப் பற்றினா, மனம் நிலைபெறும், கண்ணா!",
+       "en": "Hold to the One beyond likes and dislikes, and the mind finds steadiness, dear.", "style": "warm and reassuring"}
+    ], "rows": [
+      {"classic": "வேண்டுதல் வேண்டாமை", "spoken": "விருப்பமும் வெறுப்பும்", "en": "desire and aversion", "at": "வேண்டுதல்"},
+      {"classic": "இலானடி", "spoken": "அவை இல்லாத இறைவன் திருவடி", "en": "feet of the One beyond both", "at": "இலானடி"},
+      {"classic": "சேர்ந்தார்க்கு", "spoken": "அவற்றைச் சேர்ந்தவர்க்கு", "en": "for those who reach", "at": "சேர்ந்தார்க்கு"},
+      {"classic": "யாண்டும் இடும்பை இல", "spoken": "எப்போதும் துன்பமில்லை", "en": "distress never arises", "at": "யாண்டும்"}
+    ], "plaque": {"ta": "விருப்பு வெறுப்பைத் தாண்டினால் = மன அமைதி!", "en": "Go beyond likes and dislikes; find peace."}},
+    {"key": "outro", "lines": [
+      {"speaker": "Narrator", "role": "punch", "ta": "முடிவு மாறலாம்; மன அமைதி நிலைக்கட்டும்!", "en": "The result may change; keep your peace.", "style": "calm, warm and decisive"},
+      {"speaker": "Narrator", "role": "question", "ta": "தோல்விக்குப் பிறகு மீண்டும் எழுந்தது எப்போது? சொல்லுங்க!", "en": "When did you rise after a setback? Tell us below.", "style": "warm and inviting"}
+    ]}
+  ]
+}

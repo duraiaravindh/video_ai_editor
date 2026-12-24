@@ -1,0 +1,67 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "harmony",
+  "kural": {
+    "number": 9,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "கோளில் பொறியின் குணமிலவே எண்குணத்தான்",
+      "தாளை வணங்காத் தலை."
+    ],
+    "english": "A head that does not bow to the One of eight qualities is like senses that cannot function."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "output_name": "kural_9_motion",
+  "target_seconds": [48, 56],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {"key": "hook", "lines": [
+      {"speaker": "Narrator", "ta": "தலை இருக்கிறது; | ஆனா தலை வணங்காவிட்டா, அதுக்கு என்ன பயன்?",
+       "en": "You have a head; | but what is it worth if it never bows?",
+       "style": "playful, curious and direct", "scene": "hook"}
+    ]},
+    {"key": "kural", "lines": [
+      {"speaker": "VeluThatha", "role": "announce", "ta": "இன்றைய திருக்குறள்!", "en": "Today's Thirukkural!", "style": "warm, proud announcement", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God.", "style": "clear and warm, naming the chapter", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural1", "ta": "கோளில் பொறியின் குணமிலவே எண்குணத்தான்", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural2", "ta": "தாளை வணங்காத் தலை.", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "Narrator", "role": "teaser", "ta": "ஒரு சின்னக் கதையில பாப்போமா?", "en": "Shall we see it in a little story?", "style": "bright and inviting"}
+    ]},
+    {"key": "story", "lines": [
+      {"speaker": "Narrator", "ta": "பள்ளி இசைக்குழுவில், | எல்லா வாத்தியமும் தயார்.",
+       "en": "At the school ensemble, | every instrument was ready.",
+       "style": "bright, musical storytelling", "scene": "instruments", "label": "இசைக்குத் தயார்", "icon": "sun"},
+      {"speaker": "Narrator", "ta": "புதிய தாளக்காரன், | இசைத் தலைவருக்கு வணங்க மறுத்தான்.",
+       "en": "The new percussionist | refused to bow to the music leader.",
+       "style": "light tension", "scene": "refusal", "label": "வணக்கம் இல்லை", "icon": "question"},
+      {"speaker": "Narrator", "ta": "ஒவ்வொருத்தரும் தனித்தனியா வாசிக்க, | இசை குழப்பமாச்சு.",
+       "en": "Everyone played separately, | and the music fell into confusion.",
+       "style": "playful, slightly chaotic", "scene": "discord", "label": "ஒத்திசைவு இல்லை", "icon": "cross"},
+      {"speaker": "Narrator", "ta": "தலைவணங்கி ஒத்திசைந்ததும், | இசை இனிமையா உயிர் பெற்றது.",
+       "en": "Once he bowed and joined the rhythm, | the music came alive in harmony.",
+       "style": "uplifting and resonant", "scene": "harmony", "label": "இனிய இசை", "icon": "check"}
+    ], "hold_after": 0.6},
+    {"key": "decode", "lines": [
+      {"speaker": "Narrator", "ta": "எண்குணத்தான் — எட்டு உயர்ந்த குணங்களுடைய இறைவன். | அவர் திருவடியை வணங்காத தலை, செயலற்ற புலன்களைப் போலப் பயனற்றது.",
+       "en": "The Lord of eight noble qualities. | A head that will not bow to Him is like senses that cannot function.",
+       "style": "clear and precise"},
+      {"speaker": "VeluThatha", "role": "takeaway", "ta": "பணிவில்லாத பெருமை, இசையில்லாத வாத்தியம் மாதிரி, கண்ணா!",
+       "en": "Pride without humility is like an instrument without music, dear.", "style": "warm, memorable"}
+    ], "rows": [
+      {"classic": "கோளில் பொறியின்", "spoken": "செயலற்ற புலன்களைப் போல", "en": "like senses without function", "at": "கோளில்"},
+      {"classic": "குணமிலவே", "spoken": "பயனற்றதே", "en": "is without use", "at": "குணமிலவே"},
+      {"classic": "எண்குணத்தான்", "spoken": "எட்டு குணங்களுடையவன்", "en": "the Lord of eight qualities", "at": "எண்குணத்தான்"},
+      {"classic": "தாளை", "spoken": "திருவடியை", "en": "the feet", "at": "தாளை"},
+      {"classic": "வணங்காத் தலை", "spoken": "வணங்காத தலை", "en": "a head that does not bow", "at": "வணங்காத்"}
+    ], "plaque": {"ta": "பணிவு இல்லாத தலை = பயனற்ற புலன்!", "en": "A head without reverence is like a useless sense."}},
+    {"key": "outro", "lines": [
+      {"speaker": "Narrator", "role": "punch", "ta": "பணிவு சேர்ந்தால்தான் திறமைக்கு ஒத்திசைவு!", "en": "Humility brings harmony to talent.", "style": "bright and decisive"},
+      {"speaker": "Narrator", "role": "question", "ta": "உங்க வாழ்க்கைக்கு ஒத்திசைவு தரும் நம்பிக்கை எது? சொல்லுங்க!", "en": "What belief brings harmony to your life? Tell us below.", "style": "warm and inviting"}
+    ]}
+  ]
+}

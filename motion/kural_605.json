@@ -1,0 +1,301 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "procrastination",
+  "kural": {
+    "number": 605,
+    "section": "பொருட்பால்",
+    "chapter_number": 61,
+    "chapter": "மடியின்மை",
+    "lines": [
+      "நெடுநீர் மறவி மடிதுயில் நான்கும்",
+      "கெடுநீரார் காமக் கலன்."
+    ],
+    "english": "Delay, forgetting, laziness and oversleeping: the four make the boat that people headed for ruin love to ride."
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_605_motion_test",
+  "target_seconds": [
+    48,
+    52
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "நாளைக்கு பாத்துக்கலாம்னு, | இந்த வாரம் எத்தனை வேலைய தள்ளிப் போட்டீங்க?",
+          "en": "\"I'll do it tomorrow\"... | how many tasks did you push off this week?",
+          "style": "playful, knowing, a teasing question to the viewer",
+          "scene": "hook",
+          "cues": [
+            {
+              "type": "sparkle",
+              "at": "வாரம்"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் அறுபத்தொன்று, மடியின்மை.",
+          "en": "Chapter 61, Freedom from Laziness.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "நெடுநீர் மறவி மடிதுயில் நான்கும்,",
+          "en": "",
+          "style": "slow, clear, reverent chant of a classical Tamil couplet",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "கெடுநீரார் காமக் கலன்.",
+          "en": "",
+          "style": "slow, clear, reverent chant of a classical Tamil couplet"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "திங்கள். | வெள்ளிக்கிழமை அருணுக்கு பிரசன்டேஷன்.",
+          "en": "Monday. | Arun's presentation is on Friday.",
+          "style": "brisk storytelling",
+          "scene": "day",
+          "label": "திங்கள்",
+          "icon": "sun",
+          "cues": [
+            {
+              "type": "lens",
+              "at": "வெள்ளிக்கிழமை",
+              "dur": 2.6
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அருண் சொல்றான், நாளைக்கு பாத்துக்கலாம்!",
+          "en": "Arun says, \"I'll do it tomorrow!\"",
+          "style": "playful, imitating a lazy shrug",
+          "cues": [
+            {
+              "type": "bubble",
+              "text": "நாளைக்கு பாத்துக்கலாம்!",
+              "at": "நாளைக்கு",
+              "dur": 2.2,
+              "who": "arun"
+            },
+            {
+              "type": "bubble",
+              "text": "நாளைக்கு...",
+              "at": "பாத்துக்கலாம்",
+              "offset": 0.5,
+              "dur": 1.4,
+              "who": "arun",
+              "stack": 1
+            },
+            {
+              "type": "bubble",
+              "text": "நாளைக்கு...",
+              "at": "பாத்துக்கலாம்",
+              "offset": 0.9,
+              "dur": 1.0,
+              "who": "arun",
+              "stack": 2
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "ராத்திரி முழுக்க ரீல்ஸ்... | அலாரம் அடிச்சா, இன்னும் அஞ்சு நிமிஷம்!",
+          "en": "Reels all night... | the alarm rings: \"five more minutes!\"",
+          "style": "amused, sleepy drawl on the last words",
+          "scene": "night",
+          "label": "இரவு",
+          "icon": "moon",
+          "cues": [
+            {
+              "type": "alarm",
+              "at": "அலாரம்",
+              "dur": 1.6
+            },
+            {
+              "type": "bubble",
+              "text": "இன்னும் 5 நிமிஷம்...",
+              "at": "இன்னும்",
+              "dur": 1.8,
+              "who": "bed",
+              "think": true
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "புதன்கிழமை? பிரசன்டேஷனே மறந்து போச்சு!",
+          "en": "Wednesday? He completely forgot the presentation!",
+          "style": "mock shock",
+          "scene": "forget",
+          "label": "புதன்",
+          "icon": "question",
+          "cues": [
+            {
+              "type": "question",
+              "at": "மறந்து",
+              "dur": 2.0
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "வியாழன் ராத்திரி. | மழை, கரண்ட் கட், லேப்டாப்ல பத்து சதவீதம் சார்ஜ்!",
+          "en": "Thursday night. | Rain, a power cut, and 10% laptop battery!",
+          "style": "rising tension, quick",
+          "scene": "storm",
+          "label": "வியாழன் இரவு",
+          "icon": "rain",
+          "cues": [
+            {
+              "type": "lightning",
+              "at": "மழை"
+            },
+            {
+              "type": "lightning",
+              "at": "சார்ஜ்",
+              "offset": 0.2
+            },
+            {
+              "type": "battery",
+              "at": "லேப்டாப்ல",
+              "dur": 2.4
+            },
+            {
+              "type": "bubble",
+              "text": "ஐயோ!",
+              "at": "சதவீதம்",
+              "dur": 1.4,
+              "who": "desk",
+              "shake": true
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "ஆனா மீரா? | தினமும் கொஞ்சம், எப்பவோ ரெடி!",
+          "en": "But Meera? | A little every day, ready long ago!",
+          "style": "warm, admiring",
+          "scene": "meera",
+          "label": "மீரா",
+          "icon": "check",
+          "cues": [
+            {
+              "type": "checks",
+              "at": "தினமும்",
+              "dur": 1.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "நெடுநீர்னா, தள்ளிப் போடுறது. மறவி, மறந்து போறது. மடி, சோம்பல். துயில், அதிகத் தூக்கம்.",
+          "en": "",
+          "style": "clear and quick, like explaining to a friend, a small pause after each pair"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "இந்த நாலும், அழிவுக்குப் போற படகு, கண்ணா!",
+          "en": "These four are a boat sailing to ruin, dear.",
+          "style": "warm, slow, wise"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "நெடுநீர்",
+          "spoken": "தள்ளிப் போடுறது",
+          "en": "putting things off",
+          "at": "நெடுநீர்னா"
+        },
+        {
+          "classic": "மறவி",
+          "spoken": "மறந்து போறது",
+          "en": "forgetting",
+          "at": "மறவி"
+        },
+        {
+          "classic": "மடி",
+          "spoken": "சோம்பல்",
+          "en": "laziness",
+          "at": "மடி"
+        },
+        {
+          "classic": "துயில்",
+          "spoken": "அதிகத் தூக்கம்",
+          "en": "oversleeping",
+          "at": "துயில்"
+        }
+      ],
+      "plaque": {
+        "ta": "இந்த நாலும் = அழிவுக்குப் போற படகு!",
+        "en": "All four = a boat sailing to ruin."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "நாளைக்கு இல்ல, இன்னைக்கே!",
+          "en": "Not tomorrow. Today!",
+          "style": "bright, decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "நீங்க ரொம்ப நாளா தள்ளிப் போடுற ஒரு வேலை எது? கமெண்ட்ல சொல்லுங்க!",
+          "en": "What's one task you've been putting off for ages? Tell us in the comments!",
+          "style": "warm, curious, inviting"
+        }
+      ]
+    }
+  ]
+}

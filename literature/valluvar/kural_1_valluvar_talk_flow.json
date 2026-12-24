@@ -1,0 +1,77 @@
+{
+  "number": 3004,
+  "note": "talking (lip-synced) version of the Kural 1 Valluvar episode",
+  "beats": [
+    {
+      "scene": 1,
+      "part": "hook_appear",
+      "characters": [
+        "@Arun",
+        "@Valluvar"
+      ],
+      "tamil": "இந்த அவார்டு முழுக்க என் உழைப்பு தான்! யாரும் உதவல! / அப்படியா தம்பி?",
+      "flow_prompt": "Cinematic dialogue scene in a modern Chennai apartment living room at night: cream walls, a wooden bookshelf, a small brass oil lamp glowing, warm table-lamp light, city lights through a glass balcony door. @Arun holds up a shiny gold award trophy, smiles proudly and says in Tamil, in an excited, boastful young man's voice: \"இந்த அவார்டு முழுக்க என் உழைப்பு தான்! யாரும் உதவல!\" A soft warm golden glow fills the corner by the bookshelf and @Valluvar is standing there, holding a palm-leaf manuscript, his plain white shawl covering both shoulders and chest. @Arun turns and looks at him, surprised. @Valluvar looks into Arun's eyes, smiles gently and replies in Tamil, in a deep, calm, warm elderly voice: \"அப்படியா தம்பி?\" Accurate lip-sync, the two characters look at each other and react naturally. Camera: cinematic slow push-in, shallow depth of field, over-the-shoulder framing on the reply. warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural golden-hour or warm evening lighting, gentle depth of field, clean framing with the action centred, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical, no on-screen text or subtitles. Sound: only the two Tamil voices and soft room ambience, no background music."
+    },
+    {
+      "scene": 2,
+      "characters": [
+        "@Valluvar",
+        "@Arun"
+      ],
+      "tamil": "சரி… உன் முதல் எழுத்து எது?",
+      "flow_prompt": "Cinematic over-the-shoulder shot in the same modern Chennai apartment at night (cream walls, wooden bookshelf, small brass oil lamp, warm lamp light, city lights through a glass balcony door). @Valluvar (plain white shawl covering both shoulders and chest) stands in a soft golden glow by the bookshelf, facing @Arun, who holds his gold trophy in the foreground. @Valluvar tilts his head kindly and asks in Tamil, in a deep, calm, warm elderly voice: \"சரி… உன் முதல் எழுத்து எது?\" @Arun blinks, puzzled, and lowers the trophy a little. Camera: slow push-in on Valluvar's face. warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural warm evening lighting, gentle depth of field, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical. Accurate lip-sync, natural pauses. Sound: only Valluvar speaking Tamil and soft room ambience, no background music."
+    },
+    {
+      "scene": 3,
+      "characters": [
+        "@Valluvar"
+      ],
+      "tamil": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து. அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.",
+      "flow_prompt": "Cinematic medium close-up in the same modern Chennai apartment at night (cream walls, wooden bookshelf, small brass oil lamp, warm lamp light, city lights through a glass balcony door). @Valluvar (plain white shawl covering both shoulders and chest) sits at a wooden table beside a flickering brass oil lamp, holding a palm-leaf manuscript, and looks up with reverence. He recites slowly and clearly in Tamil, in a deep, calm, warm elderly voice, like a sacred verse: \"அதிகாரம் ஒன்று, கடவுள் வாழ்த்து. அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.\" The lamp light glows on his face. Camera: very slow push-in. warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural warm evening lighting, gentle depth of field, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical. Accurate lip-sync, natural pauses. Sound: only Valluvar speaking Tamil and soft room ambience, no background music."
+    },
+    {
+      "scene": 4,
+      "characters": [
+        "@Valluvar",
+        "@Arun"
+      ],
+      "tamil": "கன்னு சொல்லிப் பாரு… க் கூட அ சேர்ந்தா தான் க பிறக்குது.",
+      "flow_prompt": "Cinematic two-shot at a wooden dining table in the same modern Chennai apartment at night (cream walls, wooden bookshelf, small brass oil lamp, warm lamp light, city lights through a glass balcony door), warm pendant-lamp light. @Valluvar (plain white shawl covering both shoulders and chest) sits beside @Arun with an open notebook between them and draws a curved letter on the page with a pen. @Valluvar looks at Arun and says in Tamil, in a deep, calm, warm elderly voice, like a patient teacher: \"கன்னு சொல்லிப் பாரு… க் கூட அ சேர்ந்தா தான் க பிறக்குது.\" @Arun leans in, curious, watching the page. Camera: gentle push-in. warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural warm evening lighting, gentle depth of field, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical. Accurate lip-sync, natural pauses. Sound: only Valluvar speaking Tamil and soft room ambience, no background music."
+    },
+    {
+      "scene": 5,
+      "characters": [
+        "@Valluvar",
+        "@Arun"
+      ],
+      "tamil": "எல்லா எழுத்துக்குள்ளயும் அ ஒளிஞ்சிருக்கு. அதே மாதிரி, இந்த உலகம் முழுக்க அந்த ஆதி பகவன் இருக்கான்.",
+      "flow_prompt": "Cinematic close-up of @Valluvar (plain white shawl covering both shoulders and chest) at the dining table in the same modern Chennai apartment at night (cream walls, wooden bookshelf, small brass oil lamp, warm lamp light, city lights through a glass balcony door), @Arun in soft focus in the foreground. @Valluvar smiles warmly and says in Tamil, in a deep, calm, warm elderly voice: \"எல்லா எழுத்துக்குள்ளயும் அ ஒளிஞ்சிருக்கு. அதே மாதிரி, இந்த உலகம் முழுக்க அந்த ஆதி பகவன் இருக்கான்.\" He opens his hand gently toward the window and the city lights. Camera: slow arc around him. warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural warm evening lighting, gentle depth of field, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical. Accurate lip-sync, natural pauses. Sound: only Valluvar speaking Tamil and soft room ambience, no background music."
+    },
+    {
+      "scene": 6,
+      "characters": [
+        "@Valluvar",
+        "@Arun"
+      ],
+      "tamil": "உன் வெற்றிக்குள்ளயும் ஒரு அ இருக்கு. எல்லாரும் வேணாம்னு சொன்னப்போ, முதல் வாய்ப்பு கொடுத்தது யாரு?",
+      "flow_prompt": "Cinematic medium shot in the same modern Chennai apartment at night (cream walls, wooden bookshelf, small brass oil lamp, warm lamp light, city lights through a glass balcony door). @Valluvar (plain white shawl covering both shoulders and chest) gently touches the gold trophy in @Arun's hands and looks him in the eye. He says softly in Tamil, in a deep, calm, warm elderly voice: \"உன் வெற்றிக்குள்ளயும் ஒரு அ இருக்கு. எல்லாரும் வேணாம்னு சொன்னப்போ, முதல் வாய்ப்பு கொடுத்தது யாரு?\" @Arun's smile fades into a thoughtful, remembering look. Camera: slow push-in on Arun's face. warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural warm evening lighting, gentle depth of field, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical. Accurate lip-sync, natural pauses. Sound: only Valluvar speaking Tamil and soft room ambience, no background music."
+    },
+    {
+      "scene": 7,
+      "characters": [
+        "@Arun",
+        "@Valluvar"
+      ],
+      "tamil": "மணி சார்… நான் அருண். உங்களுக்கு ஒரு நன்றி சொல்லணும்னு தோணுச்சு.",
+      "flow_prompt": "Cinematic night balcony of the same apartment, city lights glowing below. @Arun stands at the railing with a phone to his ear, emotional and humble. He says in Tamil, in a soft, emotional young man's voice: \"மணி சார்… நான் அருண். உங்களுக்கு ஒரு நன்றி சொல்லணும்னு தோணுச்சு.\" Behind him, in the softly lit glass doorway, @Valluvar (plain white shawl covering both shoulders and chest) watches with a proud, gentle smile. Camera: slow pull-back. warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural warm evening lighting, gentle depth of field, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical. Accurate lip-sync, natural pauses. Sound: only Arun speaking Tamil and soft room ambience, no background music."
+    },
+    {
+      "scene": 8,
+      "characters": [
+        "@Valluvar"
+      ],
+      "tamil": "வெற்றி பெருசானா, ஆரம்பத்த மறக்கக் கூடாது. உங்க வாழ்க்கையோட அ யாரு?",
+      "flow_prompt": "Cinematic close-up of @Valluvar (plain white shawl covering both shoulders and chest) standing in the soft golden glow in the same modern Chennai apartment at night (cream walls, wooden bookshelf, small brass oil lamp, warm lamp light, city lights through a glass balcony door). He watches someone off-screen with a proud smile, then turns and looks straight into the camera and says in Tamil, in a deep, calm, warm elderly voice: \"வெற்றி பெருசானா, ஆரம்பத்த மறக்கக் கூடாது. உங்க வாழ்க்கையோட அ யாரு?\" Camera: slow push-in to his face. warm cinematic stylized South Indian storytelling animation, soft painterly 3D illustration look, natural warm evening lighting, gentle depth of field, consistent character appearance, no text, no subtitles, no captions, no logos, no watermarks, 9:16 vertical. Accurate lip-sync, natural pauses. Sound: only Valluvar speaking Tamil and soft room ambience, no background music."
+    }
+  ]
+}

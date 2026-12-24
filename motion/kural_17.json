@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "salt_coast",
+    "effect": "tide_spray",
+    "labels": [
+      "உப்பளக் கரை",
+      "சுருங்கும் அலைவாய்",
+      "மேகம் திரும்பியது",
+      "கடலின் நிறைவு"
+    ],
+    "moods": [
+      "night",
+      "storm",
+      "day",
+      "morning"
+    ],
+    "camera": [
+      560,
+      900,
+      1.14
+    ],
+    "palette": {
+      "sky": "#304B63",
+      "far": "#8FA6A0",
+      "ground": "#B78E69",
+      "accent": "#368A9A",
+      "detail": "#F3D28A"
+    },
+    "character": {
+      "name": "Aruvi",
+      "look": "arun",
+      "x": 310,
+      "y": 1115,
+      "scale": 0.72,
+      "appearance": {
+        "kind": "man",
+        "skin": "#A46C47",
+        "hair": "#241911",
+        "shirt": "#385C70",
+        "shirt2": "#D9B66B",
+        "pants": "#3C4645",
+        "shoe": "#271B13",
+        "headwear": "headband",
+        "beard": "#38261A"
+      }
+    }
+  },
+  "kural": {
+    "number": 17,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "நெடுங்கடலும் தன்நீர்மை குன்றும் தடிந்தெழிலி",
+      "தான்நல்கா தாகி விடின்."
+    ],
+    "english": "If clouds restrain their gifts and grant no rain, The treasures fail in ocean's wide domain"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_17_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "கடலும் குன்றுமா?",
+          "en": "Can even the sea diminish?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "நெடுங்கடலும் தன்நீர்மை குன்றும் தடிந்தெழிலி",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "தான்நல்கா தாகி விடின்.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "கடல் பெரிதாக இருந்தது | ஆனாலும் மழை தேவை.",
+          "en": "The sea was vast | yet it still needed rain.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "உப்பளக் கரை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மேகம் நீரை எடுத்து | திருப்பித் தர மறுத்தது.",
+          "en": "The clouds drew up water | but gave none back.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "சுருங்கும் அலைவாய்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "கடல் மட்டம் குறைந்தது | வாழும் உயிர்களும் வறண்டன.",
+          "en": "The sea shrank | life around it dried.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "மேகம் திரும்பியது"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "கடல் கூட மழை தரும் மேகத்தைச் சார்ந்தது.",
+          "en": "Even the sea depends on rain.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "கடலின் நிறைவு"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மேகம் கடலிலிருந்து நீரைக் கொண்டு அதனிடத்திலேயே பெய்யாமல் விடுமானால், பெரிய கடலும் தன் வளம் குன்றிப் போகும்",
+          "en": "Even the wealth of the wide sea will be diminished, if the cloud that has drawn (its waters) up gives them not back again (in rain)",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "தருவது மறந்தால் பெற்றதும் குறையும்.",
+          "en": "Even the sea depends on rain.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "நெடுங்கடலும்",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "நெடுங்கடலும்"
+        },
+        {
+          "classic": "தான்நல்கா",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "தான்நல்கா"
+        }
+      ],
+      "plaque": {
+        "ta": "தருவது மறந்தால் பெற்றதும் குறையும்.",
+        "en": "Even the sea depends on rain."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "தருவது மறந்தால் பெற்றதும் குறையும்.",
+          "en": "Even the sea depends on rain.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

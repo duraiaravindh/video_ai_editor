@@ -1,0 +1,67 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "honest_trade",
+  "kural": {
+    "number": 5,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "இருள்சேர் இருவினையும் சேரா இறைவன்",
+      "பொருள்சேர் புகழ்புரிந்தார் மாட்டு."
+    ],
+    "english": "The deeds born of darkness do not cling to those who understand and praise the Lord."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "output_name": "kural_5_motion",
+  "target_seconds": [48, 56],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {"key": "hook", "lines": [
+      {"speaker": "Narrator", "ta": "ஒரு தப்பை மறைக்கலாம்னு தோணும்போது, | மனசு என்ன சொல்லும்?",
+       "en": "When you're tempted to hide a mistake, | what does your conscience say?",
+       "style": "curious, close and thoughtful", "scene": "hook"}
+    ]},
+    {"key": "kural", "lines": [
+      {"speaker": "VeluThatha", "role": "announce", "ta": "இன்றைய திருக்குறள்!", "en": "Today's Thirukkural!", "style": "warm, proud announcement", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God.", "style": "clear and warm, naming the chapter", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural1", "ta": "இருள்சேர் இருவினையும் சேரா இறைவன்", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural2", "ta": "பொருள்சேர் புகழ்புரிந்தார் மாட்டு.", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "Narrator", "role": "teaser", "ta": "ஒரு சின்னக் கதையில பாப்போமா?", "en": "Shall we see it in a little story?", "style": "bright and inviting"}
+    ]},
+    {"key": "story", "lines": [
+      {"speaker": "Narrator", "ta": "மளிகைக் கடையில் கணக்குப் பார்த்தபோது, | வாடிக்கையாளருக்கு மீதிப் பணம் அதிகமா போச்சு.",
+       "en": "At the grocery, while checking the bill, | the owner realized he'd overpaid the customer.",
+       "style": "grounded, everyday storytelling", "scene": "mistake", "label": "கணக்கில் தவறு", "icon": "question"},
+      {"speaker": "Narrator", "ta": "கடை மூடப் போற நேரம்; | அந்தத் தவறை மறைக்கலாம்னு தயங்கினார்.",
+       "en": "It was closing time; | he hesitated, wondering if he could hide the mistake.",
+       "style": "quiet tension", "scene": "choice", "label": "ஒரு தேர்வு", "icon": "moon"},
+      {"speaker": "Narrator", "ta": "மனசாட்சி சொன்னதை கேட்டு, | பணத்தைத் திருப்பிக் கொடுத்தார்.",
+       "en": "He listened to his conscience | and returned the money.",
+       "style": "clear and relieved", "scene": "return", "label": "நேர்மை", "icon": "check"},
+      {"speaker": "Narrator", "ta": "இறைவன் புகழை உணர்ந்து வாழ்ந்ததால், | மன இருள் அவரைப் பற்றவில்லை.",
+       "en": "Living with understanding of the Lord's praise, | darkness did not take hold of him.",
+       "style": "reflective, warm ending", "scene": "light", "label": "மனத் தெளிவு", "icon": "sun"}
+    ], "hold_after": 0.6},
+    {"key": "decode", "lines": [
+      {"speaker": "Narrator", "ta": "இருள்சேர் இருவினை — அறியாமையால் வரும் நல்வினை, தீவினை. | இறைவன் பொருள் நிறைந்த புகழை உணர்ந்து போற்றுவோரிடம் அவை சேராது.",
+       "en": "The two deeds linked to darkness — good and harmful deeds shaped by ignorance. | They do not cling to those who understand and praise the Lord.",
+       "style": "clear and conversational, gently explanatory"},
+      {"speaker": "VeluThatha", "role": "takeaway", "ta": "இறைவன் வழியை உணர்ந்து நடந்தா, அறியாமை இருள் நம்மை ஆளாது, கண்ணா!",
+       "en": "When we understand and follow the Lord's way, ignorance need not rule us, dear.", "style": "warm and wise"}
+    ], "rows": [
+      {"classic": "இருள்சேர் இருவினையும்", "spoken": "இருளோடு சேர்ந்த நல்வினை, தீவினை", "en": "two deeds linked to darkness", "at": "இருள்சேர்"},
+      {"classic": "சேரா", "spoken": "வந்து ஒட்டாது", "en": "will not cling", "at": "சேரா"},
+      {"classic": "இறைவன்", "spoken": "இறைவன்", "en": "the Lord", "at": "இறைவன்"},
+      {"classic": "பொருள்சேர் புகழ்", "spoken": "மெய்ப்பொருள் நிறைந்த புகழ்", "en": "praise rich in meaning", "at": "பொருள்சேர்"},
+      {"classic": "புரிந்தார் மாட்டு", "spoken": "உணர்ந்து போற்றுவோரிடம்", "en": "to those who understand and praise", "at": "புரிந்தார்"}
+    ], "plaque": {"ta": "மெய்ப்பொருளை உணர்ந்தால் = அறியாமை இருள் விலகும்!", "en": "Understanding the truth lifts the darkness of ignorance."}},
+    {"key": "outro", "lines": [
+      {"speaker": "Narrator", "role": "punch", "ta": "நேர்மையின் வெளிச்சம், மன இருளை விலக்கும்!", "en": "The light of honesty dispels inner darkness.", "style": "warm and decisive"},
+      {"speaker": "Narrator", "role": "question", "ta": "சரியானதைத் தேர்ந்தெடுத்த ஒரு தருணம்? சொல்லுங்க!", "en": "When did you choose what was right? Tell us below.", "style": "warm and inviting"}
+    ]}
+  ]
+}

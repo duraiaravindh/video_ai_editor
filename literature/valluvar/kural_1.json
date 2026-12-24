@@ -1,0 +1,145 @@
+{
+  "number": 3001,
+  "work": "திருக்குறள்",
+  "badge": "திருக்குறள் #1 | வள்ளுவர் சொல்கிறார்",
+  "verse_lines": [
+    "அகர முதல எழுத்தெல்லாம் ஆதி",
+    "பகவன் முதற்றே உலகு."
+  ],
+  "meaning": "எழுத்துக்கள் எல்லாம் அகரத்தை அடிப்படையாகக் கொண்டிருக்கின்றன. அதுபோல உலகம் கடவுளை அடிப்படையாகக் கொண்டிருக்கிறது.",
+  "characters": {
+    "Thiruvalluvar": {
+      "tamil_name": "வள்ளுவர்",
+      "tamil_aliases": [
+        "திருவள்ளுவர்"
+      ],
+      "short_bio": "Thiruvalluvar, the ancient Tamil poet-sage who wrote the Thirukkural, telling his own couplets to the viewer like a warm storyteller.",
+      "visual_anchor": "wise elderly Tamil sage-poet, long flowing white beard, white hair tied in a topknot, calm kind eyes, clean plain forehead, bare-chested with a plain white cotton cloth draped over one shoulder, white veshti, holding a palm-leaf manuscript and an iron stylus",
+      "voice_role": "the poet himself, telling his Kural to the listener",
+      "tts_voice": "Charon",
+      "tts_style": "Thiruvalluvar himself: an ancient, revered Tamil sage-poet; deep, warm, unhurried, clear classical Tamil"
+    }
+  },
+  "theme": {
+    "description": "Thiruvalluvar in an ancient stone mandapam, telling his Kural straight to the viewer.",
+    "default_setting": "an ancient carved stone mandapam open to the sea at sunrise, warm golden light, a low stone seat",
+    "room_layout": "carved stone pillars on both sides of the frame, the calm sea and rising sun far in the background, low stone seat in the centre facing the camera",
+    "anchor_props": [
+      "bundle of palm-leaf manuscripts on the stone ledge",
+      "small brass oil lamp with a steady flame"
+    ],
+    "allowed_characters": [
+      "Thiruvalluvar"
+    ],
+    "audio_mood": "warm_flute",
+    "fallback_broll_folder": "calm",
+    "depiction_rule": "Thiruvalluvar in a clean, neutral classic look: plain forehead with no ash stripes, no forehead dot, no beads or religious symbols"
+  },
+  "script": {
+    "theme_id": "valluvar_mandapam",
+    "cast": [
+      "Thiruvalluvar"
+    ],
+    "narrator": "Thiruvalluvar",
+    "visual_mode": "storyteller",
+    "opener": "first_clip",
+    "anchor_props": [
+      "palm-leaf manuscript and iron stylus in his hands"
+    ],
+    "voice_limits": [
+      22,
+      42
+    ],
+    "voice_styles": {
+      "narrator": "Thiruvalluvar himself, an ancient revered Tamil sage-poet speaking directly to the listener; deep, warm, unhurried, clear classical Tamil",
+      "kural": "reciting his own couplet slowly and reverently, a short pause between the two lines",
+      "hook_line": "leaning in, warmly inviting, a gentle question to the listener",
+      "story_beat": "a tender storyteller, vivid but calm",
+      "dialogue_line": "quiet, profound conviction",
+      "punchline": "a warm blessing, slow and kind"
+    },
+    "hook_line": "நண்பர்களே! எல்லா எழுத்துகளும் எந்த எழுத்திலிருந்து தொடங்குகின்றன, தெரியுமா?",
+    "headline": {
+      "text": "அகரம்",
+      "part": "story_beat"
+    },
+    "story_beat": "நான் ஓலையில் எழுதும் ஒவ்வொரு எழுத்துக்குள்ளும், அகரம் மறைந்து ஒலிக்கிறது. அகரம் இல்லாமல், எந்த எழுத்தும் இல்லை, எந்தச் சொல்லும் இல்லை.",
+    "dialogue_line": "அதுபோலவே, இந்த உலகம் முழுவதற்கும் முதலாக நிற்பவன், ஆதி பகவன்.",
+    "punchline": "எவ்வளவு உயர்ந்தாலும், உங்கள் தொடக்கத்தை மறவாதீர்கள்.",
+    "title": "வள்ளுவர் சொல்கிறார் | திருக்குறள் 1 — அகர முதல #Shorts",
+    "description": "திருவள்ளுவரே தம் முதல் குறளை நமக்குச் சொல்கிறார்.\nஎழுத்துகளுக்கு அகரம் போல, உலகுக்கு ஆதி பகவன்.\n#திருக்குறள் #Thirukkural #வள்ளுவர் #Tamil",
+    "tags": [
+      "திருக்குறள்",
+      "Thirukkural",
+      "வள்ளுவர்",
+      "Thiruvalluvar",
+      "அகர முதல",
+      "Kural 1",
+      "Tamil wisdom",
+      "தமிழ்"
+    ],
+    "scenes": [
+      {
+        "scene_num": 1,
+        "narration_part": "kural",
+        "characters": [
+          "@Thiruvalluvar"
+        ],
+        "setting_detail": "The stone mandapam at sunrise.",
+        "action": "Thiruvalluvar sits on the stone seat with the palm-leaf manuscript in his lap and looks up at the viewer.",
+        "camera_motion": "slow push-in",
+        "fallback_broll_category": "calm",
+        "flow_prompt": "0-credit still: a calm frame from scene 2."
+      },
+      {
+        "scene_num": 2,
+        "narration_part": "hook_line",
+        "characters": [
+          "@Thiruvalluvar"
+        ],
+        "setting_detail": "The stone mandapam at sunrise.",
+        "action": "Thiruvalluvar leans toward the camera with a curious, inviting smile, one hand open toward the viewer.",
+        "camera_motion": "medium shot",
+        "fallback_broll_category": "calm",
+        "flow_prompt": ""
+      },
+      {
+        "scene_num": 3,
+        "narration_part": "story_beat",
+        "characters": [
+          "@Thiruvalluvar"
+        ],
+        "setting_detail": "The stone mandapam at sunrise.",
+        "action": "Thiruvalluvar lifts the palm-leaf manuscript, traces a letter with his stylus, then turns the leaf toward the camera.",
+        "camera_motion": "medium close-up",
+        "fallback_broll_category": "calm",
+        "flow_prompt": ""
+      },
+      {
+        "scene_num": 4,
+        "narration_part": "dialogue_line",
+        "characters": [
+          "@Thiruvalluvar"
+        ],
+        "setting_detail": "The stone mandapam at sunrise.",
+        "action": "Thiruvalluvar raises his gaze to the rising sun, then looks back into the camera with his hand on his heart.",
+        "camera_motion": "medium shot",
+        "fallback_broll_category": "calm",
+        "flow_prompt": ""
+      },
+      {
+        "scene_num": 5,
+        "narration_part": "punchline",
+        "characters": [
+          "@Thiruvalluvar"
+        ],
+        "setting_detail": "The stone mandapam at sunrise.",
+        "action": "Thiruvalluvar gives the viewer a gentle smile and a slow nod.",
+        "camera_motion": "slow pull-back",
+        "fallback_broll_category": "calm",
+        "flow_prompt": "0-credit still: a frame from scene 4."
+      }
+    ]
+  },
+  "_note": "Depiction rule for FUTURE Valluvar clips: neutral classic look (no sacred ash, forehead dot or rudraksha beads) so comments stay on the Kural. The @Thiruvalluvar portrait already in Flow (2026-12-20) still has them; re-create it before making new Valluvar clips."
+}

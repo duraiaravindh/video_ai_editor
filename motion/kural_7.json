@@ -1,0 +1,66 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "quiet_mind",
+  "kural": {
+    "number": 7,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "தனக்குவமை இல்லாதான் தாள்சேர்ந்தார்க் கல்லால்",
+      "மனக்கவலை மாற்றல் அரிது."
+    ],
+    "english": "Apart from those who reach the incomparable One's feet, it is hard to dispel the mind's distress."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "output_name": "kural_7_motion",
+  "target_seconds": [48, 56],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {"key": "hook", "lines": [
+      {"speaker": "Narrator", "ta": "மனக்கவலை வந்தா, | அதிலிருந்து வெளியே வர வழி தெரியுதா?",
+       "en": "When worry takes over, | can you find a way through it?",
+       "style": "gentle, compassionate and direct", "scene": "hook"}
+    ]},
+    {"key": "kural", "lines": [
+      {"speaker": "VeluThatha", "role": "announce", "ta": "இன்றைய திருக்குறள்!", "en": "Today's Thirukkural!", "style": "warm, proud announcement", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God.", "style": "clear and warm, naming the chapter", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural1", "ta": "தனக்குவமை இல்லாதான் தாள்சேர்ந்தார்க் கல்லால்", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural2", "ta": "மனக்கவலை மாற்றல் அரிது.", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "Narrator", "role": "teaser", "ta": "ஒரு சின்னக் கதையில பாப்போமா?", "en": "Shall we see it in a little story?", "style": "bright and inviting"}
+    ]},
+    {"key": "story", "lines": [
+      {"speaker": "Narrator", "ta": "அறுவை சிகிச்சை அறைக்கு வெளியே, | ஒரு அப்பா செய்திக்காகக் காத்திருந்தார்.",
+       "en": "Outside the operating room, | a father waited for news.",
+       "style": "quiet, empathetic storytelling", "scene": "waiting", "label": "காத்திருப்பு", "icon": "clock"},
+      {"speaker": "Narrator", "ta": "நிமிடங்கள் நகர்ந்தன; | மனசுக்குள் ஆயிரம் பயம்.",
+       "en": "Minutes passed; | a thousand fears filled his mind.",
+       "style": "soft tension", "scene": "worry", "label": "மனக்கவலை", "icon": "question"},
+      {"speaker": "Narrator", "ta": "கண்களை மூடி இறைவனை நினைத்தார்; | மூச்சு மெதுவா சீரானது.",
+       "en": "He closed his eyes and remembered God; | his breathing slowly steadied.",
+       "style": "slow, soothing", "scene": "prayer", "label": "அமைதியான நம்பிக்கை", "icon": "lamp"},
+      {"speaker": "Narrator", "ta": "செய்தி வரும்வரை, | நம்பிக்கை கவலையைத் தாங்கிப் பிடித்தது.",
+       "en": "Until the news came, | faith helped him carry the worry.",
+       "style": "gentle, reassuring", "scene": "hope", "label": "நம்பிக்கை", "icon": "sun"}
+    ], "hold_after": 0.6},
+    {"key": "decode", "lines": [
+      {"speaker": "Narrator", "ta": "தனக்குவமை இல்லாதான் — ஒப்பில்லாத இறைவன். | அவன் திருவடியைச் சேர்ந்தவரல்லாமல் மனக்கவலையை மாற்றுவது அரிது.",
+       "en": "The incomparable One. | Apart from those who reach His feet, the mind's distress is hard to dispel.",
+       "style": "clear and compassionate"},
+      {"speaker": "VeluThatha", "role": "takeaway", "ta": "கவலை இருக்கலாம், கண்ணா; நம்பிக்கை மனசைத் தாங்கும்.",
+       "en": "Worry may remain, dear; faith can help the heart bear it.", "style": "gentle, reassuring"}
+    ], "rows": [
+      {"classic": "தனக்குவமை இல்லாதான்", "spoken": "ஒப்பில்லாத இறைவன்", "en": "the incomparable One", "at": "தனக்குவமை"},
+      {"classic": "தாள்சேர்ந்தார்க் கல்லால்", "spoken": "திருவடியைச் சேர்ந்தவரல்லாமல்", "en": "apart from those who reach His feet", "at": "தாள்சேர்ந்தார்க்"},
+      {"classic": "மனக்கவலை", "spoken": "மனத்தில் எழும் கவலை", "en": "the mind's distress", "at": "மனக்கவலை"},
+      {"classic": "மாற்றல் அரிது", "spoken": "மாற்றுவது கடினம்", "en": "is hard to dispel", "at": "மாற்றல்"}
+    ], "plaque": {"ta": "ஒப்பில்லாத இறைவனைப் பற்றுதல் = மனத்துக்கு உறுதி!", "en": "Hold to the incomparable One; find strength of mind."}},
+    {"key": "outro", "lines": [
+      {"speaker": "Narrator", "role": "punch", "ta": "கவலையோடு போராடாதே; நம்பிக்கையைப் பற்றிக்கொள்!", "en": "Don't face worry alone; hold on to faith.", "style": "soft, supportive and decisive"},
+      {"speaker": "Narrator", "role": "question", "ta": "கடின நேரத்தில் உங்களுக்கு வலிமை தருவது எது? சொல்லுங்க!", "en": "What gives you strength in hard times? Tell us below.", "style": "warm and inviting"}
+    ]}
+  ]
+}

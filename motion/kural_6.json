@@ -1,0 +1,66 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "five_senses",
+  "kural": {
+    "number": 6,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "பொறிவாயில் ஐந்தவித்தான் பொய்தீர் ஒழுக்க",
+      "நெறிநின்றார் நீடுவாழ் வார்."
+    ],
+    "english": "Those who follow the flawless conduct of the One who mastered the five senses live steadfastly."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "output_name": "kural_6_motion_redesign",
+  "target_seconds": [48, 56],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {"key": "hook", "lines": [
+      {"speaker": "Narrator", "ta": "ஆசை வந்ததெல்லாம் செய்யணுமா? | சில நேரம் 'வேண்டாம்'னு சொல்லணும், இல்லையா?",
+       "en": "Should we follow every impulse? | Sometimes we need to say no, right?",
+       "style": "friendly, direct and curious", "scene": "hook"}
+    ]},
+    {"key": "kural", "lines": [
+      {"speaker": "VeluThatha", "role": "announce", "ta": "இன்றைய திருக்குறள்!", "en": "Today's Thirukkural!", "style": "warm, proud announcement", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God.", "style": "clear and warm, naming the chapter", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural1", "ta": "பொறிவாயில் ஐந்தவித்தான் பொய்தீர் ஒழுக்க", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "VeluThatha", "role": "kural2", "ta": "நெறிநின்றார் நீடுவாழ் வார்.", "en": "", "style": "clear, steady and reverent recitation", "pause_after": true},
+      {"speaker": "Narrator", "role": "teaser", "ta": "ஒரு சின்னக் கதையில பாப்போமா?", "en": "Shall we see it in a little story?", "style": "bright and inviting"}
+    ]},
+    {"key": "story", "lines": [
+      {"speaker": "Narrator", "ta": "சாலையோரம் கிடந்த பணப்பையை, | அருண் கவனிச்சான்.",
+       "en": "Arun spots a wallet | lying by the roadside.",
+       "style": "quick, everyday storytelling", "scene": "find", "label": "கீழே கிடந்தது", "icon": "question"},
+      {"speaker": "Narrator", "ta": "நண்பர்கள் யாரும் பார்க்கலன்னு, | அதை எடுத்துக்கச் சொன்னாங்க.",
+       "en": "His friends say, | \"No one saw—just take it.\"",
+       "style": "tempting, conspiratorial", "scene": "temptation", "label": "சோதனை", "icon": "question"},
+      {"speaker": "Narrator", "ta": "கண் பார்த்தது, காது கேட்டது; | ஆனா மனசு தவறை ஏற்கல.",
+       "en": "His eyes saw, his ears heard; | but his conscience rejected the wrong.",
+       "style": "firm and thoughtful", "scene": "choice", "label": "மனசாட்சியின் குரல்", "icon": "history"},
+      {"speaker": "Narrator", "ta": "ஐம்புலனையும் அடக்கி, | பணப்பையை உரிமையாளரிடம் கொடுத்தான்.",
+       "en": "He mastered his impulses | and returned the wallet to its owner.",
+       "style": "bright, assured", "scene": "return", "label": "சரியான செயல்", "icon": "check"}
+    ], "hold_after": 0.6},
+    {"key": "decode", "lines": [
+      {"speaker": "Narrator", "ta": "பொறிவாயில் ஐந்தவித்தான் — ஐம்புலன்களையும் அடக்கியவன். | பொய்தீர் ஒழுக்க நெறியில் நின்றவர் நிலையான வாழ்வு பெறுவர்.",
+       "en": "The One who mastered the five senses. | Those who stand in flawless conduct live steadfastly.",
+       "style": "clear, measured explanation"},
+      {"speaker": "VeluThatha", "role": "takeaway", "ta": "ஐம்புலனை அடக்கி, உண்மையான நெறியில் நடப்பதுதான் உயர்வு, கண்ணா!",
+       "en": "Mastering the senses and walking in truth—that is the higher path, dear.", "style": "warm and encouraging"}
+    ], "rows": [
+      {"classic": "பொறிவாயில்", "spoken": "ஐம்புலன்களின் வாயில்கள்", "en": "the sense gateways", "at": "பொறிவாயில்"},
+      {"classic": "ஐந்தவித்தான்", "spoken": "ஐந்தையும் அடக்கியவன்", "en": "the One who mastered all five", "at": "ஐந்தவித்தான்"},
+      {"classic": "பொய்தீர் ஒழுக்க", "spoken": "பொய்மையற்ற ஒழுக்கம்", "en": "flawless conduct", "at": "பொய்தீர்"},
+      {"classic": "நெறிநின்றார் நீடுவாழ் வார்", "spoken": "நெறியில் நிற்போர் நிலையாக வாழ்வர்", "en": "those who follow the path live steadfastly", "at": "நெறிநின்றார்"}
+    ], "plaque": {"ta": "ஐம்புலன் அடக்கம் + உண்மை நெறி = உயர்வு!", "en": "Self-control + truthful conduct = a life well lived."}},
+    {"key": "outro", "lines": [
+      {"speaker": "Narrator", "role": "punch", "ta": "ஆசையை அடக்கு; உண்மையைத் தேர்ந்தெடு!", "en": "Master the impulse; choose what is true.", "style": "bright, decisive"},
+      {"speaker": "Narrator", "role": "question", "ta": "நீங்க 'வேண்டாம்'னு சொன்ன நல்ல பழக்கம் எது? சொல்லுங்க!", "en": "What good habit did you choose to say no to? Tell us.", "style": "warm and inviting"}
+    ]}
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "crossroads_shrine",
+    "effect": "crossroad_dust",
+    "labels": [
+      "நான்கு வழிச் சந்திப்பு",
+      "இரு பாதைகள்",
+      "நெறியின் தேர்வு",
+      "ஒளிரும் வழி"
+    ],
+    "moods": [
+      "morning",
+      "day",
+      "sepia",
+      "day"
+    ],
+    "camera": [
+      540,
+      920,
+      1.15
+    ],
+    "palette": {
+      "sky": "#E4B77D",
+      "far": "#7D755B",
+      "ground": "#A37B50",
+      "accent": "#657B59",
+      "detail": "#F4D58C"
+    },
+    "character": {
+      "name": "Ilan",
+      "look": "arun",
+      "x": 760,
+      "y": 1115,
+      "scale": 0.69,
+      "appearance": {
+        "kind": "man",
+        "skin": "#AD724B",
+        "hair": "#1E1511",
+        "shirt": "#426B56",
+        "shirt2": "#DAB765",
+        "pants": "#4B4A43",
+        "shoe": "#281B13",
+        "headwear": "scarf",
+        "bag": "#785637"
+      }
+    }
+  },
+  "kural": {
+    "number": 23,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "இருமை வகைதெரிந்து ஈண்டுஅறம் பூண்டார்",
+      "பெருமை பிறங்கிற்று உலகு."
+    ],
+    "english": "Their greatness earth transcends, who, way of both worlds weighed, In this world take their stand, in virtue's robe arrayed"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_23_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "இந்த உலகிலும் அடுத்த உலகிலும்?",
+          "en": "What of this world and the next?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "இருமை வகைதெரிந்து ஈண்டுஅறம் பூண்டார்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "பெருமை பிறங்கிற்று உலகு.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "வாழ்க்கையின் இரண்டு பாதைகளை | முனிவர் ஆய்ந்தார்.",
+          "en": "The sage considered | the paths of both worlds.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "நான்கு வழிச் சந்திப்பு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "இன்பத்தையும் பயத்தையும் தாண்டி | அறத்தைத் தேர்ந்தெடுத்தார்.",
+          "en": "Beyond pleasure and fear | they chose virtue.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "இரு பாதைகள்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அவருடைய பெருமை | உலகத்தில் விளங்கியது.",
+          "en": "Their greatness | shone throughout the world.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "நெறியின் தேர்வு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "இரு உலக நெறியையும் தெரிந்தவர் மிக்கவர்.",
+          "en": "Those who understand both paths shine through virtue.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "ஒளிரும் வழி"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "பிறப்பு வீடு என்பன போல் இரண்டிரண்டாக உள்ளவைகளின் கூறுபாடுகளை ஆராய்ந்தறிந்து அறத்தை மேற்கொண்டவரின் பெருமையே உலகத்தில் உயர்ந்தது",
+          "en": "The greatness of those who have discovered the properties of both states of being, and renounced the world, shines forth on earth (beyond all others)",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "இரு உலக நெறியையும் தெரிந்தவர் மிக்கவர்.",
+          "en": "Those who understand both paths shine through virtue.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "இருமை",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "இருமை"
+        },
+        {
+          "classic": "பெருமை",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "பெருமை"
+        }
+      ],
+      "plaque": {
+        "ta": "இரு உலக நெறியையும் தெரிந்தவர் மிக்கவர்.",
+        "en": "Those who understand both paths shine through virtue."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "இரு உலக நெறியையும் தெரிந்தவர் மிக்கவர்.",
+          "en": "Those who understand both paths shine through virtue.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "valluvar-talk/1",
+  "number": 3004,
+  "output_name": "kural_1_valluvar_talk",
+  "clips_dir": "assets/flow_clips/kural_3004",
+  "kural": {
+    "number": 1,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": ["அகர முதல எழுத்தெல்லாம் ஆதி", "பகவன் முதற்றே உலகு."],
+    "english": "As the letter அ is first of all letters, the Primal One is first of the whole world."
+  },
+  "brand": {"name": "கதைப் பாலம்", "handle": "@kadhai_paalam"},
+  "shots": [
+    {"clip": 1, "key": "hook",
+     "lines": [
+       {"speaker": "Arun", "ta": "இந்த அவார்டு முழுக்க என் உழைப்பு தான்! | யாரும் உதவல!", "en": "This award is all my own work! | Nobody helped me!"},
+       {"speaker": "Valluvar", "ta": "அப்படியா தம்பி?", "en": "Is that so, son?"}],
+     "pops": [{"text": "யாரும்?", "at": "யாரும்"}]},
+    {"clip": 2, "key": "ask",
+     "lines": [{"speaker": "Valluvar", "ta": "சரி… உன் முதல் எழுத்து எது?", "en": "Then tell me… what was your first letter?"}]},
+    {"clip": 3, "key": "kural", "kind": "kural",
+     "lines": [
+       {"speaker": "Valluvar", "role": "chapter", "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.", "en": "Chapter 1, In Praise of God."},
+       {"speaker": "Valluvar", "role": "kural1", "ta": "அகர முதல எழுத்தெல்லாம் ஆதி", "en": ""},
+       {"speaker": "Valluvar", "role": "kural2", "ta": "பகவன் முதற்றே உலகு.", "en": ""}]},
+    {"clip": 4, "key": "meaning1",
+     "lines": [{"speaker": "Valluvar", "ta": "கன்னு சொல்லிப் பாரு… | க் கூட அ சேர்ந்தா தான் க பிறக்குது.", "en": "Say 'ka'… | only when அ joins க் is 'ka' born."}],
+     "pops": [{"text": "க் + அ = க", "at": "சேர்ந்தா", "kind": "formula", "dur": 2.2}]},
+    {"clip": 5, "key": "meaning2",
+     "lines": [{"speaker": "Valluvar", "ta": "எல்லா எழுத்துக்குள்ளயும் அ ஒளிஞ்சிருக்கு. | அதே மாதிரி, இந்த உலகம் முழுக்க | அந்த ஆதி பகவன் இருக்கான்.", "en": "அ hides inside every letter. | Just like that, in this whole world… | the Primal One is present."}],
+     "glow_a": {"at": "அ", "nth": 1, "y": 250, "scale": 0.6, "hold": 3.0}},
+    {"clip": 6, "key": "memory",
+     "lines": [{"speaker": "Valluvar", "ta": "உன் வெற்றிக்குள்ளயும் ஒரு அ இருக்கு. | எல்லாரும் வேணாம்னு சொன்னப்போ, | முதல் வாய்ப்பு கொடுத்தது யாரு?", "en": "There's an அ inside your success too. | When everyone said no… | who gave you your first chance?"}],
+     "cutaway": {"at": "எல்லாரும்", "src": "assets/flow_clips/kural_3003/scene_5.mp4", "from": 2.5, "grade": "sepia", "label": "அஞ்சு வருஷம் முன்னாடி"}},
+    {"clip": 7, "key": "thanks",
+     "lines": [{"speaker": "Arun", "ta": "மணி சார்… நான் அருண். | உங்களுக்கு ஒரு நன்றி சொல்லணும்னு தோணுச்சு.", "en": "Mani sir… it's Arun. | I just felt I had to thank you."}]},
+    {"clip": 8, "key": "lesson",
+     "lines": [{"speaker": "Valluvar", "ta": "வெற்றி பெருசானா, ஆரம்பத்த மறக்கக் கூடாது. | உங்க வாழ்க்கையோட அ யாரு?", "en": "When success grows, never forget where it began. | Who is the அ of your life?"}],
+     "pops": [{"text": "ஆரம்பம்", "at": "ஆரம்பத்த"}]}
+  ],
+  "endcard": {"seconds": 3.8, "ta": "உங்க வாழ்க்கையோட அ யாரு? கமெண்ட்ல அவங்க பேர போடுங்க!", "en": "Who is the அ of your life? Write their name in the comments!"}
+}

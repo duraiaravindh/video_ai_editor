@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "rocky_plateau",
+    "effect": "wind_seeds",
+    "labels": [
+      "பாறை மேய்ச்சல் நிலம்",
+      "புல்லற்ற பாறை",
+      "ஒரு துளியின் தடம்",
+      "முளைத்த பசுமை"
+    ],
+    "moods": [
+      "day",
+      "night",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      535,
+      910,
+      1.1
+    ],
+    "palette": {
+      "sky": "#B9C4A0",
+      "far": "#72795B",
+      "ground": "#68523D",
+      "accent": "#8BB65B",
+      "detail": "#E6D58A"
+    },
+    "character": {
+      "name": "Pavai",
+      "look": "meera",
+      "x": 770,
+      "y": 1110,
+      "scale": 0.68,
+      "appearance": {
+        "kind": "woman",
+        "skin": "#B77D57",
+        "hair": "#19120F",
+        "shirt": "#6B7951",
+        "shirt2": "#D6B86A",
+        "pants": "#443D32",
+        "shoe": "#291C13",
+        "headwear": "braid"
+      }
+    }
+  },
+  "kural": {
+    "number": 16,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "விசும்பின் துளிவீழின் அல்லால்மற் றாங்கே",
+      "பசும்புல் தலைகாண்பு அரிது."
+    ],
+    "english": "If from the clouds no drops of rain are shed'Tis rare to see green herb lift up its head"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_16_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "வானம் தன் அரக்குடைப்பு எங்கே?",
+          "en": "Where are the clouds' raindrops?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "விசும்பின் துளிவீழின் அல்லால்மற் றாங்கே",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "பசும்புல் தலைகாண்பு அரிது.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மேகம் பெரிதாக இருந்தது | ஆனா துளி விழவில்லை.",
+          "en": "The clouds gathered | but not a drop fell.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "பாறை மேய்ச்சல் நிலம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "காய்ந்த நிலத்தில் புல் இல்லை | மரமும் சோர்ந்தது.",
+          "en": "No grass grew on the dry earth | even the trees were weary.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "புல்லற்ற பாறை"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "ஒரு துளி விழுந்ததும் | பச்சைத் தழைகள் முளைத்தன.",
+          "en": "One drop fell | green shoots appeared.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "ஒரு துளியின் தடம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "துளி இல்லாமல் புல் கூட நிலைக்காது.",
+          "en": "Without rain, even grass cannot grow.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "முளைத்த பசுமை"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "வானத்திலிருந்து மழைத்துளி வீழ்ந்தால் அல்லாமல், உலகத்தில் ஓரறிவுயிராகிய பசும்புல்லின் தலையையும் காண முடியாது",
+          "en": "If no drop falls from the clouds, not even the green blade of grass will be seen",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "ஒரு மழைத்துளி = ஒரு வாழ்க்கைதுளி.",
+          "en": "Every green shoot depends on rain.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "விசும்பின்",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "விசும்பின்"
+        },
+        {
+          "classic": "பசும்புல்",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "பசும்புல்"
+        }
+      ],
+      "plaque": {
+        "ta": "ஒரு மழைத்துளி = ஒரு வாழ்க்கைதுளி.",
+        "en": "Every green shoot depends on rain."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "ஒரு மழைத்துளி = ஒரு வாழ்க்கைதுளி.",
+          "en": "Every green shoot depends on rain.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

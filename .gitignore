@@ -20,3 +20,14 @@ output/
 node_modules/
 .cache/
 *.log
+
+# large / personal media
+cartoon_samples/
+assets/flow_clips/
+longform/*/audio/
+longform/*/rendered/
+reference/
+mathi.mp4
+
+# run logs
+logs/

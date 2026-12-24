@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "community_kitchen",
+    "effect": "cooking_steam",
+    "labels": [
+      "ஊர்ப் பொதுச் சமையல்",
+      "காலியான அடுப்பு",
+      "கொதிக்கும் அன்னம்",
+      "பகிர்ந்த உணவு"
+    ],
+    "moods": [
+      "night",
+      "night",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      550,
+      940,
+      1.17
+    ],
+    "palette": {
+      "sky": "#484050",
+      "far": "#80614E",
+      "ground": "#68513E",
+      "accent": "#D2783E",
+      "detail": "#F4D58C"
+    },
+    "character": {
+      "name": "Jeyan",
+      "look": "arun",
+      "x": 760,
+      "y": 1110,
+      "scale": 0.7,
+      "appearance": {
+        "kind": "man",
+        "skin": "#995F40",
+        "hair": "#21130F",
+        "shirt": "#73513B",
+        "shirt2": "#E5B05D",
+        "pants": "#40353A",
+        "shoe": "#261A12",
+        "headwear": "cap",
+        "apron": "#D4B689"
+      }
+    }
+  },
+  "kural": {
+    "number": 19,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 2,
+    "chapter": "வான் சிறப்பு",
+    "lines": [
+      "தானம் தவம்இரண்டும் தங்கா வியன்உலகம்",
+      "வானம் வழங்கா தெனின்."
+    ],
+    "english": "If heaven its watery treasures ceases to dispense, Through the wide world cease gifts, and deeds of 'penitence'"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_19_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "நல்ல காரியம் செய்யும் நீர் எங்கே?",
+          "en": "Where is the water for good deeds?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் இரண்டு, வான் சிறப்பு.",
+          "en": "Chapter 2, The Blessing of Rain.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "தானம் தவம்இரண்டும் தங்கா வியன்உலகம்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "வானம் வழங்கா தெனின்.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "தான் செய்யும் முயற்சிகள் நின்றன | தாகம் எங்கும்.",
+          "en": "Good works came to a halt | thirst was everywhere.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "night",
+          "label": "ஊர்ப் பொதுச் சமையல்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "உணவுமில்லை; | தானமும் தவமும் சாத்தியமில்லை.",
+          "en": "No food remained | charity and penance could not continue.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "rise",
+          "label": "காலியான அடுப்பு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழை வந்ததும் | நீர் ஓடியது, உள்ளமும் மலர்ந்தது.",
+          "en": "Rain fell | water flowed and hearts opened.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "bloom",
+          "label": "கொதிக்கும் அன்னம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "மழையில்லாமல் தானமும் தவமும் நிலைக்க முடியாது.",
+          "en": "Without rain, generosity cannot flourish.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "light",
+          "label": "பகிர்ந்த உணவு"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மழை பெய்யவில்லையானால், இந்த பெரிய உலகத்தில் பிறர் பொருட்டு செய்யும் தானமும், தம் பொருட்டு செய்யும் தவமும் இல்லையாகும்.",
+          "en": "If rain fall not, penance and alms-deeds will not dwell within this spacious world",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "நீர் வளம் = நல்வினைக்கு அடித்தளம்.",
+          "en": "Rain makes charity and spiritual practice possible.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "தானம்",
+          "spoken": "வானிலிருந்து பெய்யும் மழை",
+          "en": "rain that falls from the sky",
+          "at": "தானம்"
+        },
+        {
+          "classic": "வானம்",
+          "spoken": "மழையே உயிர்க்கு அமிர்தம்",
+          "en": "rain itself is ambrosia for life",
+          "at": "வானம்"
+        }
+      ],
+      "plaque": {
+        "ta": "நீர் வளம் = நல்வினைக்கு அடித்தளம்.",
+        "en": "Rain makes charity and spiritual practice possible."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "நீர் வளம் = நல்வினைக்கு அடித்தளம்.",
+          "en": "Rain makes charity and spiritual practice possible.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

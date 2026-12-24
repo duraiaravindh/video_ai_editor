@@ -1,0 +1,278 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "first_help",
+  "kural": {
+    "number": 1,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 1,
+    "chapter": "கடவுள் வாழ்த்து",
+    "lines": [
+      "அகர முதல எழுத்தெல்லாம் ஆதி",
+      "பகவன் முதற்றே உலகு."
+    ],
+    "english": "As the letter அ (a) comes first among all letters, the Primal One comes first for the whole world."
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_1_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஃபர்ஸ்ட் பெரிய வெற்றி வந்த உடனே... | எல்லாமே நான் தான்னு ஒரு கெத்து வரும்ல?",
+          "en": "The moment your first big win comes... | you get that 'it's all me' swagger, right?",
+          "style": "playful and knowing, a little teasing, like catching a friend showing off",
+          "scene": "hook",
+          "cues": [
+            {
+              "type": "sparkle",
+              "at": "கெத்து"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் ஒன்று, கடவுள் வாழ்த்து.",
+          "en": "Chapter 1, In Praise of God.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "அகர முதல எழுத்தெல்லாம் ஆதி",
+          "en": "",
+          "style": "crisp, clear, steady recitation of a classical Tamil couplet, not slow",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "பகவன் முதற்றே உலகு.",
+          "en": "",
+          "style": "crisp, clear, steady recitation of a classical Tamil couplet, not slow"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "அருணுக்கு ஆபீஸ்ல | பெஸ்ட் எம்ப்ளாயி அவார்டு!",
+          "en": "Arun wins | Best Employee at the office!",
+          "style": "bright, excited",
+          "scene": "award",
+          "label": "இன்னைக்கு",
+          "icon": "trophy",
+          "cues": [
+            {
+              "type": "confetti",
+              "at": "அவார்டு",
+              "dur": 3.0
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அருண் சொல்றான், எல்லாமே என் திறமை தான்!",
+          "en": "Arun says, \"It's all my own talent!\"",
+          "style": "playful, imitating a show-off",
+          "cues": [
+            {
+              "type": "bubble",
+              "text": "எல்லாமே நான் தான்!",
+              "at": "எல்லாமே",
+              "dur": 2.2,
+              "who": "arun"
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "தாத்தா சிரிச்சுக்கிட்டே கேட்டார், | உன் முதல் வேலைக்கு யார் உதவினா?",
+          "en": "Thatha smiled and asked, | \"Who helped you get your first job?\"",
+          "style": "warm, gentle, a knowing smile in the voice",
+          "scene": "thatha",
+          "label": "வீட்டுல",
+          "icon": "home",
+          "cues": [
+            {
+              "type": "talk",
+              "who": "thatha",
+              "at": "உன்",
+              "dur": 2.2
+            },
+            {
+              "type": "question",
+              "who": "arun",
+              "at": "யார்",
+              "dur": 1.6
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அஞ்சு வருஷம் முன்னாடி... | போன இன்டர்வியூ எல்லாம் ரிஜெக்ட்!",
+          "en": "Five years ago... | every interview he went to — rejected!",
+          "style": "softer, remembering, a little sad",
+          "scene": "flashback",
+          "label": "அஞ்சு வருஷம் முன்னாடி",
+          "icon": "history",
+          "cues": [
+            {
+              "type": "rejects",
+              "at": "இன்டர்வியூ",
+              "dur": 2.0
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அப்போ மணி சார் தான் | முதல் வாய்ப்பு கொடுத்தார்.",
+          "en": "Then Mani sir | gave him his first chance.",
+          "style": "warm, grateful",
+          "cues": [
+            {
+              "type": "enter",
+              "who": "mani",
+              "at": "மணி",
+              "dur": 0.8
+            },
+            {
+              "type": "bubble",
+              "text": "நீ பண்ணுவ, வா!",
+              "at": "முதல்",
+              "dur": 2.0,
+              "who": "mani"
+            }
+          ]
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அருண் உடனே போன் போட்டான், | தேங்க்ஸ் சார்!",
+          "en": "Arun called him right away: | \"Thank you, sir!\"",
+          "style": "warm, heartfelt",
+          "scene": "call",
+          "label": "அன்னைக்கு ராத்திரி",
+          "icon": "phone",
+          "cues": [
+            {
+              "type": "bubble",
+              "text": "தேங்க்ஸ் சார்!",
+              "at": "தேங்க்ஸ்",
+              "dur": 2.0,
+              "who": "arun"
+            },
+            {
+              "type": "hearts",
+              "at": "தேங்க்ஸ்",
+              "dur": 2.4
+            }
+          ]
+        }
+      ],
+      "hold_after": 0.8
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "அகரம்னா, அ எழுத்து. எழுத்தெல்லாம்னா, எல்லா எழுத்தும். ஆதி பகவன்னா, முதல் கடவுள். உலகுன்னா, இந்த உலகம்.",
+          "en": "",
+          "style": "clear and quick, like explaining to a friend, a small pause after each pair"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "எல்லா எழுத்துக்கும் அ தான் ஆரம்பம். எல்லா வெற்றிக்கும், ஒரு முதல் உதவி தான் ஆரம்பம், கண்ணா!",
+          "en": "Every letter begins with அ. Every win begins with a first help, dear.",
+          "style": "warm, slow, wise"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "அகர",
+          "spoken": "அ எழுத்து",
+          "en": "the letter 'a'",
+          "at": "அகரம்னா"
+        },
+        {
+          "classic": "எழுத்தெல்லாம்",
+          "spoken": "எல்லா எழுத்தும்",
+          "en": "all the letters",
+          "at": "எழுத்தெல்லாம்னா"
+        },
+        {
+          "classic": "ஆதி பகவன்",
+          "spoken": "முதல் கடவுள்",
+          "en": "the First One, the Creator",
+          "at": "பகவன்னா"
+        },
+        {
+          "classic": "உலகு",
+          "spoken": "இந்த உலகம்",
+          "en": "this whole world",
+          "at": "உலகுன்னா"
+        }
+      ],
+      "plaque": {
+        "ta": "எல்லா வெற்றிக்கும் = ஒரு முதல் உதவி!",
+        "en": "Every win = someone's first help."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "முதல் உதவிய மறக்காதீங்க!",
+          "en": "Never forget the first help!",
+          "style": "bright, warm, decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்களுக்கு முதல் வாய்ப்பு கொடுத்தவர் யாரு? கமெண்ட்ல அவங்க பேர போடுங்க!",
+          "en": "Who gave you your first chance? Drop their name in the comments!",
+          "style": "warm, curious, inviting"
+        }
+      ]
+    }
+  ]
+}

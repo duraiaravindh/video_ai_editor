@@ -54,6 +54,12 @@ def add_episode_characters(extra: dict) -> None:
         chars.setdefault(cid, {"flow_handle": f"@{cid}", "themes": [], **c})
 
 
+def add_episode_theme(tid: str, theme: dict) -> None:
+    """A literature episode's own setting (room layout, props) for THIS run only."""
+    if tid and theme:
+        load_themes().setdefault(tid, {"allowed_characters": [], "audio_mood": "", **theme})
+
+
 @lru_cache(maxsize=1)
 def load_themes() -> dict:
     themes = read_json(config.THEME_BIBLE_FILE)

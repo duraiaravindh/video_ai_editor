@@ -1,0 +1,70 @@
+{
+  "title": "பிரயாணிகள் — The Travelers",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "type": "long-form motion comic"
+  },
+  "style": {
+    "name": "Kadhai Paalam 2D flat-vector animation",
+    "line": "Bold clean outlines, rounded expressive characters, layered geometric scenery, restrained texture, gentle parallax and camera moves.",
+    "palette": {
+      "ink": "#24140E",
+      "earth": "#8C4B28",
+      "terracotta": "#B4471F",
+      "saffron": "#E8A93B",
+      "cream": "#FFF4E0",
+      "field": "#82934A",
+      "teal": "#326C68",
+      "dusk": "#3A3150"
+    },
+    "override": "Use this project style in place of the hand-painted style named in the submitted script."
+  },
+  "characters": [
+    {
+      "id": "paranjothi",
+      "description": "An alert 18-year-old Chola-country traveler with medium-brown skin, expressive dark eyes, black hair tied back, a cream tunic, rust-red shoulder cloth, dark waist sash, simple dhoti and a long spear. Keep the same face, clothes and proportions in every scene."
+    },
+    {
+      "id": "naganandi",
+      "description": "A tall Buddhist monk with a shaved head, medium-brown skin, strong brows, a calm but imposing face and layered saffron/ochre robes. Keep the same face, robes and proportions in every scene."
+    },
+    {
+      "id": "jain_monk",
+      "description": "A distant, respectfully simplified ascetic silhouette in muted cream cloth; non-detailed and non-sensational."
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "setting": "Tree-lined dirt road outside Kanchipuram, afternoon.",
+      "beats": ["Paranjothi rests by the road", "Naganandi's shadow falls across him", "the cobra is revealed; Paranjothi recoils"]
+    },
+    {
+      "id": 2,
+      "setting": "The same road, moving toward Kanchipuram.",
+      "beats": ["Naganandi gestures toward the brush", "Paranjothi lifts his spear", "the two become companions and walk together"]
+    },
+    {
+      "id": 3,
+      "setting": "Red paddy fields, bullock carts, village and jasmine gardens.",
+      "beats": ["pan across the harvest road", "Paranjothi admires the flowers", "a snake darts across the road into the garden"]
+    },
+    {
+      "id": 4,
+      "setting": "Flower-lined road at sunset, with the Palar represented symbolically.",
+      "beats": ["the travelers share a playful exchange", "Naganandi's expression turns serious", "a crimson current foreshadows the war"]
+    },
+    {
+      "id": 5,
+      "setting": "Kanchipuram's southern gate at dusk.",
+      "beats": ["an ascetic passes in the twilight", "the city gate towers above the travelers", "the wicket door closes on a cliffhanger"]
+    }
+  ],
+  "audio": {
+    "narrator": "ta-IN-ValluvarNeural",
+    "characters": "ta-IN-ValluvarNeural with subtle pitch/rate variation by role",
+    "music": "Existing flute_soft.mp3 at low volume, ducked under speech"
+  }
+}

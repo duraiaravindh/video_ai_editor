@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<title>Kadhai Paalam motion</title>
+<style>
+@font-face { font-family: 'KP Tamil'; src: url('../../assets/fonts/NotoSansTamil-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'KP Display'; src: url('../../assets/fonts/MuktaMalar-ExtraBold.ttf'); font-weight: 800; }
+:root { --ink:#1A0E0A; --deep:#3B2114; --glow:#6A3D1F; --amber:#FFD54F; --gold:#E8A93B; --brass:#C8912E;
+        --terra:#B4471F; --cream:#FFF4E0; --parch1:#F6E7C8; --parch2:#E9CFA0; --brown:#4A2716; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+body { font-family: 'KP Tamil', 'Nirmala UI', sans-serif; font-weight: 700; color: var(--cream); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: radial-gradient(ellipse 75% 55% at 50% 42%, #6A3D1F 0%, #3B2114 48%, #1A0E0A 100%); }
+.abs, .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.layer { will-change: transform; transform-origin: 50% 46%; }
+.ta { font-family: 'KP Tamil', 'Nirmala UI', sans-serif; font-weight: 700; }
+.en { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+.fx { pointer-events: none; }
+.flash { background: #EAF2FF; opacity: 0; mix-blend-mode: screen; }
+.tint { pointer-events: none; }
+
+/* story html bits */
+.bubble { position: absolute; left: 0; top: 0; transform-origin: 30% 100%; padding: 16px 30px 20px;
+  background: var(--cream); color: var(--brown); font-size: 46px; line-height: 1.25; white-space: nowrap;
+  border-radius: 34px; border: 5px solid var(--deep); box-shadow: 0 10px 24px rgba(0,0,0,.35); margin-left: -40px; margin-top: -120px; }
+.bubble::after { content: ''; position: absolute; left: 46px; bottom: -22px; width: 34px; height: 34px;
+  background: var(--cream); border-right: 5px solid var(--deep); border-bottom: 5px solid var(--deep); transform: rotate(45deg) skew(10deg,10deg); }
+.bubble.think { border-radius: 60px; background: #EEF2FF; color: #2A2F4A; border-color: #2A2F4A; font-size: 40px; }
+.bubble.think::after { width: 26px; height: 26px; border-radius: 50%; border: 5px solid #2A2F4A; background: #EEF2FF; bottom: -34px; left: 30px; transform: none; }
+.label { position: absolute; left: 56px; top: 170px; display: flex; align-items: center; gap: 14px; padding: 12px 30px 14px 18px;
+  background: rgba(26,14,10,.66); border: 2.5px solid rgba(232,169,59,.7); border-radius: 40px; font-size: 40px; color: var(--cream);
+  box-shadow: 0 0 22px rgba(255,170,80,.25); }
+.battery { position: absolute; left: 740px; top: 720px; display: flex; align-items: center; gap: 10px; padding: 12px 22px;
+  background: rgba(40,10,6,.8); border: 3px solid #FF7A5A; border-radius: 26px; font-family: Georgia, serif; font-size: 46px; color: #FFE7D6; transform-origin: 50% 50%; }
+.checks { position: absolute; left: 70px; top: 320px; padding: 20px 28px; background: rgba(26,14,10,.72);
+  border: 2.5px solid rgba(155,224,138,.7); border-radius: 26px; box-shadow: 0 0 26px rgba(155,224,138,.25); }
+.ck { display: flex; align-items: center; gap: 12px; font-size: 38px; line-height: 1.5; color: var(--cream); }
+.ready { position: absolute; left: 430px; top: 740px; display: flex; align-items: center; gap: 8px; padding: 10px 28px;
+  background: #2F6B2A; color: #F3FFE8; font-size: 52px; border-radius: 20px; border: 4px solid #9BE08A; box-shadow: 0 0 30px rgba(155,224,138,.5); }
+
+.rejects { left: 640px; top: 560px; border-color: rgba(255,107,90,.75); box-shadow: 0 0 26px rgba(255,107,90,.25); }
+.stamp { position: absolute; left: 700px; top: 815px; padding: 8px 26px 12px; color: #FFE7E0; font-size: 50px;
+  border: 5px solid #FF6B5A; border-radius: 16px; background: rgba(120,20,10,.55); box-shadow: 0 0 24px rgba(255,90,60,.45); }
+
+/* Kural card */
+.card { position: absolute; left: 60px; top: 300px; width: 960px; height: 930px; border-radius: 34px;
+  background: linear-gradient(170deg, #F8ECD2 0%, #F1DDB6 55%, #E7CC9C 100%);
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 60px rgba(255,170,80,.18); color: var(--brown); }
+.card-frame { position: absolute; inset: 22px; border: 4px solid var(--brass); border-radius: 22px;
+  box-shadow: inset 0 0 0 8px rgba(200,145,46,.0), inset 0 0 0 10px #F1DDB6, inset 0 0 0 12px rgba(200,145,46,.7); }
+.corner { position: absolute; opacity: .85; }
+.card-head { position: absolute; left: 70px; top: 70px; right: 60px; height: 260px; display: flex; align-items: center; gap: 34px; }
+.card-title { display: flex; flex-direction: column; gap: 8px; }
+.ct1 { font-family: 'KP Display', 'KP Tamil', sans-serif; font-weight: 800; font-size: 96px; line-height: 1.05; color: #4A2716; }
+.pill { display: inline-block; background: var(--terra); color: var(--cream); font-size: 34px; padding: 4px 22px 8px; border-radius: 30px; }
+.ct3 { align-self: flex-start; max-width: 620px; font-size: 42px; color: #4A2716; white-space: nowrap; overflow: hidden;
+  padding: 4px 22px 8px; border-radius: 30px; background: #FBEFD3; box-shadow: inset 0 0 0 3px #C8912E; transform-origin: 0 50%; }
+.ct3 b { color: var(--terra); font-weight: 700; }
+.plaque { position: absolute; left: 50px; width: 860px; min-height: 140px; padding: 22px 30px; border-radius: 26px;
+  background: linear-gradient(180deg, #FFF8E8, #F6E6C4); display: flex; align-items: center; justify-content: center; }
+.pl-text { font-size: 54px; line-height: 1.35; text-align: center; color: #4A2716; white-space: nowrap; width: 100%; overflow: hidden; }
+.pl-text .w { transition: none; }
+.pl-text .w.on { color: var(--terra); text-shadow: 0 0 18px rgba(255,170,60,.65); }
+.kural-en { position: absolute; left: 70px; right: 70px; top: 640px; height: 120px; overflow: hidden;
+  font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 29px; line-height: 1.25;
+  text-align: center; color: #6A3D1F; }
+.ribbon { position: absolute; left: 90px; width: 780px; top: 772px; padding: 18px 40px 22px; text-align: center; color: var(--cream);
+  background: var(--terra); clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); transform-origin: 50% 50%; }
+.rib-ta { font-size: 44px; line-height: 1.3; }
+.rib-ta.one { white-space: nowrap; overflow: hidden; }
+.rib-en { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 27px; opacity: .9; }
+
+/* decode */
+.dec-tag { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
+  padding: 10px 30px 14px 16px; border-radius: 40px; background: rgba(26,14,10,.6); border: 2.5px solid rgba(232,169,59,.7); font-size: 38px; white-space: nowrap; }
+.dec-bar { position: absolute; left: 60px; width: 960px; top: 250px; padding: 30px 30px; border-radius: 28px;
+  background: linear-gradient(170deg, #F8ECD2, #EAD2A4); box-shadow: inset 0 0 0 4px var(--brass), 0 20px 50px rgba(0,0,0,.45); }
+.dec-line .dk { border-radius: 12px; padding: 0 4px; }
+.dec-line .dk.on { color: #FFF4E0; background: var(--terra); box-shadow: 0 0 22px rgba(255,150,60,.6); }
+.dec-line { font-size: 48px; line-height: 1.45; text-align: center; color: #4A2716; white-space: nowrap; overflow: hidden; }
+.row { position: absolute; left: 80px; width: 920px; height: 150px; display: flex; align-items: center; transform-origin: 20% 50%; }
+.row-classic { flex: 0 0 300px; width: 300px; text-align: right; white-space: nowrap; overflow: hidden; font-size: 48px; color: var(--amber); text-shadow: 0 0 20px rgba(255,190,80,.45); }
+.row-arrow { flex: 0 0 100px; width: 100px; display: flex; justify-content: center; }
+.row-right { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.row-spoken { font-size: 44px; color: var(--cream); line-height: 1.2; }
+.row-en { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 26px; color: #E9CFA8; opacity: .9; }
+.row.live .row-spoken { color: #FFE49A; text-shadow: 0 0 20px rgba(255,200,90,.55); }
+.takeaway { position: absolute; left: 60px; width: 960px; top: 1250px; padding: 26px 34px; border-radius: 30px; display: flex; align-items: center; gap: 24px;
+  background: linear-gradient(180deg, rgba(74,39,22,.95), rgba(42,22,13,.95)); transform-origin: 50% 50%; }
+.tk-face { flex: 0 0 auto; border-radius: 50%; background: radial-gradient(circle, #F7D58A, #C8862E); }
+.tk-ta { font-size: 46px; line-height: 1.3; color: var(--cream); }
+.tk-ta .w.on, .q-ta .w.on, .out-punch .w.on { color: var(--amber); text-shadow: 0 0 18px rgba(255,200,80,.6); }
+.tk-en { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 30px; color: #E9CFA8; margin-top: 4px; }
+
+/* outro */
+.out-glow { position: absolute; left: 140px; top: 260px; width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,180,80,.35), rgba(255,140,60,0) 65%); }
+.out-lamp { position: absolute; left: 140px; top: 200px; filter: drop-shadow(0 0 24px rgba(255,170,70,.5)); }
+.out-name { position: absolute; left: 0; width: 1080px; top: 680px; text-align: center; font-family: 'KP Display', 'KP Tamil', sans-serif;
+  font-weight: 800; font-size: 132px; line-height: 1.1; color: #F3C25E; text-shadow: 0 4px 0 #6A3D1F, 0 0 40px rgba(255,180,80,.45); }
+.out-chapter { position: absolute; left: 90px; width: 900px; top: 890px; text-align: center; font-size: 38px; color: var(--gold, #E8A93B); white-space: nowrap; overflow: hidden; }
+.out-handle { position: absolute; left: 0; width: 1080px; top: 838px; text-align: center; font-size: 36px; color: #E9CFA8; }
+.out-punch { position: absolute; left: 60px; width: 960px; height: 190px; top: 985px; text-align: center; font-size: 64px; line-height: 1.12; color: var(--cream); transform-origin: 50% 50%; }
+.out-q { position: absolute; left: 60px; width: 960px; top: 1200px; padding: 26px 32px; border-radius: 30px; display: flex; gap: 20px; align-items: center;
+  background: rgba(26,14,10,.72); border: 3px solid rgba(232,169,59,.8); box-shadow: 0 0 34px rgba(255,170,80,.3); }
+.q-ta { font-size: 44px; line-height: 1.35; color: var(--cream); }
+.q-en { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 29px; color: #E9CFA8; margin-top: 6px; }
+
+/* captions + watermark */
+.caption { position: absolute; left: 50%; top: 1262px; width: 950px; padding: 20px 34px 22px; border-radius: 30px; text-align: center;
+  background: linear-gradient(180deg, rgba(30,16,10,.78), rgba(20,10,6,.82)); border: 2.5px solid rgba(214,160,80,.6);
+  box-shadow: 0 12px 34px rgba(0,0,0,.45), 0 0 26px rgba(255,170,80,.15); transform-origin: 50% 0; }
+.cap-ta { font-size: 56px; line-height: 1.38; color: var(--cream); }
+.cap-ta .w.on { color: var(--amber); text-shadow: 0 0 16px rgba(255,200,80,.7); }
+.cap-en { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.3; color: #E6CBA2; margin-top: 8px; opacity: .92; }
+.watermark { position: absolute; left: 50%; top: 1604px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
+  padding: 6px 26px 8px 14px; border-radius: 40px; background: rgba(26,14,10,.5); border: 2px solid rgba(232,169,59,.55);
+  font-family: Georgia, serif; font-weight: 700; font-size: 30px; color: #F1D9AE; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="kit.js"></script>
+<script src="episode.js"></script>
+</body>
+</html>

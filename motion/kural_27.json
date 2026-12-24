@@ -1,0 +1,224 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "sensory_garden",
+    "effect": "pollen_orbs",
+    "labels": [
+      "ஐம்புலன் மூலிகைத் தோட்டம்",
+      "ஐந்து உணர்வுகள்",
+      "கவனமான ஆய்வு",
+      "உலகின் நுண்மை"
+    ],
+    "moods": [
+      "morning",
+      "day",
+      "sepia",
+      "day"
+    ],
+    "camera": [
+      555,
+      900,
+      1.12
+    ],
+    "palette": {
+      "sky": "#A4C7A5",
+      "far": "#5E7C4F",
+      "ground": "#516845",
+      "accent": "#DB8F63",
+      "detail": "#EAD58D"
+    },
+    "character": {
+      "name": "Thenmozhi",
+      "look": "meera",
+      "x": 770,
+      "y": 1110,
+      "scale": 0.72,
+      "appearance": {
+        "kind": "woman",
+        "skin": "#C18B69",
+        "hair": "#251710",
+        "shirt": "#5E8174",
+        "shirt2": "#DEA75B",
+        "pants": "#4A5150",
+        "shoe": "#2A1B13",
+        "glasses": true
+      }
+    }
+  },
+  "kural": {
+    "number": 27,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "சுவைஒளி ஊறுஓசை நாற்றமென ஐந்தின்",
+      "வகைதெரிவான் கட்டே உலகு."
+    ],
+    "english": "Taste, light, touch, sound, and smell: who knows the wayOf all the five, - the world submissive owns his sway"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_27_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "உணர்வு இல்லாமல் உலகம்?",
+          "en": "What can the senses teach us?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "சுவைஒளி ஊறுஓசை நாற்றமென ஐந்தின்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "வகைதெரிவான் கட்டே உலகு.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "சுவை, ஒளி, ஊறு, ஓசை, மணம் | ஐந்தும் கேட்டன.",
+          "en": "Taste, sight, touch, sound and smell | each called for attention.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "ஐம்புலன் மூலிகைத் தோட்டம்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அவற்றை விளக்குவார் | மூன்று பாகமாகக் கவனித்தார்.",
+          "en": "A wise person examined them | and understood their nature.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "ஐந்து உணர்வுகள்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "சுவையும் ஒளியும் சேர்ந்தது | உலகின் ரகசியம் தெரிய வந்தது.",
+          "en": "Taste and sight came together | the world's secrets unfolded.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "கவனமான ஆய்வு"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "ஐந்து உணர்வுகளின் வழி தெரிந்தவருக்கு உலகம் உரியது.",
+          "en": "The world opens to one who knows the senses.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "உலகின் நுண்மை"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "சுவை, ஒளி, ஊறு, ஓசை, நாற்றம் என்று சொல்லப்படும் ஐந்தின் வகைகளையும் ஆராய்ந்து அறிய வல்லவனுடைய அறிவில் உள்ளது உலகம்.",
+          "en": "The world is within the knowledge of him who knows the properties of taste, sight, touch, hearing and smell",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "ஐந்து உணர்வுகளின் வழி தெரிந்தவருக்கு உலகம் உரியது.",
+          "en": "One who understands the five senses understands the world.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "சுவைஒளி",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "சுவைஒளி"
+        },
+        {
+          "classic": "வகைதெரிவான்",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "வகைதெரிவான்"
+        }
+      ],
+      "plaque": {
+        "ta": "ஐந்து உணர்வுகளின் வழி தெரிந்தவருக்கு உலகம் உரியது.",
+        "en": "One who understands the five senses understands the world."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "ஐந்து உணர்வுகளின் வழி தெரிந்தவருக்கு உலகம் உரியது.",
+          "en": "One who understands the five senses understands the world.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}

@@ -18,8 +18,9 @@ import { VALLUVAR_PALETTE, VDIMS, seated, valluvarRig, valluvarScene } from "./c
 import { reach, stand } from "./character/human/balance";
 import { lerpPose, life } from "./tamilKural2Anim";
 import { halo } from "./valluvar";
+import { S4_MOUTH } from "./lipsync/silambu1_s4";   // made from the finished voice by thirukkural_prod/tools/lipsync.py
 
-const W = 1080, H = 1920, N = 300, INK = "#1b120c";
+const W = 1080, H = 1920, N = 300, LEN = { s1: 540, s2: 300, s3: 540, s4: 300, s5: 300 }, INK = "#1b120c";
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const ramp = (f: number, a: number, b: number) => ease((f - a) / (b - a));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -142,7 +143,7 @@ const sunburst = (ctx: Ctx, x: number, y: number, r: number, f: number) => {
 
 // ================================================================ 1: the verse, Ilango writing
 const s1 = (ctx: Ctx, f: number, env: Env) => {
-  const c = cam([0, 1.2, 5.6], [0, 0.8, 0], lerp(3900, 4250, ease(f / N)), H * 0.5), t = writeT(f), p = life(writePose(t), f, 0.5), hl = halo(c, p);
+  const c = cam([0, 1.2, 5.6], [0, 0.8, 0], lerp(3900, 4250, ease(f / LEN.s1)), H * 0.5), t = writeT(f), p = life(writePose(t), f, 0.5), hl = halo(c, p);
   scaled(ctx, env); ctx.fillStyle = M.red; ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < 9; i++) { const y = 260 + i * 190; line(ctx, [[0, y], [W, y]], M.red2, 3); }   // faint plaster courses
   sunburst(ctx, hl.x, hl.y, hl.r, f);
@@ -249,12 +250,12 @@ const S3: Record<string, () => Pose> = {
   kurB: memo(() => standV(1.55, -0.75, -40, { headTilt: 3 }, { smile: 0.2, browRaise: 0.3, lookX: -0.4 }, { L: "grip", R: "relaxed" })),
 };
 const s3 = (ctx: Ctx, f: number, env: Env) => {
-  const c = cam([0.15, 1.3, 6.2], [0.25, 1.0, -0.3], lerp(2150, 2300, ease(f / N)), H * 0.56);
-  scaled(ctx, env); pavilion(ctx, c, f, 0.4 * ramp(f, 50, 80));
+  const c = cam([0.15, 1.3, 6.2], [0.25, 1.0, -0.3], lerp(2150, 2300, ease(f / LEN.s3)), H * 0.56), F = f * N / LEN.s3;   // gestures paced to the scene's length
+  scaled(ctx, env); pavilion(ctx, c, f, 0.4 * ramp(F, 50, 80));
   box(ctx, c, ILA3.x - 0.6, ILA3.x + 0.6, ILA3.z - 0.5, ILA3.z + 0.5, SEAT, M.stone, M.stone2, "#7d6844");
   shadow(ctx, c, 0.55, -0.25, 0.3); shadow(ctx, c, 1.55, -0.75, 0.3);
-  const a = lerpPose(S3.kurA(), S3.kurAPoint(), ramp(f, 30, 60) * (1 - ramp(f, 200, 235)));
-  const il = lerpPose(S3.ilango(), S3.ilangoLook(), ramp(f, 70, 100) * (1 - ramp(f, 210, 245)));
+  const a = lerpPose(S3.kurA(), S3.kurAPoint(), ramp(F, 30, 60) * (1 - ramp(F, 200, 235)));
+  const il = lerpPose(S3.ilango(), S3.ilangoLook(), ramp(F, 70, 100) * (1 - ramp(F, 210, 245)));
   const g = new Gfx(ctx, env, Math.floor(f / 4), PENCIL);
   const kb = life(S3.kurB(), f, 1.3);
   draw(g, c, [{ who: "ilango", pose: life(il, f, 0.4) }, { who: "kurA", pose: life(a, f, 2.2) }, { who: "kurB", pose: kb }]); scaled(ctx, env);
@@ -288,10 +289,12 @@ const s4 = (ctx: Ctx, f: number, env: Env) => {
   box(ctx, c, SAT.x - 0.55, SAT.x + 0.55, SAT.z - 0.45, SAT.z + 0.45, SEAT, M.stone, M.stone2, "#7d6844");
   lamp(ctx, c, 0.02, -0.25, f);
   const beat = Math.sin(f / 11) * bump(f, 40, 10, 150, 20);
-  const sa = addJ(lerpPose(S4.sathan(), S4.sathanSpeak(), ramp(f, 8, 32)), { shoulderSwingR: 6 * beat, elbowR: -8 * beat });
+  const sa0 = addJ(lerpPose(S4.sathan(), S4.sathanSpeak(), ramp(f, 8, 32)), { shoulderSwingR: 6 * beat, elbowR: -8 * beat });
+  const sa = { ...sa0, expression: { ...sa0.expression, mouthOpen: 0.75 * (S4_MOUTH[f] ?? 0) } };   // lip-sync to his line
   const il = addJ(S4.ilango(), { headNod: 10 * (bump(f, 170, 8, 4, 10) + bump(f, 200, 8, 4, 10)), spineBend: 4 * ramp(f, 60, 140) });
   const g = new Gfx(ctx, env, Math.floor(f / 4), PENCIL);
   draw(g, c, [{ who: "ilango", pose: life(il, f, 0.4) }, { who: "sathan", pose: life(sa, f, 1.7) }]);
+  scaled(ctx, env);
   finish(ctx, env, g);
 };
 
@@ -339,9 +342,11 @@ const s5 = (ctx: Ctx, f: number, env: Env) => {
   finish(ctx, env, g);
 };
 
-const SCENES = [["s1-verse", s1], ["s2-hook", s2], ["s3-story", s3], ["s4-dialogue", s4], ["s5-punchline", s5]] as const;
+// scene lengths follow the classical narration (verse and story ~17 s each); cut the MP4 at these
+const SCENES = [["s1-verse", s1, LEN.s1], ["s2-hook", s2, LEN.s2], ["s3-story", s3, LEN.s3], ["s4-dialogue", s4, LEN.s4], ["s5-punchline", s5, LEN.s5]] as const;
+const STARTS = SCENES.map((_, i) => SCENES.slice(0, i).reduce((t, s) => t + s[2], 0));
 export const silambu1: Film = {
-  meta: { title: "Silappatikaram 1, the Prologue (mural)", W, H, fps: 30, bpm: 120, durationFrames: SCENES.length * N, kind: "story" },
+  meta: { title: "Silappatikaram 1, the Prologue (mural)", W, H, fps: 30, bpm: 120, durationFrames: SCENES.reduce((t, s) => t + s[2], 0), kind: "story" },
   assets: { images: {} },
-  shots: SCENES.map(([id, draw], i) => ({ id, start: i * N, end: (i + 1) * N, draw })),
+  shots: SCENES.map(([id, draw, len], i) => ({ id, start: STARTS[i], end: STARTS[i] + len, draw })),
 };

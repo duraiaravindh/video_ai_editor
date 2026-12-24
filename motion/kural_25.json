@@ -1,0 +1,225 @@
+{
+  "schema": "kadhai-paalam-motion/1",
+  "story": "chapter_vignettes",
+  "visual_profile": {
+    "setting": "cloud_cliff",
+    "effect": "summit_glints",
+    "labels": [
+      "மேக மலை உச்சி",
+      "வானின் சவால்",
+      "உணர்வின் வெற்றி",
+      "உயர்ந்த அமைதி"
+    ],
+    "moods": [
+      "storm",
+      "night",
+      "morning",
+      "day"
+    ],
+    "camera": [
+      555,
+      880,
+      1.14
+    ],
+    "palette": {
+      "sky": "#596E8B",
+      "far": "#6F8291",
+      "ground": "#4B5359",
+      "accent": "#D0B66A",
+      "detail": "#F5E5B3"
+    },
+    "character": {
+      "name": "Velan",
+      "look": "arun",
+      "x": 760,
+      "y": 1115,
+      "scale": 0.72,
+      "appearance": {
+        "kind": "man",
+        "skin": "#9E6C4B",
+        "hair": "#211712",
+        "shirt": "#77539A",
+        "shirt2": "#D5B75F",
+        "pants": "#414B5C",
+        "shoe": "#271A12",
+        "headwear": "circlet",
+        "beard": "#211712"
+      }
+    }
+  },
+  "kural": {
+    "number": 25,
+    "section": "அறத்துப்பால்",
+    "chapter_number": 3,
+    "chapter": "நீத்தார் பெருமை",
+    "lines": [
+      "ஐந்தவித்தான் ஆற்றல் அகல்விசும்பு ளார்கோமான்",
+      "இந்திரனே சாலுங் கரி."
+    ],
+    "english": "Their might who have destroyed 'the five', shall soothly tellIndra, the lord of those in heaven's wide realms that dwell"
+  },
+  "brand": {
+    "name": "கதைப் பாலம்",
+    "handle": "@kadhai_paalam"
+  },
+  "output_name": "kural_25_motion",
+  "target_seconds": [
+    48,
+    56
+  ],
+  "voices": {
+    "Narrator": "warm modern Tamil storyteller talking to a friend; casual spoken Tamil, lively, natural, never a lecture",
+    "VeluThatha": "deep, calm, gentle Tamil grandfather"
+  },
+  "segments": [
+    {
+      "key": "hook",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "மன்னனின் சக்கரம் யார் தாண்டினார்?",
+          "en": "Who can outshine the king of heaven?",
+          "style": "playful, curious and direct",
+          "scene": "hook"
+        }
+      ]
+    },
+    {
+      "key": "kural",
+      "lines": [
+        {
+          "speaker": "VeluThatha",
+          "role": "announce",
+          "ta": "இன்றைய திருக்குறள்!",
+          "en": "Today's Thirukkural!",
+          "style": "warm, proud announcement",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "chapter",
+          "ta": "அதிகாரம் மூன்று, நீத்தார் பெருமை.",
+          "en": "Chapter 3, The Greatness of Ascetics.",
+          "style": "clear and warm, naming the chapter",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural1",
+          "ta": "ஐந்தவித்தான் ஆற்றல் அகல்விசும்பு ளார்கோமான்",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "kural2",
+          "ta": "இந்திரனே சாலுங் கரி.",
+          "en": "",
+          "style": "clear, steady and reverent recitation",
+          "pause_after": true
+        },
+        {
+          "speaker": "Narrator",
+          "role": "teaser",
+          "ta": "ஒரு சின்னக் கதையில பாப்போமா?",
+          "en": "Shall we see it in a little story?",
+          "style": "bright and inviting"
+        }
+      ]
+    },
+    {
+      "key": "story",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "இறைவன் சொன்னார், | மனத்தை வென்றவர் சிறந்தவர்.",
+          "en": "The Lord declared | the mind-conqueror is supreme.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "waiting",
+          "label": "மேக மலை உச்சி"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "ஐந்து புலன்களும் சமாதானமாயின | ஆயுதம் அகன்றது.",
+          "en": "The five senses made peace | the weapons were laid down.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "worry",
+          "label": "வானின் சவால்"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "அவரின் ஆற்றல் | வானத்தின் மன்னனையும் வியக்க வைத்தது.",
+          "en": "Their strength | amazed even the king of heaven.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "prayer",
+          "label": "உணர்வின் வெற்றி"
+        },
+        {
+          "speaker": "Narrator",
+          "ta": "ஐந்து புலன்களை வென்றவரின் வீரமே சிறப்பு.",
+          "en": "Mastery of the five senses is true strength.",
+          "style": "clear, warm and visual storytelling",
+          "scene": "hope",
+          "label": "உயர்ந்த அமைதி"
+        }
+      ],
+      "hold_after": 0.6
+    },
+    {
+      "key": "decode",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "ta": "ஐந்து புலன்களாலாகும் ஆசைகளை ஒழித்தவனுடைய வல்லமைக்கு, வானுலகத்தாரின் தலைவனாகிய இந்திரனே போதுமான சான்று ஆவான்",
+          "en": "Indra, the king of the inhabitants of the spacious heaven, is himself, a sufficient proof of the strength of him who has subdued his five senses",
+          "style": "clear, calm and reflective"
+        },
+        {
+          "speaker": "VeluThatha",
+          "role": "takeaway",
+          "ta": "ஐந்து புலன்களை வென்றவரின் வீரமே சிறப்பு.",
+          "en": "Mastery of the senses reveals extraordinary strength.",
+          "style": "warm, memorable"
+        }
+      ],
+      "rows": [
+        {
+          "classic": "ஐந்தவித்தான்",
+          "spoken": "பண்பு மிக்கவர்",
+          "en": "a person of virtue",
+          "at": "ஐந்தவித்தான்"
+        },
+        {
+          "classic": "இந்திரனே",
+          "spoken": "வாழ்க்கையின் வழி",
+          "en": "the way of life",
+          "at": "இந்திரனே"
+        }
+      ],
+      "plaque": {
+        "ta": "ஐந்து புலன்களை வென்றவரின் வீரமே சிறப்பு.",
+        "en": "Mastery of the senses reveals extraordinary strength."
+      }
+    },
+    {
+      "key": "outro",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "role": "punch",
+          "ta": "ஐந்து புலன்களை வென்றவரின் வீரமே சிறப்பு.",
+          "en": "Mastery of the senses reveals extraordinary strength.",
+          "style": "uplifting and decisive"
+        },
+        {
+          "speaker": "Narrator",
+          "role": "question",
+          "ta": "உங்கள் வாழ்க்கையில் இது எப்படிப் பயன்படும்? பகிருங்கள்!",
+          "en": "How does this apply to your life? Share below.",
+          "style": "warm and inviting"
+        }
+      ]
+    }
+  ]
+}
